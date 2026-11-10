@@ -1,0 +1,1 @@
+eq=gamma=1.22:contrast=1.3:saturation=1.4,colorbalance=rm=-0.02:rh=-0.03:bm=0.03:bh=0.03:gm=0.005,curves=all='0/0 0.16/0.09 0.5/0.5 0.84/0.93 1/1',vibrance=intensity=0.5,unsharp=5:5:0.4,colorchannelmixer=rr=1.05:gg=0.97:bb=1.07

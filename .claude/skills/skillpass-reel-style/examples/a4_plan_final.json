@@ -1,0 +1,741 @@
+{
+ "footage": "temp/a4/cut_z.mp4",
+ "duration": 35.72,
+ "logo": null,
+ "text_style": "plain",
+ "music": {
+  "file": "/Users/artwisut/Desktop/Caption/temp/a4/bed.wav",
+  "start": 0
+ },
+ "music_below_db": 13,
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 1.78,
+   "text": "เพื่อนๆ ระวังเสียเงินฟรีกันนะครับ"
+  },
+  {
+   "start": 1.9,
+   "end": 3.8,
+   "text": "ซื้อคอร์ส AI คอร์สเดียวแล้วจบเนี่ย"
+  },
+  {
+   "start": 3.8,
+   "end": 5.13,
+   "text": "มันไม่มีจริงหรอกครับ"
+  },
+  {
+   "start": 5.67,
+   "end": 7.53,
+   "text": "คุณใช้ AI ช่วยเขียนรายงาน"
+  },
+  {
+   "start": 7.59,
+   "end": 8.6,
+   "text": "มันก็เขียนให้ได้แหละ"
+  },
+  {
+   "start": 8.6,
+   "end": 9.83,
+   "text": "แต่ตัวเลขในรายงาน"
+  },
+  {
+   "start": 9.93,
+   "end": 11.71,
+   "text": "คุณต้องไปดึงจาก Excel เอง"
+  },
+  {
+   "start": 11.84,
+   "end": 13.88,
+   "text": "แล้วถ้าอยากให้มันทำงานเองทุกเดือน"
+  },
+  {
+   "start": 13.88,
+   "end": 15.23,
+   "text": "ก็ต้องใช้อีกตัวหนึ่ง"
+  },
+  {
+   "start": 15.24,
+   "end": 16.21,
+   "text": "ซื้อทีละคอร์ส"
+  },
+  {
+   "start": 16.21,
+   "end": 18.05,
+   "text": "ก็คือจ่าย 3 รอบนั่นเองครับ"
+  },
+  {
+   "start": 18.06,
+   "end": 20.44,
+   "text": "Skill Pass AI ได้เรียน 190 กว่าคอร์ส"
+  },
+  {
+   "start": 20.44,
+   "end": 21.5,
+   "text": "ตลอดทั้งปี"
+  },
+  {
+   "start": 21.58,
+   "end": 23.24,
+   "text": "มีตั้งแต่คอร์ส Claude Cowork"
+  },
+  {
+   "start": 23.24,
+   "end": 24.96,
+   "text": "Copilot, OpenClaw"
+  },
+  {
+   "start": 25.07,
+   "end": 26.77,
+   "text": "และถ้ายังไม่รู้ว่าจะเริ่มคอร์สไหน"
+  },
+  {
+   "start": 26.95,
+   "end": 29.03,
+   "text": "มี Learning Path 90 กว่าเส้นทาง"
+  },
+  {
+   "start": 29.03,
+   "end": 30.58,
+   "text": "เหลือ 5,990"
+  },
+  {
+   "start": 30.58,
+   "end": 33.1,
+   "text": "จากปกติ 11,980"
+  },
+  {
+   "start": 33.1,
+   "end": 34.12,
+   "text": "กดลิงก์ใต้คลิป"
+  },
+  {
+   "start": 34.12,
+   "end": 35.72,
+   "text": "ไปดูก่อนว่าได้อะไรบ้าง"
+  }
+ ],
+ "supers": [
+  {
+   "start": 1.9,
+   "end": 3.84,
+   "big": "คอร์สเดียวแล้วจบ?",
+   "small": "ซื้อคอร์ส AI"
+  },
+  {
+   "start": 18.07,
+   "end": 21.55,
+   "big": "190+ คอร์ส ทั้งปี",
+   "small": "Skill Pass AI ได้เรียน",
+   "key": true
+  },
+  {
+   "start": 21.6,
+   "end": 23.25,
+   "big": "Claude Cowork",
+   "small": "มีตั้งแต่",
+   "y": 1300
+  },
+  {
+   "start": 23.25,
+   "end": 24.1,
+   "big": "Copilot",
+   "small": "",
+   "y": 1300
+  },
+  {
+   "start": 24.1,
+   "end": 25.1,
+   "big": "OpenClaw",
+   "small": "",
+   "y": 1300
+  },
+  {
+   "start": 25.15,
+   "end": 26.9,
+   "big": "เริ่มคอร์สไหน?",
+   "small": "ยังไม่รู้จะ"
+  },
+  {
+   "start": 26.98,
+   "end": 29.05,
+   "big": "90+ เส้นทาง",
+   "small": "Learning Path",
+   "key": true
+  },
+  {
+   "start": 33.22,
+   "end": 35.72,
+   "big": "ไปดูก่อน",
+   "small": "ลิงก์อยู่ใต้คลิป",
+   "key": true
+  }
+ ],
+ "compares": [],
+ "inserts": [
+  {
+   "file": "/Users/artwisut/Desktop/marketingOS/temp/footage/skillpass-ai-inserts/1_covers/walls_9x16/cover_wall_scroll_10s.mp4",
+   "start": 18.01,
+   "end": 21.58,
+   "from": 0.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/a4/ins/cowork.mp4",
+   "start": 21.58,
+   "end": 23.25,
+   "from": 0.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/a4/ins/copilot.mp4",
+   "start": 23.25,
+   "end": 24.1,
+   "from": 0.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/a4/ins/openclaw.mp4",
+   "start": 24.1,
+   "end": 25.1,
+   "from": 0.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/a4/ins/a13_still.mp4",
+   "start": 25.1,
+   "end": 27.06,
+   "from": 0.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  }
+ ],
+ "cards": [
+  {
+   "start": 29.07,
+   "end": 33.2,
+   "dim": 0.88,
+   "shift_y": -70,
+   "lines": [
+    {
+     "text": "จากปกติ 11,980 บาท",
+     "px": 60,
+     "color": "grey",
+     "weight": 500,
+     "at": 30.62,
+     "strike_at": 32.14
+    },
+    {
+     "text": "เหลือเพียง",
+     "px": 58,
+     "color": "white",
+     "weight": 500,
+     "at": 29.12
+    },
+    {
+     "text": "5,990",
+     "px": 190,
+     "color": "orange",
+     "weight": 800,
+     "anim": "pop",
+     "at": 29.59
+    },
+    {
+     "text": "ประหยัด 5,990 บาท",
+     "px": 70,
+     "color": "cream",
+     "weight": 700,
+     "anim": "stamp",
+     "at": 32.35
+    }
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "t": 5.05,
+   "type": "flash"
+  },
+  {
+   "t": 15.28,
+   "type": "flash"
+  },
+  {
+   "t": 18.01,
+   "type": "flash"
+  },
+  {
+   "t": 21.58,
+   "type": "flash"
+  },
+  {
+   "t": 27.06,
+   "type": "flash"
+  },
+  {
+   "t": 29.07,
+   "type": "flash"
+  }
+ ],
+ "dims": [
+  {
+   "start": 18.01,
+   "end": 21.58,
+   "opacity": 0.3
+  },
+  {
+   "start": 21.58,
+   "end": 25.1,
+   "opacity": 0.15
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "file": "hit.wav",
+   "gain_db": -11
+  },
+  {
+   "t": 0.0,
+   "file": "impact_low.wav",
+   "gain_db": -12
+  },
+  {
+   "t": 0.0,
+   "file": "/Users/artwisut/Desktop/Caption/temp/a4/sfx/alarm.wav",
+   "gain_db": -21
+  },
+  {
+   "t": 0.2,
+   "file": "/Users/artwisut/Desktop/Caption/temp/a4/sfx/flutter.wav",
+   "gain_db": -20
+  },
+  {
+   "t": 0.66,
+   "file": "coin_01.wav",
+   "gain_db": -19
+  },
+  {
+   "t": 0.92,
+   "file": "coin_01.wav",
+   "gain_db": -21
+  },
+  {
+   "t": 1.2,
+   "file": "coin_01.wav",
+   "gain_db": -22
+  },
+  {
+   "t": 21.65,
+   "file": "pop_01.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 23.3,
+   "file": "pop_01.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 24.15,
+   "file": "pop_01.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 27.0,
+   "file": "sparkle.wav",
+   "gain_db": -17
+  },
+  {
+   "t": 29.59,
+   "file": "pop_02.wav",
+   "gain_db": -12
+  },
+  {
+   "t": 29.67,
+   "file": "coin_01.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 30.62,
+   "file": "tick.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 32.14,
+   "file": "whoosh_fast_01.wav",
+   "gain_db": -15
+  },
+  {
+   "t": 32.35,
+   "file": "hit.wav",
+   "gain_db": -12
+  },
+  {
+   "t": 33.2,
+   "file": "success_ping.wav",
+   "gain_db": -14
+  },
+  {
+   "t": 35.76,
+   "file": "impact_low.wav",
+   "gain_db": -14
+  },
+  {
+   "t": 3.58,
+   "file": "riser.wav",
+   "gain_db": -18
+  },
+  {
+   "t": 4.13,
+   "file": "impact_low.wav",
+   "gain_db": -9
+  },
+  {
+   "t": 4.13,
+   "file": "hit.wav",
+   "gain_db": -13
+  },
+  {
+   "t": 6.0,
+   "file": "/Users/artwisut/Desktop/Caption/temp/a4/sfx/typing.wav",
+   "gain_db": -19
+  },
+  {
+   "t": 7.63,
+   "file": "ding.wav",
+   "gain_db": -15
+  },
+  {
+   "t": 9.99,
+   "file": "tick.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 10.74,
+   "file": "tick.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 10.96,
+   "file": "impact_low.wav",
+   "gain_db": -13
+  },
+  {
+   "t": 10.96,
+   "file": "/Users/artwisut/Desktop/Caption/temp/a4/sfx/denied.wav",
+   "gain_db": -17
+  },
+  {
+   "t": 11.93,
+   "file": "whoosh_fast_01.wav",
+   "gain_db": -20
+  },
+  {
+   "t": 12.13,
+   "file": "pop_01.wav",
+   "gain_db": -18
+  },
+  {
+   "t": 12.48,
+   "file": "whoosh_fast_01.wav",
+   "gain_db": -20
+  },
+  {
+   "t": 12.68,
+   "file": "pop_01.wav",
+   "gain_db": -18
+  },
+  {
+   "t": 13.03,
+   "file": "whoosh_fast_01.wav",
+   "gain_db": -20
+  },
+  {
+   "t": 13.23,
+   "file": "pop_01.wav",
+   "gain_db": -18
+  },
+  {
+   "t": 14.45,
+   "file": "impact_low.wav",
+   "gain_db": -13
+  },
+  {
+   "t": 14.45,
+   "file": "/Users/artwisut/Desktop/Caption/temp/a4/sfx/denied.wav",
+   "gain_db": -17
+  },
+  {
+   "t": 15.57,
+   "file": "ding.wav",
+   "gain_db": -12
+  },
+  {
+   "t": 16.57,
+   "file": "ding.wav",
+   "gain_db": -12
+  },
+  {
+   "t": 16.89,
+   "file": "ding.wav",
+   "gain_db": -12
+  },
+  {
+   "t": 17.18,
+   "file": "impact_low.wav",
+   "gain_db": -10
+  },
+  {
+   "t": 17.18,
+   "file": "hit.wav",
+   "gain_db": -13
+  }
+ ],
+ "color_match": "to_talk",
+ "insert_grade": null,
+ "endcard": {
+  "dur": 2.0,
+  "offer": {
+   "title": "Skill Pass AI",
+   "badge": "ลด 50%",
+   "was_label": "จากปกติ",
+   "was": "11,980",
+   "was_unit": "บาท",
+   "now_label": "เหลือเพียง",
+   "now": "5,990",
+   "now_unit": "/ ปี",
+   "button": "ดูรายละเอียด",
+   "foot": "ลิงก์อยู่ใต้คลิป"
+  }
+ },
+ "html": [
+  {
+   "id": "gh",
+   "start": 0.0,
+   "end": 1.85,
+   "html": "<div class=\"hk\"><div class=\"hkv\"></div><div class=\"bn\" id=\"bn0\" style=\"left:899px;top:0px\">฿</div><div class=\"bn\" id=\"bn1\" style=\"left:-56px;top:0px\">฿</div><div class=\"bn\" id=\"bn2\" style=\"left:891px;top:0px\">฿</div><div class=\"bn\" id=\"bn3\" style=\"left:953px;top:0px\">฿</div><div class=\"bn\" id=\"bn4\" style=\"left:37px;top:0px\">฿</div><div class=\"bn\" id=\"bn5\" style=\"left:-22px;top:0px\">฿</div><div class=\"bn\" id=\"bn6\" style=\"left:943px;top:0px\">฿</div><div class=\"bn\" id=\"bn7\" style=\"left:6px;top:0px\">฿</div><div class=\"bn\" id=\"bn8\" style=\"left:923px;top:0px\">฿</div><div class=\"bn\" id=\"bn9\" style=\"left:901px;top:0px\">฿</div><div class=\"bn\" id=\"bn10\" style=\"left:977px;top:0px\">฿</div><div class=\"bn\" id=\"bn11\" style=\"left:46px;top:0px\">฿</div><div class=\"hkt\"><div class=\"s\"><svg viewBox=\"0 0 24 24\" width=\"62\" height=\"62\"><path d=\"M12 2L1 21h22z\" fill=\"#FF3B3B\" stroke=\"#fff\" stroke-width=\"1.2\"/><rect x=\"11\" y=\"8\" width=\"2\" height=\"7\" fill=\"#fff\"/><rect x=\"11\" y=\"16.5\" width=\"2\" height=\"2\" fill=\"#fff\"/></svg>เพื่อนๆ ระวัง</div><div class=\"b\">เสียเงินฟรี</div></div></div>",
+   "js": [
+    "tl.set(\"#bn0\",{y:1083,rotation:-34,opacity:0.95},0);",
+    "tl.to(\"#bn0\",{y:2020,rotation:-140,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn1\",{y:-174,rotation:-29,opacity:0.95},0);",
+    "tl.to(\"#bn1\",{y:948,rotation:39,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn2\",{y:-129,rotation:32,opacity:0.95},0);",
+    "tl.to(\"#bn2\",{y:834,rotation:-108,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn3\",{y:-149,rotation:-12,opacity:0.95},0);",
+    "tl.to(\"#bn3\",{y:774,rotation:-109,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn4\",{y:919,rotation:-1,opacity:0.95},0);",
+    "tl.to(\"#bn4\",{y:2105,rotation:-74,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn5\",{y:871,rotation:-32,opacity:0.95},0);",
+    "tl.to(\"#bn5\",{y:2059,rotation:-171,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn6\",{y:1341,rotation:0,opacity:0.95},0);",
+    "tl.to(\"#bn6\",{y:2479,rotation:106,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn7\",{y:1181,rotation:-9,opacity:0.95},0);",
+    "tl.to(\"#bn7\",{y:2122,rotation:118,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn8\",{y:339,rotation:37,opacity:0.95},0);",
+    "tl.to(\"#bn8\",{y:1276,rotation:-88,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn9\",{y:61,rotation:22,opacity:0.95},0);",
+    "tl.to(\"#bn9\",{y:1176,rotation:-123,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn10\",{y:446,rotation:4,opacity:0.95},0);",
+    "tl.to(\"#bn10\",{y:1650,rotation:138,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#bn11\",{y:302,rotation:20,opacity:0.95},0);",
+    "tl.to(\"#bn11\",{y:1558,rotation:-47,duration:1.85,ease:\"none\"},0);",
+    "tl.set(\"#gh .hkv\",{opacity:0.6},0);",
+    "tl.to(\"#gh .hkv\",{opacity:0.05,duration:0.22,yoyo:true,repeat:7,ease:\"sine.inOut\"},0);",
+    "tl.set(\"#gh .hkt .b\",{scale:1},0);",
+    "tl.to(\"#gh .hkt .b\",{scale:1.06,duration:0.3,yoyo:true,repeat:5,ease:\"sine.inOut\"},0);"
+   ]
+  },
+  {
+   "id": "g0",
+   "start": 3.84,
+   "end": 5.05,
+   "html": "<div class=\"g\"><div class=\"redv\"></div><div class=\"stamp\"><span>ไม่มีจริง</span></div></div>",
+   "js": [
+    "tl.set(\"#g0 .stamp\",{opacity:0},0);",
+    "tl.set(\"#g0 .redv\",{opacity:0},0);",
+    "tl.fromTo(\"#g0 .stamp\",{scale:2.6,opacity:0},{scale:1,opacity:1,duration:0.16,ease:\"power3.in\",immediateRender:false},4.13);",
+    "tl.fromTo(\"#g0 .stamp span\",{x:0},{x:10,duration:0.04,yoyo:true,repeat:5,immediateRender:false},4.29);",
+    "tl.fromTo(\"#g0 .redv\",{opacity:0},{opacity:1,duration:0.12,immediateRender:false},4.23);",
+    "tl.to(\"#g0 .redv\",{opacity:0.35,duration:0.6},4.43);",
+    "tl.set(\"#gu\",{opacity:0},0);",
+    "tl.set(\"#gok\",{opacity:0},0);",
+    "tl.set(\"#ga .tk\",{opacity:0},0);",
+    "tl.fromTo(\"#gpt\",{y:80,opacity:0},{y:0,opacity:1,duration:0.25,ease:\"power2.out\",immediateRender:false},5.07);",
+    "tl.set(\"#gtyp\",{color:\"#0D0D0D\",textContent:\"ช่วยเขียนรายงานยอดขาย…\"},5.30);",
+    "tl.set(\"#gtyp\",{color:\"#8E8E8E\",textContent:\"ถามอะไรก็ได้\"},5.65);",
+    "tl.fromTo(\"#gu\",{y:30,opacity:0},{y:0,opacity:1,duration:0.2,immediateRender:false},5.65);",
+    "tl.set(\"#ga .tk[data-i=\\\"0\\\"]\",{opacity:1},6.000);",
+    "tl.set(\"#ga .tk[data-i=\\\"1\\\"]\",{opacity:1},6.022);",
+    "tl.set(\"#ga .tk[data-i=\\\"2\\\"]\",{opacity:1},6.045);",
+    "tl.set(\"#ga .tk[data-i=\\\"3\\\"]\",{opacity:1},6.067);",
+    "tl.set(\"#ga .tk[data-i=\\\"4\\\"]\",{opacity:1},6.090);",
+    "tl.set(\"#ga .tk[data-i=\\\"5\\\"]\",{opacity:1},6.112);",
+    "tl.set(\"#ga .tk[data-i=\\\"6\\\"]\",{opacity:1},6.135);",
+    "tl.set(\"#ga .tk[data-i=\\\"7\\\"]\",{opacity:1},6.157);",
+    "tl.set(\"#ga .tk[data-i=\\\"8\\\"]\",{opacity:1},6.179);",
+    "tl.set(\"#ga .tk[data-i=\\\"9\\\"]\",{opacity:1},6.202);",
+    "tl.set(\"#ga .tk[data-i=\\\"10\\\"]\",{opacity:1},6.224);",
+    "tl.set(\"#ga .tk[data-i=\\\"11\\\"]\",{opacity:1},6.247);",
+    "tl.set(\"#ga .tk[data-i=\\\"12\\\"]\",{opacity:1},6.269);",
+    "tl.set(\"#ga .tk[data-i=\\\"13\\\"]\",{opacity:1},6.292);",
+    "tl.set(\"#ga .tk[data-i=\\\"14\\\"]\",{opacity:1},6.314);",
+    "tl.set(\"#ga .tk[data-i=\\\"15\\\"]\",{opacity:1},6.336);",
+    "tl.set(\"#ga .tk[data-i=\\\"16\\\"]\",{opacity:1},6.359);",
+    "tl.set(\"#ga .tk[data-i=\\\"17\\\"]\",{opacity:1},6.381);",
+    "tl.set(\"#ga .tk[data-i=\\\"18\\\"]\",{opacity:1},6.404);",
+    "tl.set(\"#ga .tk[data-i=\\\"19\\\"]\",{opacity:1},6.426);",
+    "tl.set(\"#ga .tk[data-i=\\\"20\\\"]\",{opacity:1},6.448);",
+    "tl.set(\"#ga .tk[data-i=\\\"21\\\"]\",{opacity:1},6.471);",
+    "tl.set(\"#ga .tk[data-i=\\\"22\\\"]\",{opacity:1},6.493);",
+    "tl.set(\"#ga .tk[data-i=\\\"23\\\"]\",{opacity:1},6.516);",
+    "tl.set(\"#ga .tk[data-i=\\\"24\\\"]\",{opacity:1},6.538);",
+    "tl.set(\"#ga .tk[data-i=\\\"25\\\"]\",{opacity:1},6.561);",
+    "tl.set(\"#ga .tk[data-i=\\\"26\\\"]\",{opacity:1},6.583);",
+    "tl.set(\"#ga .tk[data-i=\\\"27\\\"]\",{opacity:1},6.605);",
+    "tl.set(\"#ga .tk[data-i=\\\"28\\\"]\",{opacity:1},6.628);",
+    "tl.set(\"#ga .tk[data-i=\\\"29\\\"]\",{opacity:1},6.650);",
+    "tl.set(\"#ga .tk[data-i=\\\"30\\\"]\",{opacity:1},6.673);",
+    "tl.set(\"#ga .tk[data-i=\\\"31\\\"]\",{opacity:1},6.695);",
+    "tl.set(\"#ga .tk[data-i=\\\"32\\\"]\",{opacity:1},6.718);",
+    "tl.set(\"#ga .tk[data-i=\\\"33\\\"]\",{opacity:1},6.740);",
+    "tl.set(\"#ga .tk[data-i=\\\"34\\\"]\",{opacity:1},6.762);",
+    "tl.set(\"#ga .tk[data-i=\\\"35\\\"]\",{opacity:1},6.785);",
+    "tl.set(\"#ga .tk[data-i=\\\"36\\\"]\",{opacity:1},6.807);",
+    "tl.set(\"#ga .tk[data-i=\\\"37\\\"]\",{opacity:1},6.830);",
+    "tl.set(\"#ga .tk[data-i=\\\"38\\\"]\",{opacity:1},6.852);",
+    "tl.set(\"#ga .tk[data-i=\\\"39\\\"]\",{opacity:1},6.875);",
+    "tl.set(\"#ga .tk[data-i=\\\"40\\\"]\",{opacity:1},6.897);",
+    "tl.set(\"#ga .tk[data-i=\\\"41\\\"]\",{opacity:1},6.919);",
+    "tl.set(\"#ga .tk[data-i=\\\"42\\\"]\",{opacity:1},6.942);",
+    "tl.set(\"#ga .tk[data-i=\\\"43\\\"]\",{opacity:1},6.964);",
+    "tl.set(\"#ga .tk[data-i=\\\"44\\\"]\",{opacity:1},6.987);",
+    "tl.set(\"#ga .tk[data-i=\\\"45\\\"]\",{opacity:1},7.009);",
+    "tl.set(\"#ga .tk[data-i=\\\"46\\\"]\",{opacity:1},7.032);",
+    "tl.set(\"#ga .tk[data-i=\\\"47\\\"]\",{opacity:1},7.054);",
+    "tl.set(\"#ga .tk[data-i=\\\"48\\\"]\",{opacity:1},7.076);",
+    "tl.set(\"#ga .tk[data-i=\\\"49\\\"]\",{opacity:1},7.099);",
+    "tl.set(\"#ga .tk[data-i=\\\"50\\\"]\",{opacity:1},7.121);",
+    "tl.set(\"#ga .tk[data-i=\\\"51\\\"]\",{opacity:1},7.144);",
+    "tl.set(\"#ga .tk[data-i=\\\"52\\\"]\",{opacity:1},7.166);",
+    "tl.set(\"#ga .tk[data-i=\\\"53\\\"]\",{opacity:1},7.188);",
+    "tl.set(\"#ga .tk[data-i=\\\"54\\\"]\",{opacity:1},7.211);",
+    "tl.set(\"#ga .tk[data-i=\\\"55\\\"]\",{opacity:1},7.233);",
+    "tl.set(\"#ga .tk[data-i=\\\"56\\\"]\",{opacity:1},7.256);",
+    "tl.set(\"#ga .tk[data-i=\\\"57\\\"]\",{opacity:1},7.278);",
+    "tl.set(\"#ga .tk[data-i=\\\"58\\\"]\",{opacity:1},7.301);",
+    "tl.set(\"#ga .tk[data-i=\\\"59\\\"]\",{opacity:1},7.323);",
+    "tl.set(\"#ga .tk[data-i=\\\"60\\\"]\",{opacity:1},7.345);",
+    "tl.set(\"#ga .tk[data-i=\\\"61\\\"]\",{opacity:1},7.368);",
+    "tl.set(\"#ga .tk[data-i=\\\"62\\\"]\",{opacity:1},7.390);",
+    "tl.set(\"#ga .tk[data-i=\\\"63\\\"]\",{opacity:1},7.413);",
+    "tl.set(\"#ga .tk[data-i=\\\"64\\\"]\",{opacity:1},7.435);",
+    "tl.set(\"#ga .tk[data-i=\\\"65\\\"]\",{opacity:1},7.458);",
+    "tl.fromTo(\"#gok\",{scale:1.8,opacity:0},{scale:1,opacity:1,duration:0.18,ease:\"power3.in\",immediateRender:false},7.63);",
+    "tl.set(\"#ga .ph\",{attr:{class:\"tk ph bad\"}},8.64);",
+    "tl.fromTo(\"#ga .ph\",{scale:1},{scale:1.12,duration:0.18,yoyo:true,repeat:3,immediateRender:false},8.64);",
+    "tl.to(\"#gok\",{opacity:0,duration:0.15},8.64);",
+    "tl.to(\"#gpt\",{scale:0.86,y:-40,duration:0.35,ease:\"power2.inOut\"},9.09);",
+    "tl.set(\"#xl\",{opacity:0},0);",
+    "tl.set(\"#man\",{opacity:0},0);",
+    "tl.set(\"#fl0\",{opacity:0},0);",
+    "tl.set(\"#fl1\",{opacity:0},0);",
+    "tl.fromTo(\"#xl\",{y:500,opacity:0},{y:0,opacity:1,duration:0.35,ease:\"power2.out\",immediateRender:false},9.24);",
+    "tl.set(\"#cur\",{x:820,y:440},0);",
+    "tl.to(\"#cur\",{x:470,y:400,duration:0.28,ease:\"power2.inOut\"},9.69);",
+    "tl.set(\"#x42\",{attr:{class:\"sel\"}},9.97);",
+    "tl.set(\"#fl0\",{x:460,y:1250,opacity:1},10.01);",
+    "tl.to(\"#fl0\",{x:395,y:735,scale:0.75,duration:0.35,ease:\"power2.in\"},10.03);",
+    "tl.to(\"#fl0\",{opacity:0,duration:0.1},10.38);",
+    "tl.set(\"#ph0\",{textContent:\"498,900\",attr:{class:\"tk ph fill\"}},10.38);",
+    "tl.to(\"#cur\",{x:690,y:400,duration:0.28,ease:\"power2.inOut\"},10.44);",
+    "tl.set(\"#x43\",{attr:{class:\"sel\"}},10.72);",
+    "tl.set(\"#fl1\",{x:680,y:1250,opacity:1},10.76);",
+    "tl.to(\"#fl1\",{x:345,y:785,scale:0.75,duration:0.35,ease:\"power2.in\"},10.78);",
+    "tl.to(\"#fl1\",{opacity:0,duration:0.1},11.13);",
+    "tl.set(\"#ph1\",{textContent:\"164,700\",attr:{class:\"tk ph fill\"}},11.13);",
+    "tl.fromTo(\"#man\",{y:30,opacity:0},{y:0,opacity:1,duration:0.2,immediateRender:false},9.69);",
+    "tl.set(\"#lk2\",{opacity:0},0);",
+    "tl.fromTo(\"#lk2\",{opacity:0},{opacity:1,duration:0.12,immediateRender:false},10.96);",
+    "tl.fromTo(\"#lk2 svg\",{scale:2.4},{scale:1,duration:0.18,ease:\"power3.in\",immediateRender:false},10.96);",
+    "tl.to(\"#man\",{opacity:0,duration:0.1},10.96);",
+    "tl.set(\"#gpt\",{opacity:0},11.88);",
+    "tl.set(\"#xl\",{opacity:0},11.88);",
+    "tl.set(\"#lk2\",{opacity:0},11.88);",
+    "tl.set(\"#cm0\",{opacity:0},0);",
+    "tl.set(\"#rb0\",{opacity:0},0);",
+    "tl.set(\"#cm1\",{opacity:0},0);",
+    "tl.set(\"#rb1\",{opacity:0},0);",
+    "tl.set(\"#cm2\",{opacity:0},0);",
+    "tl.set(\"#rb2\",{opacity:0},0);",
+    "tl.set(\"#tg\",{opacity:0},0);",
+    "tl.set(\"#lk3\",{opacity:0},0);",
+    "tl.fromTo(\"#cm0\",{rotationX:-90,opacity:1},{rotationX:0,duration:0.25,ease:\"power2.out\",immediateRender:false},11.93);",
+    "tl.fromTo(\"#rb0\",{x:80,opacity:0},{x:0,opacity:1,duration:0.2,immediateRender:false},12.13);",
+    "tl.fromTo(\"#cm1\",{rotationX:-90,opacity:1},{rotationX:0,duration:0.25,ease:\"power2.out\",immediateRender:false},12.48);",
+    "tl.set(\"#cm0\",{opacity:0},12.73);",
+    "tl.fromTo(\"#rb1\",{x:80,opacity:0},{x:0,opacity:1,duration:0.2,immediateRender:false},12.68);",
+    "tl.fromTo(\"#cm2\",{rotationX:-90,opacity:1},{rotationX:0,duration:0.25,ease:\"power2.out\",immediateRender:false},13.03);",
+    "tl.set(\"#cm1\",{opacity:0},13.28);",
+    "tl.fromTo(\"#rb2\",{x:80,opacity:0},{x:0,opacity:1,duration:0.2,immediateRender:false},13.23);",
+    "tl.fromTo(\"#tg\",{y:40,opacity:0},{y:0,opacity:1,duration:0.2,immediateRender:false},13.42);",
+    "tl.to(\"#sw2 i\",{x:30,duration:0.12,yoyo:true,repeat:3},13.77);",
+    "tl.fromTo(\"#lk3\",{opacity:0},{opacity:1,duration:0.12,immediateRender:false},14.45);",
+    "tl.fromTo(\"#lk3 svg\",{scale:2.4},{scale:1,duration:0.18,ease:\"power3.in\",immediateRender:false},14.45);",
+    "tl.set(\"#c0\",{attr:{class:\"chip on\"}},5.05);",
+    "tl.set(\"#c0\",{attr:{class:\"chip ok\"}},8.64);tl.set(\"#c1\",{attr:{class:\"chip on\"}},8.64);",
+    "tl.set(\"#c1\",{attr:{class:\"chip no\"}},10.96);",
+    "tl.set(\"#c2\",{attr:{class:\"chip on\"}},11.88);",
+    "tl.set(\"#c2\",{attr:{class:\"chip no\"}},14.45);",
+    "tl.set(\"#g3 .dim\",{opacity:0},0);",
+    "tl.set(\"#g3 .tot\",{opacity:0},0);",
+    "tl.fromTo(\"#g3 .dim\",{opacity:0},{opacity:1,duration:0.2,immediateRender:false},15.30);",
+    "tl.set(\"#n0\",{opacity:0},0);",
+    "tl.fromTo(\"#n0\",{y:-90,opacity:0},{y:0,opacity:1,duration:0.22,ease:\"power2.out\",immediateRender:false},15.57);",
+    "tl.set(\"#n1\",{opacity:0},0);",
+    "tl.fromTo(\"#n1\",{y:-90,opacity:0},{y:0,opacity:1,duration:0.22,ease:\"power2.out\",immediateRender:false},16.57);",
+    "tl.set(\"#n2\",{opacity:0},0);",
+    "tl.fromTo(\"#n2\",{y:-90,opacity:0},{y:0,opacity:1,duration:0.22,ease:\"power2.out\",immediateRender:false},16.89);",
+    "tl.fromTo(\"#g3 .tot\",{scale:2.2,opacity:0},{scale:1,opacity:1,duration:0.18,ease:\"power3.in\",immediateRender:false},17.18);"
+   ]
+  },
+  {
+   "id": "g2",
+   "start": 5.05,
+   "end": 15.28,
+   "html": "<div class=\"g scene\"><div class=\"chips\"><div class=\"chip\" id=\"c0\">1 เขียนรายงาน</div><div class=\"chip\" id=\"c1\">2 ดึงตัวเลข</div><div class=\"chip\" id=\"c2\">3 รันทุกเดือน</div></div><div class=\"gpt\" id=\"gpt\"><div class=\"gtop\"><svg class=\"gico\" viewBox=\"0 0 24 24\"><path d=\"M4 7h16M4 12h11M4 17h16\" stroke=\"#5D5D5D\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><b>ChatGPT<i>⌄</i></b><svg class=\"gico\" viewBox=\"0 0 24 24\"><path d=\"M4 20h4l10-10-4-4L4 16z\" fill=\"none\" stroke=\"#5D5D5D\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg></div><div class=\"gu\" id=\"gu\">ช่วยเขียนรายงานยอดขายเดือนตุลาคมให้หน่อย</div><div class=\"ga\" id=\"ga\"><h5><span class=\"tk\" data-i=\"0\">ราย</span><span class=\"tk\" data-i=\"1\">งาน</span><span class=\"tk\" data-i=\"2\">ยอด</span><span class=\"tk\" data-i=\"3\">ขาย</span><span class=\"tk\" data-i=\"4\"> เดื</span><span class=\"tk\" data-i=\"5\">อนตุ</span><span class=\"tk\" data-i=\"6\">ลาค</span><span class=\"tk\" data-i=\"7\">ม</span></h5><div class=\"\"><span class=\"tk\" data-i=\"8\">ภาพ</span><span class=\"tk\" data-i=\"9\">รวม</span><span class=\"tk\" data-i=\"10\">: ย</span><span class=\"tk\" data-i=\"11\">อดข</span><span class=\"tk\" data-i=\"12\">ายเ</span><span class=\"tk\" data-i=\"13\">ดือน</span><span class=\"tk\" data-i=\"14\">นี้เติ</span><span class=\"tk\" data-i=\"15\">บโต</span><span class=\"tk\" data-i=\"16\">ต่อเ</span><span class=\"tk\" data-i=\"17\">นื่อง</span><span class=\"tk\" data-i=\"18\"> สิน</span><span class=\"tk\" data-i=\"19\">ค้าก</span><span class=\"tk\" data-i=\"20\">ลุ่มห</span><span class=\"tk\" data-i=\"21\">ลักยั</span><span class=\"tk\" data-i=\"22\">งทำ</span><span class=\"tk\" data-i=\"23\">ราย</span><span class=\"tk\" data-i=\"24\">ได้ม</span><span class=\"tk\" data-i=\"25\">ากที่</span><span class=\"tk\" data-i=\"26\">สุด</span></div><div class=\"li\"><span class=\"tk\" data-i=\"27\">• ย</span><span class=\"tk\" data-i=\"28\">อดข</span><span class=\"tk\" data-i=\"29\">ายร</span><span class=\"tk\" data-i=\"30\">วม:</span><span class=\"tk\" data-i=\"31\"> </span><span class=\"tk ph\" id=\"ph0\" data-i=\"32\">ใส่ตัวเลข</span><span class=\"tk\" data-i=\"33\"> บา</span><span class=\"tk\" data-i=\"34\">ท</span></div><div class=\"li\"><span class=\"tk\" data-i=\"35\">• ก</span><span class=\"tk\" data-i=\"36\">ำไร</span><span class=\"tk\" data-i=\"37\">สุทธิ</span><span class=\"tk\" data-i=\"38\">: </span><span class=\"tk ph\" id=\"ph1\" data-i=\"39\">ใส่ตัวเลข</span><span class=\"tk\" data-i=\"40\"> บา</span><span class=\"tk\" data-i=\"41\">ท</span></div><div class=\"li\"><span class=\"tk\" data-i=\"42\">• เ</span><span class=\"tk\" data-i=\"43\">ทียบ</span><span class=\"tk\" data-i=\"44\">เดือ</span><span class=\"tk\" data-i=\"45\">นก่อ</span><span class=\"tk\" data-i=\"46\">น: </span><span class=\"tk ph\" id=\"ph2\" data-i=\"47\">ใส่ตัวเลข</span><span class=\"tk\" data-i=\"48\"> %</span></div><div class=\"\"><span class=\"tk\" data-i=\"49\">ข้อเ</span><span class=\"tk\" data-i=\"50\">สนอ</span><span class=\"tk\" data-i=\"51\">แนะ</span><span class=\"tk\" data-i=\"52\">: เ</span><span class=\"tk\" data-i=\"53\">พิ่มง</span><span class=\"tk\" data-i=\"54\">บโฆ</span><span class=\"tk\" data-i=\"55\">ษณา</span><span class=\"tk\" data-i=\"56\">ให้สิ</span><span class=\"tk\" data-i=\"57\">นค้า</span><span class=\"tk\" data-i=\"58\">ขาย</span><span class=\"tk\" data-i=\"59\">ดี แ</span><span class=\"tk\" data-i=\"60\">ละติ</span><span class=\"tk\" data-i=\"61\">ดตา</span><span class=\"tk\" data-i=\"62\">มสต็</span><span class=\"tk\" data-i=\"63\">อกทุ</span><span class=\"tk\" data-i=\"64\">กสัป</span><span class=\"tk\" data-i=\"65\">ดาห์</span></div></div><div class=\"gok\" id=\"gok\"><svg viewBox=\"0 0 24 24\" width=\"40\" height=\"40\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#22C55E\"/><path d=\"M6.5 12.5l3.5 3.5 7.5-8\" stroke=\"#fff\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> เขียนให้ได้</div><div class=\"gin\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\" stroke=\"#5D5D5D\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span class=\"sp\" id=\"gtyp\">ถามอะไรก็ได้</span><span class=\"gsend\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\"><path d=\"M12 19V6M6 11l6-6 6 6\" stroke=\"#fff\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div></div><div class=\"xl\" id=\"xl\"><div class=\"xlh\"><span class=\"xi\">X</span>ยอดขาย.xlsx</div><div class=\"xg\"><div class=\"hd\" id=\"x00\"></div><div class=\"hd\" id=\"x01\">A</div><div class=\"hd\" id=\"x02\">B</div><div class=\"hd\" id=\"x03\">C</div><div class=\"hd\" id=\"x04\">D</div><div class=\"hd\" id=\"x10\">1</div><div class=\"th\" id=\"x11\">เดือน</div><div class=\"th\" id=\"x12\">ยอดขาย</div><div class=\"th\" id=\"x13\">กำไร</div><div class=\"th\" id=\"x14\">เติบโต</div><div class=\"hd\" id=\"x20\">2</div><div class=\"\" id=\"x21\">ส.ค.</div><div class=\"\" id=\"x22\">412,500</div><div class=\"\" id=\"x23\">123,750</div><div class=\"\" id=\"x24\">+4%</div><div class=\"hd\" id=\"x30\">3</div><div class=\"\" id=\"x31\">ก.ย.</div><div class=\"\" id=\"x32\">455,200</div><div class=\"\" id=\"x33\">145,700</div><div class=\"\" id=\"x34\">+10%</div><div class=\"hd\" id=\"x40\">4</div><div class=\"\" id=\"x41\">ต.ค.</div><div class=\"\" id=\"x42\">498,900</div><div class=\"\" id=\"x43\">164,700</div><div class=\"\" id=\"x44\">+9.6%</div></div><div class=\"cur\" id=\"cur\"><svg viewBox=\"0 0 24 24\" width=\"84\" height=\"84\"><path d=\"M4 2l14 9-6.5 1.3L15 20l-3 1.5-3.6-7.6L4 18z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg></div></div><div class=\"fly\" id=\"fl0\">498,900</div><div class=\"fly\" id=\"fl1\">164,700</div><div class=\"manual\" id=\"man\"><span>ต้องคัดลอกเองทีละช่อง</span></div><div class=\"lk\" id=\"lk2\"><svg viewBox=\"0 0 24 24\" width=\"170\" height=\"170\"><circle cx=\"12\" cy=\"12\" r=\"11.5\" fill=\"#FF3B3B\"/><rect x=\"7\" y=\"11\" width=\"10\" height=\"7.5\" rx=\"1.6\" fill=\"#fff\"/><path d=\"M9 11V8.8a3 3 0 0 1 6 0V11\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/></svg><p>ต้องซื้ออีกคอร์ส</p><small>AI ตัวนี้ดึงตัวเลขจาก Excel<br>ให้เองไม่ได้</small></div><div class=\"calw\"><div class=\"cal1\" id=\"cm0\"><div class=\"m\">พ.ย.</div><div class=\"d\">1</div></div><div class=\"cal1\" id=\"cm1\"><div class=\"m\">ธ.ค.</div><div class=\"d\">1</div></div><div class=\"cal1\" id=\"cm2\"><div class=\"m\">ม.ค.</div><div class=\"d\">1</div></div></div><div class=\"reb\" id=\"rb0\" style=\"top:900px\"><em>ครั้งที่ 2</em><span>ช่วยเขียนรายงานเดือน พ.ย. อีกที</span></div><div class=\"reb\" id=\"rb1\" style=\"top:996px\"><em>ครั้งที่ 3</em><span>ช่วยเขียนรายงานเดือน ธ.ค. อีกที</span></div><div class=\"reb\" id=\"rb2\" style=\"top:1092px\"><em>ครั้งที่ 4</em><span>ช่วยเขียนรายงานเดือน ม.ค. อีกที</span></div><div class=\"tgl\" id=\"tg\">ให้ทำเองทุกเดือน<div class=\"sw2\" id=\"sw2\"><i></i></div></div><div class=\"lk\" id=\"lk3\"><svg viewBox=\"0 0 24 24\" width=\"170\" height=\"170\"><circle cx=\"12\" cy=\"12\" r=\"11.5\" fill=\"#FF3B3B\"/><rect x=\"7\" y=\"11\" width=\"10\" height=\"7.5\" rx=\"1.6\" fill=\"#fff\"/><path d=\"M9 11V8.8a3 3 0 0 1 6 0V11\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/></svg><p>ต้องซื้ออีกคอร์ส</p><small>ทำเองทุกเดือน<br>ต้องใช้ AI อีกตัวหนึ่ง</small></div></div>",
+   "js": []
+  },
+  {
+   "id": "g3",
+   "start": 15.28,
+   "end": 18.01,
+   "html": "<div class=\"g\"><div class=\"dim\"></div><div class=\"nt\" id=\"n0\" style=\"top:300px\"><div class=\"ic\">฿</div><div class=\"tx\"><div class=\"t1\">ตัดบัตรสำเร็จ</div><div class=\"t2\">ค่าคอร์ส AI คอร์สที่ 1</div></div><div class=\"am\">-5,000</div></div><div class=\"nt\" id=\"n1\" style=\"top:496px\"><div class=\"ic\">฿</div><div class=\"tx\"><div class=\"t1\">ตัดบัตรสำเร็จ</div><div class=\"t2\">ค่าคอร์ส AI คอร์สที่ 2</div></div><div class=\"am\">-5,000</div></div><div class=\"nt\" id=\"n2\" style=\"top:692px\"><div class=\"ic\">฿</div><div class=\"tx\"><div class=\"t1\">ตัดบัตรสำเร็จ</div><div class=\"t2\">ค่าคอร์ส AI คอร์สที่ 3</div></div><div class=\"am\">-5,000</div></div><div class=\"tot\"><div class=\"a\">จ่ายไปแล้ว</div><div class=\"b\">-15,000</div></div></div>",
+   "js": []
+  }
+ ],
+ "css": "\n.hk{position:absolute;inset:0;font-family:Kanit}\n.hkv{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 42%,rgba(255,0,0,0) 62%,rgba(220,0,30,.8) 100%)}\n.hkt{position:absolute;left:0;width:1080px;top:1180px;transform:translateY(-50%);text-align:center;color:#fff;\n  text-shadow:0 6px 14px rgba(0,0,0,.6);-webkit-text-stroke:5px rgba(10,6,25,.85);paint-order:stroke fill}\n.hkt .s{font-weight:700;font-size:56px;display:flex;align-items:center;justify-content:center;gap:14px}\n.hkt .b{font-weight:900;font-size:128px;line-height:1.1;color:#F8A808;display:inline-block}\n.bn{position:absolute;width:170px;height:84px;border-radius:10px;background:linear-gradient(135deg,#F06C7A,#C8323F);border:4px solid #FFE0E4;\n  box-shadow:0 8px 18px rgba(0,0,0,.35);color:#FFE6EA;font-weight:900;font-size:44px;display:flex;align-items:center;justify-content:center}\n\n.g{position:absolute;inset:0;font-family:Kanit;color:#fff}\n.stamp{position:absolute;left:0;width:1080px;top:1060px;text-align:center}\n.stamp span{display:inline-block;font-weight:900;font-size:176px;line-height:1.05;color:#FF3B3B;border:12px solid #FF3B3B;border-radius:28px;\n  padding:0 46px 22px;background:rgba(255,255,255,.92);transform:rotate(-7deg);box-shadow:0 18px 50px rgba(0,0,0,.45)}\n.redv{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(255,0,0,0) 40%,rgba(200,0,20,.75) 100%)}\n.panel{position:absolute;left:50px;width:980px;top:1000px;background:rgba(12,6,30,.82);border-radius:34px;padding:30px 30px 34px;box-shadow:0 20px 60px rgba(0,0,0,.5)}\n.ptitle{font-weight:800;font-size:54px;text-align:center;margin-bottom:24px}\n.ptitle b{color:#F8A808}\n.boxes{display:flex;gap:24px;justify-content:center}\n.bx{width:290px;height:250px;border-radius:26px;background:rgba(255,255,255,.1);border:5px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}\n.bx .n{font-weight:900;font-size:40px;width:64px;height:64px;border-radius:50%;background:#fff;color:#14082E;display:flex;align-items:center;justify-content:center}\n.bx .l{font-weight:700;font-size:40px;line-height:1.15;text-align:center}\n.bx .st{position:absolute;top:-30px;right:-22px}\n.bx .sl{font-weight:700;font-size:32px}\n.bx.ok{border-color:#22C55E;background:rgba(34,197,94,.18)}\n.bx.no{border-color:#FF3B3B;background:rgba(255,59,59,.18)}\n.ok .sl{color:#4ADE80}.no .sl{color:#FF7A7A}\n.scene{position:absolute;inset:0;background:radial-gradient(ellipse 80% 45% at 50% 30%,#6F31FA44 0%,rgba(111,49,250,0) 100%),linear-gradient(180deg,#14082E 0%,#3A1A5C 100%)}\n.chips{position:absolute;top:280px;left:0;width:1080px;display:flex;justify-content:center;gap:18px}\n.chip{font-weight:700;font-size:38px;padding:10px 26px 16px;border-radius:40px;background:rgba(255,255,255,.12);color:#C9C0D9;border:4px solid transparent;display:flex;align-items:center;gap:10px}\n.chip.on{background:#F8A808;color:#14082E}\n.chip.ok{background:rgba(34,197,94,.22);color:#86EFAC;border-color:#22C55E}\n.chip.no{background:rgba(255,59,59,.22);color:#FFB4B4;border-color:#FF3B3B}\n.card{position:absolute;left:70px;width:940px;top:420px;height:880px;background:#fff;border-radius:36px;color:#1E1433;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.5)}\n.ch{height:96px;background:#F3F0F8;display:flex;align-items:center;padding:0 34px;font-weight:700;font-size:38px;gap:16px;color:#3B2A5C}\n.dot{width:22px;height:22px;border-radius:50%;background:#6F31FA}\n.ub{margin:34px 34px 0 auto;width:fit-content;max-width:720px;background:#6F31FA;color:#fff;font-size:38px;font-weight:500;padding:18px 30px 24px;border-radius:30px 30px 6px 30px}\n.ab{margin:26px 34px 0 34px;background:#F3F0F8;border-radius:30px 30px 30px 6px;padding:26px 30px}\n.ab h4{font-size:40px;font-weight:800;margin-bottom:16px}\n.bar{height:26px;border-radius:13px;background:#CFC6DE;margin:16px 0;transform-origin:0 50%}\n.badge{position:absolute;left:0;width:940px;bottom:40px;text-align:center}\n.badge span{display:inline-flex;align-items:center;gap:14px;font-weight:800;font-size:44px;padding:12px 34px 18px;border-radius:50px}\n.badge.ok span{background:#DCFCE7;color:#15803D}\n.lockov{position:absolute;inset:0;background:rgba(40,0,10,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}\n.lockov p{font-weight:900;font-size:66px;color:#fff;background:#FF3B3B;padding:10px 40px 20px;border-radius:24px}\n.lockov small{font-weight:700;font-size:44px;color:#FFD0D0}\n.grid{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 34px 0;border:3px solid #D9D2E6;border-radius:14px;overflow:hidden}\n.grid div{font-size:34px;font-weight:500;padding:14px 16px;border-right:2px solid #E6E0F0;border-bottom:2px solid #E6E0F0;text-align:right}\n.grid div.h{background:#E9F7EF;color:#166534;font-weight:700;text-align:center}\n.rep{margin:34px 34px 0;background:#F3F0F8;border-radius:24px;padding:24px 30px;font-size:40px;font-weight:700}\n.rep i{font-style:normal;color:#FF3B3B}\n.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:26px 34px 0}\n.cal div{height:78px;border-radius:14px;background:#F3F0F8;font-size:30px;font-weight:600;padding:8px 12px;color:#6B5E85}\n.cal div.d1{background:#6F31FA;color:#fff}\n.tg{margin:30px 34px 0;display:flex;align-items:center;justify-content:space-between;background:#F3F0F8;border-radius:24px;padding:22px 30px;font-size:38px;font-weight:700}\n.sw{width:120px;height:66px;border-radius:33px;background:#CFC6DE;position:relative}\n.sw i{position:absolute;top:7px;left:7px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}\n.dim{position:absolute;inset:0;background:rgba(8,6,22,.66)}\n.nt{position:absolute;left:60px;width:960px;height:170px;background:rgba(250,248,255,.97);border-radius:36px;display:flex;align-items:center;gap:26px;padding:0 34px;color:#1E1433;box-shadow:0 16px 40px rgba(0,0,0,.45)}\n.nt .ic{width:104px;height:104px;border-radius:26px;background:#6F31FA;color:#fff;font-weight:900;font-size:60px;display:flex;align-items:center;justify-content:center}\n.nt .tx{flex:1}\n.nt .t1{font-weight:800;font-size:38px}.nt .t2{font-weight:500;font-size:34px;color:#5B4E75}\n.nt .am{font-weight:900;font-size:52px;color:#E11D2E}\n.tot{position:absolute;left:0;width:1080px;top:960px;text-align:center}\n.tot .a{font-weight:700;font-size:60px}\n.tot .b{font-weight:900;font-size:170px;line-height:1.05;color:#FF3B3B;text-shadow:0 10px 30px rgba(0,0,0,.6),0 0 2px #fff}\n\n@font-face{font-family:'KanitR';src:url('assets/fonts/Kanit-Regular.ttf');font-weight:400}\n@font-face{font-family:'KanitM';src:url('assets/fonts/Kanit-Medium.ttf');font-weight:500}\n.gpt{position:absolute;left:50px;width:980px;top:400px;height:980px;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.5);color:#0D0D0D;font-family:NotoThai;transform-origin:50% 0}\n.gtop{height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #ECECEC}\n.gtop b{font-family:KanitM;font-weight:500;font-size:38px;color:#0D0D0D}\n.gtop b i{font-style:normal;color:#8E8E8E;font-size:30px;margin-left:8px}\n.gico{width:44px;height:44px}\n.gu{margin:30px 30px 0 auto;width:fit-content;max-width:760px;background:#F4F4F4;border-radius:30px;padding:16px 28px 20px;font-size:38px;line-height:1.45}\n.ga{margin:28px 40px 0 40px;font-size:37px;line-height:1.55}\n.ga h5{font-family:KanitM;font-weight:500;font-size:46px;margin:0 0 8px}\n.ga .li{margin-left:6px}\n.ph{display:inline-block;background:#ECECF1;color:#6E6E80;border-radius:10px;padding:0 12px;font-family:KanitM;font-weight:500}\n.ph.fill{background:#DCFCE7;color:#15803D;box-shadow:0 0 0 3px #22C55E}\n.ph.bad{background:#FFE1E3;color:#E11D2E;box-shadow:0 0 0 3px #FF3B3B}\n.gin{position:absolute;left:30px;right:30px;bottom:26px;height:96px;border-radius:48px;border:1px solid #E3E3E3;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;align-items:center;padding:0 18px 0 30px;gap:18px;font-size:32px;color:#8E8E8E}\n.gin .sp{flex:1}\n.gsend{width:62px;height:62px;border-radius:50%;background:#0D0D0D;display:flex;align-items:center;justify-content:center}\n.gok{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;display:flex;align-items:center;gap:10px;background:#DCFCE7;color:#15803D;font-family:KanitM;font-weight:500;font-size:36px;padding:8px 24px 12px;border-radius:40px}\n.xl{position:absolute;left:50px;width:980px;top:880px;height:500px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.55);font-family:NotoThai;color:#222}\n.xlh{height:78px;background:#107C41;color:#fff;display:flex;align-items:center;gap:16px;padding:0 28px;font-family:KanitM;font-weight:500;font-size:34px}\n.xlh .xi{width:46px;height:46px;border-radius:8px;background:#fff;color:#107C41;font-family:Kanit;font-weight:900;font-size:32px;display:flex;align-items:center;justify-content:center}\n.xg{display:grid;grid-template-columns:70px repeat(4,1fr);font-size:32px}\n.xg div{height:66px;border-right:1px solid #E1E1E1;border-bottom:1px solid #E1E1E1;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;position:relative}\n.xg .hd{background:#F3F3F3;color:#666;justify-content:center;font-size:26px}\n.xg .th{font-family:KanitM;font-weight:500;justify-content:center;background:#F7FBF8}\n.xg .sel{outline:5px solid #107C41;outline-offset:-4px;background:#E8F4EC}\n.cur{position:absolute;left:0;top:0;width:84px;height:84px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}\n.fly{position:absolute;left:0;top:0;font-family:KanitM;font-weight:500;font-size:40px;color:#107C41;background:#fff;border:3px solid #107C41;border-radius:12px;padding:0 12px 4px;box-shadow:0 10px 20px rgba(0,0,0,.3)}\n.manual{position:absolute;right:70px;top:886px;text-align:right}\n.manual span{display:inline-block;font-family:Kanit;font-weight:700;font-size:38px;color:#fff;background:#E11D2E;border-radius:16px;padding:6px 26px 12px}\n.lk{position:absolute;left:50px;width:980px;top:400px;height:980px;border-radius:34px;background:rgba(40,0,10,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}\n.lk p{font-family:Kanit;font-weight:900;font-size:70px;color:#fff;background:#FF3B3B;padding:10px 42px 22px;border-radius:24px}\n.lk small{font-family:Kanit;font-weight:700;font-size:44px;color:#FFD0D0;text-align:center;line-height:1.3}\n.calw{position:absolute;left:290px;width:500px;top:420px;height:440px;perspective:1600px}\n.cal1{position:absolute;inset:0;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.5);text-align:center;transform-origin:50% 0;backface-visibility:hidden}\n.cal1 .m{height:120px;background:#E11D2E;color:#fff;font-family:Kanit;font-weight:700;font-size:56px;display:flex;align-items:center;justify-content:center}\n.cal1 .d{font-family:Kanit;font-weight:900;font-size:230px;line-height:1.25;color:#1E1433}\n.reb{position:absolute;left:90px;width:900px;font-family:NotoThai;font-size:32px;color:#0D0D0D;display:flex;justify-content:flex-end;align-items:center;gap:16px}\n.reb span{background:#F4F4F4;border-radius:28px;padding:12px 26px 16px}\n.reb em{font-style:normal;font-family:Kanit;font-weight:700;font-size:30px;color:#fff;background:#E11D2E;border-radius:30px;padding:2px 16px 6px;white-space:nowrap}\n.tgl{position:absolute;left:90px;width:900px;top:1230px;height:110px;background:#fff;border-radius:28px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-family:Kanit;font-weight:700;font-size:40px;color:#1E1433;box-shadow:0 14px 34px rgba(0,0,0,.4)}\n.sw2{width:130px;height:70px;border-radius:35px;background:#CFC6DE;position:relative}\n.sw2 i{position:absolute;top:8px;left:8px;width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}\n"
+}

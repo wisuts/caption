@@ -1,0 +1,218 @@
+{
+  "_note": "ตัวเลขทั้งหมดวัดจากคลิป 20/21/22 (ref1/ref2/ref3) ดูที่มาและระดับความมั่นใจใน style-guide.md สคริปต์อ่านไฟล์นี้ แก้ค่าที่นี่ ไม่ต้องแก้โค้ด",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "vcodec": "libx264",
+    "crf": 18,
+    "acodec": "aac",
+    "abitrate": "192k",
+    "ar": 48000,
+    "_fps_note": "ตั้งเป็นอย่างอื่นได้ด้วยตัวแปรสภาพแวดล้อม SKILLPASS_FPS (เช่น 25 เมื่อฟุตเป็น 25/50 fps จะไม่กระตุก)"
+  },
+  "colors": {
+    "text": "#F8F8F8",
+    "hl_orange": "#F8A808",
+    "hl_cream": "#F8E898",
+    "hl_lavender": "#D8B8F8",
+    "brand_yellow": "#F5C609",
+    "brand_purple": "#A246E7",
+    "brand_deep_purple": "#482269",
+    "brand_magenta": "#DA037F",
+    "card_bg": "#080818",
+    "card_glow": "#9B3FEA",
+    "sub_box": "rgba(0,0,0,0.60)",
+    "shadow": "rgba(0,0,0,0.55)",
+    "super_band": "rgba(8,8,24,0.80)",
+    "brand_pink": "#FBA1D7",
+    "tag_mute": "#8B8FA3"
+  },
+  "fonts": {
+    "pop": {
+      "family": "Kanit",
+      "file": "Kanit-Bold.ttf",
+      "weight": 700,
+      "italic": false
+    },
+    "pop_heavy": {
+      "family": "Kanit",
+      "file": "Kanit-Black.ttf",
+      "weight": 900,
+      "italic": true
+    },
+    "card": {
+      "family": "Kanit",
+      "file": "Kanit-SemiBold.ttf",
+      "weight": 600,
+      "italic": false
+    },
+    "sub": {
+      "family": "NotoThai",
+      "file": "NotoSansThai.ttf",
+      "weight": 400,
+      "italic": false
+    }
+  },
+  "layout": {
+    "_comment": "px จากขอบบนของจอ 1920 สูง",
+    "logo": {
+      "x_right": 1035,
+      "y_top": 118,
+      "width": 330,
+      "opacity": 0.9
+    },
+    "sub": {
+      "box_top": 1440,
+      "box_h": 84,
+      "font_px": 40,
+      "pad_x": 24,
+      "radius": 6,
+      "max_chars": 24,
+      "min_dur_s": 0.8,
+      "max_dur_s": 1.8
+    },
+    "pop": {
+      "y_center": 1200,
+      "font_px_big": 130,
+      "font_px_mid": 100,
+      "line_gap": 1.08,
+      "max_lines": 2,
+      "max_chars_per_line": 14,
+      "stroke_px": 0
+    },
+    "card_pop": {
+      "y_center": 960,
+      "font_px_big": 150,
+      "font_px_small": 70
+    },
+    "super": {
+      "font_px": 64,
+      "y_center": 1180,
+      "rise_px": 16,
+      "_note": "ซุปเปอร์แบบบรีฟโฆษณา: แถบทึบ ไม่เด้ง เว้นขอบบน 250 ล่าง 350 px",
+      "big_px": 104,
+      "small_px": 52,
+      "min_hold_s": 0.8,
+      "max_words": 5
+    },
+    "compare": {
+      "y_center": 1120
+    },
+    "label": {
+      "y": 330,
+      "font_px": 50
+    }
+  },
+  "pop_motion": {
+    "rise_in_s": 0.2,
+    "rise_px": 40,
+    "fade_out_s": 0.1,
+    "typewriter_chars_per_s": 12,
+    "cursor": "|",
+    "hold_min_s": 1.2,
+    "hold_max_s": 3.0,
+    "hook_lines_start_s": 0.0
+  },
+  "motion": {
+    "push_per_s": 0.0,
+    "push_max": 0.12,
+    "anchor_y": 0.12,
+    "reframe_every_s": 3.2,
+    "reframe_alt_scale": 1.18,
+    "base_scale": 1.0
+  },
+  "cut": {
+    "min_gap_to_cut_s": 0.2,
+    "pad_before_s": 0.08,
+    "pad_after_s": 0.12,
+    "fillers": [
+      "เอ่อ",
+      "อ่า",
+      "อืม",
+      "เอ้อ"
+    ],
+    "fade_ms": 8
+  },
+  "transitions": {
+    "flash": {
+      "dur_s": 0.18,
+      "colors": [
+        "#FFFFFF",
+        "#FF2D9A",
+        "#FFE45E",
+        "#FF8A3D"
+      ],
+      "peak_opacity": 1.0
+    },
+    "whip": {
+      "dur_s": 0.2
+    },
+    "ring": {
+      "dur_s": 0.5
+    },
+    "tiles": {
+      "dur_s": 0.3
+    },
+    "share_of_cuts_with_effect": [
+      0.35,
+      0.5
+    ],
+    "rule": "ใช้เมื่อสลับ คนพูด <-> ภาพแทรก/การ์ด ส่วนคนพูดต่อเนื่องใช้ตัดตรง"
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "true_peak": -1.0,
+    "lra_max": 4.0,
+    "music_under_speech_db": -12.0,
+    "sfx_gain_db": -12.0,
+    "music_fade_out_s": 1.0,
+    "voice_clean": "highpass=f=100:poles=2,afftdn=nr=16:nf=-38:tn=1,agate=threshold=0.03:ratio=4:attack=4:release=180:range=0.18,acompressor=threshold=0.063:ratio=3:attack=8:release=180:makeup=3"
+  },
+  "endcard": {
+    "dur_s": 2.0,
+    "fade_s": 0.3,
+    "layout": "stacked",
+    "icon_w": 220,
+    "icon_top": 760,
+    "wordmark_w": 540,
+    "wordmark_top": 1030
+  },
+  "hook": {
+    "dur_s": 3.0,
+    "cuts_allowed": 1
+  },
+  "targets": {
+    "_comment": "style_check.py ใช้ตรวจผลลัพธ์",
+    "visual_change_mean_s_max": 3.0,
+    "shot_mean_s": [
+      1.8,
+      3.0
+    ],
+    "sub_dur_median_s": [
+      0.9,
+      1.9
+    ],
+    "sub_chars_max": 26,
+    "lufs": [
+      -13.5,
+      -10.5
+    ],
+    "endcard_s": [
+      1.5,
+      3.0
+    ],
+    "cuts_first_3s_max": 1
+  },
+  "asr_fixes": {
+    "Skill Plus": "Skill Pass",
+    "Skill Class": "Skill Pass",
+    "Skillpass": "Skill Pass",
+    "Cost": "คอร์ส",
+    "cost": "คอร์ส"
+  },
+  "safe_margin_px": {
+    "top": 250,
+    "bottom": 350
+  }
+}

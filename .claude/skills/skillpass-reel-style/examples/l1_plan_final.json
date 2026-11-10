@@ -1,0 +1,678 @@
+{
+ "footage": "temp/l1/cut.mp4",
+ "duration": 48.88,
+ "logo": null,
+ "text_style": "plain",
+ "music": null,
+ "captions": [
+  {
+   "start": 0.05,
+   "end": 2.0,
+   "text": "เขาบอกว่าทักษะผู้บริหาร"
+  },
+  {
+   "start": 2.0,
+   "end": 3.46,
+   "text": "ต้องเรียนจากประสบการณ์"
+  },
+  {
+   "start": 3.48,
+   "end": 4.92,
+   "text": "แปลว่าคุณต้องพลาดก่อน"
+  },
+  {
+   "start": 4.92,
+   "end": 5.86,
+   "text": "ถึงจะเก่งขึ้น"
+  },
+  {
+   "start": 5.86,
+   "end": 7.14,
+   "text": "แล้วมันต้องเป็นแบบนั้น"
+  },
+  {
+   "start": 7.14,
+   "end": 7.78,
+   "text": "จริงเหรอคะ"
+  },
+  {
+   "start": 7.92,
+   "end": 9.8,
+   "text": "กว่าคุณจะรู้ว่าสั่งงานแบบไหน"
+  },
+  {
+   "start": 9.8,
+   "end": 11.36,
+   "text": "ทีมถึงจะเข้าใจตรงกัน"
+  },
+  {
+   "start": 11.36,
+   "end": 12.2,
+   "text": "แล้วก็มีคนลาออก"
+  },
+  {
+   "start": 12.2,
+   "end": 13.32,
+   "text": "ไปเยอะหลายคนแล้วค่ะ"
+  },
+  {
+   "start": 13.44,
+   "end": 14.98,
+   "text": "ใน Skill Pass Business Leader"
+  },
+  {
+   "start": 15.5,
+   "end": 16.4,
+   "text": "เราเลยรวมเรื่องที่"
+  },
+  {
+   "start": 16.4,
+   "end": 17.62,
+   "text": "ไม่มีใครสอนไว้ให้แล้ว"
+  },
+  {
+   "start": 17.62,
+   "end": 18.48,
+   "text": "อย่างแรก"
+  },
+  {
+   "start": 18.54,
+   "end": 20.44,
+   "text": "โค้ชลูกน้องยังไงให้เก่งขึ้นเอง"
+  },
+  {
+   "start": 20.48,
+   "end": 21.95,
+   "text": "ไม่ใช่แค่สั่งให้ทำตาม"
+  },
+  {
+   "start": 22.0,
+   "end": 22.65,
+   "text": "อย่างที่สอง"
+  },
+  {
+   "start": 22.71,
+   "end": 24.62,
+   "text": "บอกเขาว่างานยังไม่ดีพอ"
+  },
+  {
+   "start": 24.68,
+   "end": 26.22,
+   "text": "โดยที่เขาไม่เสียกำลังใจ"
+  },
+  {
+   "start": 26.22,
+   "end": 27.34,
+   "text": "อย่างที่สาม"
+  },
+  {
+   "start": 27.44,
+   "end": 29.34,
+   "text": "รั้งคนเก่งไม่ให้ไปอยู่กับคู่แข่ง"
+  },
+  {
+   "start": 29.34,
+   "end": 30.5,
+   "text": "และอย่างที่สี่ค่ะ"
+  },
+  {
+   "start": 30.55,
+   "end": 32.36,
+   "text": "เป็นผู้นำโดยไม่ต้องเสียงดัง"
+  },
+  {
+   "start": 32.42,
+   "end": 34.32,
+   "text": "สำหรับคนที่ไม่ใช่สายพูดเก่ง"
+  },
+  {
+   "start": 34.36,
+   "end": 36.46,
+   "text": "แต่เรียนได้ ไม่ต้องรอให้พลาดก่อน"
+  },
+  {
+   "start": 36.56,
+   "end": 38.18,
+   "text": "รวมไว้ให้แล้ว 81 คอร์ส"
+  },
+  {
+   "start": 38.2,
+   "end": 39.74,
+   "text": "ตอนนี้ลดราคา 50%"
+  },
+  {
+   "start": 39.76,
+   "end": 41.76,
+   "text": "จาก 11,980 บาท"
+  },
+  {
+   "start": 41.76,
+   "end": 43.6,
+   "text": "เหลือ 5,990 บาท"
+  },
+  {
+   "start": 43.6,
+   "end": 45.56,
+   "text": "จะรอให้พลาดก่อนแล้วค่อยเก่งขึ้น"
+  },
+  {
+   "start": 45.56,
+   "end": 47.3,
+   "text": "หรือเรียนก่อนที่จะพลาดค่ะ"
+  },
+  {
+   "start": 47.3,
+   "end": 48.88,
+   "text": "กดลิงก์ใต้คลิปได้เลยค่ะ"
+  }
+ ],
+ "supers": [
+  {
+   "start": 0.15,
+   "end": 3.45,
+   "big": "ประสบการณ์",
+   "small": "ทักษะผู้บริหาร ต้องเรียนจาก",
+   "key": true
+  },
+  {
+   "start": 3.56,
+   "end": 5.96,
+   "big": "พลาดก่อน",
+   "small": "แปลว่าคุณต้อง"
+  },
+  {
+   "start": 6.0,
+   "end": 7.8,
+   "big": "จริงเหรอ?",
+   "small": "แต่ต้องเป็นแบบนั้น",
+   "key": true
+  },
+  {
+   "start": 7.98,
+   "end": 11.43,
+   "big": "เข้าใจตรงกัน",
+   "small": "กว่าทีมจะ"
+  },
+  {
+   "start": 11.44,
+   "end": 13.23,
+   "big": "คนลาออก",
+   "small": "ระหว่างทาง"
+  },
+  {
+   "start": 13.4,
+   "end": 15.1,
+   "big": "Business Leader",
+   "small": "Skill Pass",
+   "key": true
+  },
+  {
+   "start": 15.52,
+   "end": 17.62,
+   "big": "ไม่มีใครสอน",
+   "small": "เรื่องที่"
+  },
+  {
+   "start": 17.72,
+   "end": 21.9,
+   "big": "ให้เก่งขึ้นเอง",
+   "small": "ข้อ 1  โค้ชลูกน้อง"
+  },
+  {
+   "start": 22.75,
+   "end": 26.22,
+   "big": "ไม่เสียกำลังใจ",
+   "small": "ข้อ 2  งานยังไม่ดีพอ"
+  },
+  {
+   "start": 26.32,
+   "end": 29.64,
+   "big": "รั้งคนเก่งไว้",
+   "small": "ข้อ 3"
+  },
+  {
+   "start": 29.74,
+   "end": 34.22,
+   "big": "ไม่ต้องเสียงดัง",
+   "small": "ข้อ 4  เป็นผู้นำ"
+  },
+  {
+   "start": 34.36,
+   "end": 36.42,
+   "big": "เรียนได้",
+   "small": "ไม่ต้องรอพลาดก่อน",
+   "key": true
+  },
+  {
+   "start": 36.56,
+   "end": 38.14,
+   "big": "81 คอร์ส",
+   "small": "รวมไว้ให้แล้ว",
+   "key": true
+  },
+  {
+   "start": 43.68,
+   "end": 45.63,
+   "big": "แล้วค่อยเก่ง?",
+   "small": "จะรอให้พลาดก่อน"
+  },
+  {
+   "start": 45.68,
+   "end": 47.33,
+   "big": "เรียนก่อนพลาด",
+   "small": "หรือ",
+   "key": true
+  },
+  {
+   "start": 47.4,
+   "end": 48.88,
+   "big": "กดลิงก์ใต้คลิป",
+   "small": "ดูรายละเอียด"
+  }
+ ],
+ "inserts": [
+  {
+   "file": "/Users/artwisut/Desktop/marketingOS/workspace/docs/2026-10-14 - Skill Pass Reels 12 clips/_broll_A01/A0022.MP4",
+   "start": 6.0,
+   "end": 7.92,
+   "from": 55.6,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": "eq=gamma=1.22:contrast=1.3:saturation=1.4,colorbalance=rm=-0.02:rh=-0.03:bm=0.03:bh=0.03:gm=0.005,curves=all='0/0 0.16/0.09 0.5/0.5 0.84/0.93 1/1',vibrance=intensity=0.5,unsharp=5:5:0.4,colorchannelmixer=rr=1.05:gg=0.97:bb=1.07"
+  },
+  {
+   "file": "/Users/artwisut/Desktop/marketingOS/workspace/docs/2026-10-14 - Skill Pass Reels 12 clips/_broll_A01/A0021.MP4",
+   "start": 11.44,
+   "end": 12.78,
+   "from": 5.5,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": "eq=gamma=1.22:contrast=1.3:saturation=1.4,colorbalance=rm=-0.02:rh=-0.03:bm=0.03:bh=0.03:gm=0.005,curves=all='0/0 0.16/0.09 0.5/0.5 0.84/0.93 1/1',vibrance=intensity=0.5,unsharp=5:5:0.4,colorchannelmixer=rr=1.05:gg=0.97:bb=1.07"
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/l1/stock/m48479.mp4",
+   "start": 18.6,
+   "end": 20.48,
+   "from": 3.0,
+   "cx": 0.44,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": "eq=contrast=1.06:saturation=1.12,vibrance=intensity=0.25"
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/l1/stock/m50129.mp4",
+   "start": 24.68,
+   "end": 26.44,
+   "from": 2.4,
+   "cx": 0.53,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": "eq=contrast=1.06:saturation=1.12,vibrance=intensity=0.25"
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/l1/stock/m46755.mp4",
+   "start": 27.32,
+   "end": 29.56,
+   "from": 1.5,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": "eq=contrast=1.06:saturation=1.12,vibrance=intensity=0.25"
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/l1/stock/m49470.mp4",
+   "start": 30.56,
+   "end": 32.52,
+   "from": 3.0,
+   "cx": 0.45,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": "eq=contrast=1.06:saturation=1.12,vibrance=intensity=0.25"
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/l1/ceo/c05.mp4",
+   "start": 34.36,
+   "end": 36.56,
+   "from": 5.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  },
+  {
+   "file": "/Users/artwisut/Desktop/marketingOS/workspace/content/2026-11-03-leader-broll/02_course_wall_tilt_9x16.mp4",
+   "start": 12.78,
+   "end": 15.4,
+   "from": 2.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  },
+  {
+   "file": "/Users/artwisut/Desktop/marketingOS/workspace/content/2026-11-03-leader-broll/01_course_wall_scroll_9x16.mp4",
+   "start": 36.56,
+   "end": 38.2,
+   "from": 3.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/l1/ceo/c07.mp4",
+   "start": 15.4,
+   "end": 16.2,
+   "from": 2.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/l1/ceo/c04.mp4",
+   "start": 16.2,
+   "end": 16.96,
+   "from": 3.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  },
+  {
+   "file": "/Users/artwisut/Desktop/Caption/temp/l1/ceo/c02.mp4",
+   "start": 16.96,
+   "end": 17.72,
+   "from": 2.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "stab": false,
+   "grade": null,
+   "match": false
+  }
+ ],
+ "cards": [
+  {
+   "start": 38.2,
+   "end": 43.64,
+   "dim": 0.88,
+   "shift_y": -70,
+   "lines": [
+    {
+     "text": "ตอนนี้ลดราคา",
+     "px": 58,
+     "color": "white",
+     "weight": 500,
+     "at": 38.2
+    },
+    {
+     "text": "ลด 50%",
+     "px": 150,
+     "color": "orange",
+     "weight": 800,
+     "anim": "stamp",
+     "at": 39.04
+    },
+    {
+     "text": "จากเดิม 11,980 บาท",
+     "px": 60,
+     "color": "grey",
+     "weight": 500,
+     "at": 39.79,
+     "strike_at": 41.54
+    },
+    {
+     "text": "เหลือเพียง",
+     "px": 58,
+     "color": "white",
+     "weight": 500,
+     "at": 41.79
+    },
+    {
+     "text": "5,990",
+     "px": 190,
+     "color": "orange",
+     "weight": 800,
+     "anim": "pop",
+     "at": 42.06
+    },
+    {
+     "text": "บาท / ปี",
+     "px": 60,
+     "color": "white",
+     "weight": 500,
+     "at": 43.24
+    }
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "t": 6.0,
+   "type": "flash"
+  },
+  {
+   "t": 11.44,
+   "type": "flash"
+  },
+  {
+   "t": 12.78,
+   "type": "flash"
+  },
+  {
+   "t": 15.4,
+   "type": "flash"
+  },
+  {
+   "t": 18.6,
+   "type": "flash"
+  },
+  {
+   "t": 24.68,
+   "type": "flash"
+  },
+  {
+   "t": 27.32,
+   "type": "flash"
+  },
+  {
+   "t": 30.56,
+   "type": "flash"
+  },
+  {
+   "t": 32.52,
+   "type": "flash"
+  },
+  {
+   "t": 34.36,
+   "type": "flash"
+  },
+  {
+   "t": 36.56,
+   "type": "flash"
+  },
+  {
+   "t": 38.2,
+   "type": "flash"
+  },
+  {
+   "t": 43.64,
+   "type": "flash"
+  }
+ ],
+ "dims": [
+  {
+   "start": 12.78,
+   "end": 15.4,
+   "opacity": 0.3
+  },
+  {
+   "start": 15.4,
+   "end": 17.72,
+   "opacity": 0.2
+  },
+  {
+   "start": 36.56,
+   "end": 38.2,
+   "opacity": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.1,
+   "file": "hit.wav",
+   "gain_db": -12
+  },
+  {
+   "t": 2.16,
+   "file": "whoosh_fast_01.wav",
+   "gain_db": -17
+  },
+  {
+   "t": 3.48,
+   "file": "whoosh_fast_01.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 6.6,
+   "file": "impact_low.wav",
+   "gain_db": -14
+  },
+  {
+   "t": 13.8,
+   "file": "ding.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 17.72,
+   "file": "tick.wav",
+   "gain_db": -14
+  },
+  {
+   "t": 22.8,
+   "file": "tick.wav",
+   "gain_db": -14
+  },
+  {
+   "t": 26.37,
+   "file": "tick.wav",
+   "gain_db": -14
+  },
+  {
+   "t": 29.79,
+   "file": "tick.wav",
+   "gain_db": -14
+  },
+  {
+   "t": 36.84,
+   "file": "riser.wav",
+   "gain_db": -17
+  },
+  {
+   "t": 37.31,
+   "file": "pop_01.wav",
+   "gain_db": -14
+  },
+  {
+   "t": 39.04,
+   "file": "hit.wav",
+   "gain_db": -11
+  },
+  {
+   "t": 39.84,
+   "file": "tick.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 41.54,
+   "file": "whoosh_fast_01.wav",
+   "gain_db": -15
+  },
+  {
+   "t": 42.06,
+   "file": "pop_02.wav",
+   "gain_db": -12
+  },
+  {
+   "t": 42.14,
+   "file": "coin_01.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 45.68,
+   "file": "pop_02.wav",
+   "gain_db": -14
+  },
+  {
+   "t": 47.4,
+   "file": "success_ping.wav",
+   "gain_db": -14
+  }
+ ],
+ "tags": [
+  {
+   "start": 15.4,
+   "end": 16.2,
+   "name": "จักกฤติ สายสมบูรณ์",
+   "sub": "MAGURO Group",
+   "y": 1322
+  },
+  {
+   "start": 16.2,
+   "end": 16.96,
+   "name": "คุณเล้ง",
+   "sub": "MFEC",
+   "y": 1322
+  },
+  {
+   "start": 16.96,
+   "end": 17.72,
+   "name": "รวิศ",
+   "sub": "ศรีจันทร์",
+   "y": 1322
+  },
+  {
+   "start": 34.36,
+   "end": 36.56,
+   "name": "คุณกอล์ฟ",
+   "sub": "Karmart",
+   "y": 1322
+  }
+ ],
+ "color_match": "to_talk",
+ "insert_grade": null,
+ "endcard": {
+  "dur": 2.3,
+  "offer": {
+   "title": "Skill Pass Business Leader",
+   "badge": "ลด 50%",
+   "was_label": "จากปกติ",
+   "was": "11,980",
+   "was_unit": "บาท",
+   "now_label": "เหลือเพียง",
+   "now": "5,990",
+   "now_unit": "/ ปี",
+   "button": "ดูรายละเอียด",
+   "foot": "ลิงก์อยู่ใต้คลิป"
+  }
+ }
+}
