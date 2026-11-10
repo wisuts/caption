@@ -2,7 +2,7 @@
 
 ใช้:  python3 composite.py plan.json --overlay work/overlay.mov --out final.mp4
 เสียง: เสียงพูด (จาก cut.mp4) + เพลงรอง (plan.music.file ถ้ามี, ต่ำกว่าเสียงพูด ~12 dB, ลดตอนมีเสียงพูด) + SFX ที่รอยทรานสิชัน
-       แล้ว loudnorm -12 LUFS, true peak -1 dBTP (คลิปอ้างอิงดังกว่านี้และเกิน 0 dBFS = แตก ไม่ลอกส่วนนั้น)
+       แล้ว loudnorm ตาม style.json audio.target_lufs (-14 LUFS) หรือ plan.lufs, true peak -1 dBTP (คลิปอ้างอิงดังกว่านี้และเกิน 0 dBFS = แตก ไม่ลอกส่วนนั้น)
 ตอนท้าย (เอนด์การ์ด) ภาพค้างเฟรมสุดท้าย + overlay การ์ดโลโก้ทับ, เพลงเฟดออก, ไม่มีเสียงพูด
 """
 import argparse
