@@ -1,6 +1,6 @@
 {
- "_note": "v3 retargeting ad: answers the 4 worries listed on futureskill.co/pages/skillpass/ai-comeback (all numbers from that page, 2026-11-27). 11 bars = 20.6 s.",
- "bars": {"first": 2, "each": 2, "return": 1},
+ "_note": "v3 retargeting ad: answers the 4 worries listed on futureskill.co/pages/skillpass/ai-comeback (all numbers from that page, 2026-11-27). 9.5 bars = 17.8 s; cover 1.9 s at start (user: first frame held too long).",
+ "bars": {"first": 1, "each": 2, "return": 0.5},
  "top": {"name": "Skill Pass AI", "tag": "คอร์สเรียน AI ออนไลน์ ครบ 250+ คอร์ส"},
  "dock": {"old": "5,990", "new": "4,790", "unit": "บาท", "tag": "ทั้งปี", "cta": "รับสิทธิ์ลดเพิ่ม 1,200 บาท",
           "foot": "หมดเขต 30 พ.ย. 23:59 · ★ 4.4/5 จาก 8,100+ รีวิว"},

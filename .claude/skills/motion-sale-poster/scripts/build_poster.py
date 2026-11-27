@@ -139,7 +139,7 @@ def main():
     ret_at = first + (len(beats) - 1) * each
     if "return" in bars:
         DUR = round(ret_at + bars["return"] * BAR, 4)
-    if ret_at > DUR - 1.2:
+    if ret_at > DUR - 0.9:  # the returning cover needs at least ~0.9 s to settle
         raise SystemExit(f"too many beats for {DUR}s: use at most {int((DUR - 1.2 - first) / each) + 1}, or set bars.return")
     sched = [(0, 0.0, first)] + [(k, first + (k - 1) * each, first + k * each) for k in range(1, len(beats))] + [(0, ret_at, DUR)]
 
@@ -306,6 +306,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
                 events += [{"t": round(t0 + 0.25 + 0.3 * j, 3), "sfx": "pop"} for j in range(len(beats[k]["items"][:4]))]
             if typ == "worry":
                 tw = t0 + 0.75  # worry readable ~0.75 s, then crossed out, then the answer
+                js.append(f"tl.set('{sel} .sc,{sel} .pn,{sel} .pchip',{{opacity:0}},{t0:.3f});")
                 js.append(f"tl.set('{sel} .ans,{sel} .vis',{{opacity:0}},{t0:.3f});tl.set('{sel} .strk,{sel} .bfill,{sel} .pline',{{scaleX:0}},{t0:.3f});")
                 js.append(f"tl.fromTo('{sel} .strk',{{scaleX:0}},{{scaleX:1,duration:0.3,ease:'power2.out',immediateRender:false}},{tw:.3f});")
                 js.append(f"tl.fromTo('{sel} .wq',{{opacity:1,scale:1}},{{opacity:0.45,scale:0.9,duration:0.3,immediateRender:false}},{tw+0.25:.3f});")
