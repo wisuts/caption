@@ -77,13 +77,15 @@ def main():
                             capture_output=True, text=True).stderr
         tail_silent = float(re.findall(r"mean_volume: (-?[\d.]+)", o2)[-1]) < -40
     gaps = []
+    want_dur = CFG["output"]["duration_s"]
     if a.beats:
         bj = json.load(open(a.beats))
+        want_dur = bj["duration"]
         st = [b["start"] for b in bj["beats"]]
         gaps = [round(y - x, 2) for x, y in zip(st, st[1:])]
     rows = [
-        ("1 basics", f"{v['width']}x{v['height']} {fps:.0f}fps {dur:.2f}s", "1080x1920 30fps 15s",
-         v["width"] == 1080 and v["height"] == 1920 and abs(dur - CFG["output"]["duration_s"]) < 0.2),
+        ("1 basics", f"{v['width']}x{v['height']} {fps:.0f}fps {dur:.2f}s", f"1080x1920 30fps {want_dur:g}s",
+         v["width"] == 1080 and v["height"] == 1920 and abs(dur - want_dur) < 0.2),
         ("3 beat gaps (s)", str(gaps), f"{Q['beat_gap_s']}", bool(gaps) and all(Q["beat_gap_s"][0] <= g <= 4.0 for g in gaps)),
         ("7 palette top", ", ".join(f"{h} {s*100:.0f}%" for s, h in pal[:4]), "brand colours", pal_ok >= 0.75),
         ("8 moving share", f"{moving:.2f}", f">= {Q['moving_share_min']}", moving >= Q["moving_share_min"]),

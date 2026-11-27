@@ -61,10 +61,16 @@ def label(b):
 def beat_html(i, b, out):
     t = b["type"]
     if t == "title":
-        scr = copy_img(b["screen"], out, f"b{i}_scr", 900, crop_h=1.7)
+        scr = copy_img(b["screen"], out, f"b{i}_scr", 900, crop_h=1.7) if b.get("screen") else ""
         chip = (f'<div class="chiprow e"><span class="hg">⏳</span> {esc(b.get("chip_pre", ""))} '
                 f'<span class="chip">{esc(b["chip"])}</span> {esc(b.get("chip_post", ""))}</div>')
         hd = f'<div class="big e">{esc(b["head"])}</div><div class="big gr2 e">{esc(b["head_grad"])}</div>'
+        if b.get("tools"):  # product shot = real AI-tool tiles + one line (no laptop)
+            tiles = ""
+            for n in b["tools"][:5]:
+                shutil.copy(os.path.join(SK, "assets", "tools", n + ".svg"), os.path.join(out, "assets", "tools", n + ".svg"))
+                tiles += f'<div class="tile sm e"><img src="assets/tools/{n}.svg"/><span>{TOOL_NAMES[n]}</span></div>'
+            return chip + hd + f'<div class="tiles trow fl">{tiles}</div><div class="tsub e">{esc(b.get("sub", ""))}</div>'
         lap = (f'<div class="lap e"><div class="fl"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>futureskill.co</span></div>'
                f'<div class="scr"><img class="scrimg" src="{scr}"/></div></div><div class="base"></div></div></div>')
         return chip + hd + lap
@@ -84,6 +90,32 @@ def beat_html(i, b, out):
     if t == "steps":
         rows = "".join(f'<div class="st"><span class="sn">{k + 1:02d}</span>{esc(s)}</div>' for k, s in enumerate(b["items"][:4]))
         return label(b) + head(b) + f'<div class="steps">{rows}</div>'
+    if t == "worry":
+        v = b["visual"]
+        top = (label(b) + f'<div class="wq e"><span class="wqm">“</span>{esc(b["worry"])}<span class="wqm">”</span><i class="strk"></i></div>'
+               f'<div class="wa ans" style="font-size:{120 if len(b["answer"]) <= 13 else 96}px">{esc(b["answer"])}</div><div class="ws ans">{esc(b["answer_small"])}</div>')
+        k = v["kind"]
+        if k == "bars":
+            rows = "".join(f'<div class="brow"><span class="bl">{esc(a)}</span><div class="btrack"><div class="bfill" style="width:{w}%"></div>'
+                           f'<span class="bv">{esc(val)}</span></div></div>' for (a, val), w in zip(v["rows"], (100, 52, 16)))
+            vis = f'<div class="vis bars">{rows}</div>'
+        elif k == "phone":
+            img = copy_img(v["image"], out, f"b{i}_ph", 700)
+            vis = (f'<div class="vis phonev"><div class="ph fl"><div class="phs"><img src="{img}"/><div class="play">▶</div>'
+                   f'<div class="pbar"><i class="pfill"></i></div><div class="phl">{esc(v.get("caption", ""))}</div></div></div>'
+                   f'<div class="ring"><svg viewBox="0 0 240 240"><defs><linearGradient id="rg{i}" x1="0" x2="1"><stop offset="0" stop-color="{C["grad_a"]}"/><stop offset="1" stop-color="{C["grad_b"]}"/></linearGradient></defs>'
+                   f'<circle cx="120" cy="120" r="100" class="rbg"/><circle cx="120" cy="120" r="100" class="rfg" stroke="url(#rg{i})"/></svg>'
+                   f'<div class="rt"><b>{esc(v["ring"])}</b><span>{esc(v["ring_unit"])}</span></div></div></div>')
+        elif k == "path":
+            imgs = [copy_img(p, out, f"b{i}_p{j}", 500) for j, p in enumerate(v["images"][:3])]
+            nodes = "".join(f'<div class="pn"><img src="{p}"/><span class="pnum">{j + 1:02d}</span></div>' for j, p in enumerate(imgs))
+            vis = f'<div class="vis pathv"><i class="pline"></i><div class="pnodes">{nodes}</div><div class="pchip">✦ {esc(v["chip"])}</div></div>'
+        elif k == "stack":
+            imgs = [copy_img(p, out, f"b{i}_s{j}", 420) for j, p in enumerate(v["images"][:8])]
+            vis = '<div class="vis stackv fl">' + "".join(f'<img class="sc" src="{p}"/>' for p in imgs) + "</div>"
+        else:
+            raise SystemExit(f"unknown visual {k}")
+        return top + vis
     raise SystemExit(f"unknown beat type {t}")
 
 
@@ -99,11 +131,16 @@ def main():
     shutil.copytree(os.path.join(SK, "assets", "fonts"), os.path.join(out, "assets", "fonts"), dirs_exist_ok=True)
     shutil.copy(spec.get("logo") or os.path.join(SK, "assets/logo/futureskill_logo_color_on_dark.png"), os.path.join(out, "assets/logo/logo.png"))
 
+    global DUR
     beats = spec["beats"]
-    first, each = CFG["beats"]["first_hold_bars"] * BAR, CFG["beats"]["bars_each"] * BAR
+    bars = spec.get("bars", {})  # optional {"first":2,"each":2,"return":1}; default = config (15 s)
+    first = bars.get("first", CFG["beats"]["first_hold_bars"]) * BAR
+    each = bars.get("each", CFG["beats"]["bars_each"]) * BAR
     ret_at = first + (len(beats) - 1) * each
+    if "return" in bars:
+        DUR = round(ret_at + bars["return"] * BAR, 4)
     if ret_at > DUR - 1.2:
-        raise SystemExit(f"too many beats for {DUR}s: use at most {int((DUR - 1.2 - first) / each) + 1}")
+        raise SystemExit(f"too many beats for {DUR}s: use at most {int((DUR - 1.2 - first) / each) + 1}, or set bars.return")
     sched = [(0, 0.0, first)] + [(k, first + (k - 1) * each, first + k * each) for k in range(1, len(beats))] + [(0, ret_at, DUR)]
 
     st, sb = y(L["stage_top"]), y(L["stage_bottom"])
@@ -178,6 +215,40 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
   font-family:'Anuphan';font-weight:700;font-size:{Z['cta']}px;box-shadow:0 0 40px rgba(242,32,121,.45),0 14px 30px rgba(0,0,0,.4)}}
 #cta span{{padding-bottom:6px}}
 #foot{{position:absolute;left:0;width:{W}px;top:{y(L['foot_top'])}px;text-align:center;font-family:'Anuphan';font-weight:500;font-size:{Z['foot']}px;color:{C['muted']}}}
+.tile.sm{{width:150px;height:170px;border-radius:30px;gap:12px}} .tile.sm img{{width:70px;height:70px}} .tile.sm span{{font-size:28px}}
+.trow{{top:560px;flex-wrap:nowrap;gap:16px}}
+.tsub{{position:absolute;left:0;width:{W}px;top:820px;text-align:center;font-family:'Anuphan';font-weight:700;font-size:56px;color:{C['text_soft']}}}
+.wq{{position:absolute;left:{sm+40}px;width:{W-2*sm-80}px;top:90px;text-align:center;font-family:'Anuphan';font-weight:600;font-size:60px;line-height:1.4;
+  padding:22px 30px 30px;border-radius:40px;{glass};color:{C['text_soft']};overflow:hidden}}
+.wqm{{color:{C['lilac']};font-family:'PJS';font-weight:800;margin:0 8px}}
+.strk{{position:absolute;left:40px;right:40px;top:52%;height:7px;border-radius:4px;background:{C['grad_b']};transform-origin:0 50%}}
+.wa{{position:absolute;left:0;width:{W}px;top:270px;text-align:center;font-family:'PJS','Anuphan';font-weight:800;font-size:120px;line-height:1.3;{gr}}}
+.ws{{position:absolute;left:{sm}px;width:{W-2*sm}px;top:440px;text-align:center;font-family:'Anuphan';font-weight:600;font-size:44px;line-height:1.4;color:{C['text_soft']}}}
+.vis{{position:absolute;left:{sm}px;width:{W-2*sm}px;top:560px;height:430px}}
+.brow{{display:flex;align-items:center;gap:24px;margin:18px 0 34px}}
+.bl{{width:170px;text-align:right;font-family:'Anuphan';font-weight:700;font-size:40px;color:{C['muted']}}}
+.btrack{{position:relative;flex:1;height:96px;border-radius:24px;{glass}}}
+.bfill{{position:absolute;left:0;top:0;bottom:0;border-radius:22px;background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']});transform-origin:0 50%;opacity:.9}}
+.bv{{position:absolute;right:28px;top:8px;font-weight:800;font-size:58px}}
+.phonev{{display:flex;align-items:center;justify-content:center;gap:70px}}
+.ph{{width:300px;height:420px;border-radius:44px;background:#16141d;border:3px solid #4a4656;padding:14px;box-shadow:0 0 50px rgba(155,92,255,.45)}}
+.phs{{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#0b0912}}
+.phs img{{width:100%;display:block;margin-top:40px}}
+.play{{position:absolute;left:50%;top:95px;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:rgba(0,0,0,.55);text-align:center;line-height:70px;font-size:30px}}
+.pbar{{position:absolute;left:18px;right:18px;top:200px;height:8px;border-radius:4px;background:rgba(255,255,255,.2)}}
+.pfill{{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:4px;background:{C['grad_b']};transform-origin:0 50%;transform:scaleX(.05)}}
+.phl{{position:absolute;left:18px;right:18px;top:230px;font-family:'Anuphan';font-weight:600;font-size:24px;line-height:1.45;color:{C['text_soft']}}}
+.ring{{position:relative;width:300px;height:300px}} .ring svg{{width:100%;height:100%;transform:rotate(-90deg)}}
+.rbg{{fill:none;stroke:rgba(201,184,255,.18);stroke-width:18}} .rfg{{fill:none;stroke-width:18;stroke-linecap:round;stroke-dasharray:628;stroke-dashoffset:628}}
+.rt{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}}
+.rt b{{font-weight:800;font-size:110px;line-height:1}} .rt span{{font-family:'Anuphan';font-weight:700;font-size:40px;color:{C['lilac']}}}
+.pathv .pline{{position:absolute;left:120px;right:120px;top:110px;height:6px;border-radius:3px;background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']});transform-origin:0 50%}}
+.pnodes{{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between}}
+.pn{{position:relative;width:280px}} .pn img{{width:100%;border-radius:18px;border:2px solid {C['glass_border']};box-shadow:0 0 30px rgba(155,92,255,.4)}}
+.pnum{{position:absolute;left:-14px;top:-24px;width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,{C['grad_a']},{C['grad_b']});font-weight:800;font-size:30px;text-align:center;line-height:68px}}
+.pchip{{position:absolute;left:0;right:0;top:260px;margin:0 auto;width:max-content;padding:14px 40px 20px;border-radius:40px;{glass};font-family:'Anuphan';font-weight:700;font-size:42px;color:{C['text_soft']}}}
+.stackv{{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:30px}}
+.sc{{width:100%;border-radius:14px;border:2px solid {C['glass_border']};box-shadow:0 10px 24px rgba(0,0,0,.5)}}
 #sweep{{position:absolute;top:-300px;left:-700px;width:380px;height:{H+600}px;transform:rotate(18deg);opacity:0;
   background:linear-gradient(90deg,rgba(201,184,255,0),rgba(201,184,255,.28),rgba(201,184,255,0))}}
 """
@@ -191,15 +262,21 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
             f'<div id="cta"><div class="shine"></div><span>{esc(d["cta"])}</span></div><div id="foot">{esc(d["foot"])}</div><div id="sweep"></div>')
 
     js = [f"const tl=gsap.timeline({{paused:true}});const E='{M['enter_ease']}';"]
-    gp = M["glow_period_s"]
-    halves = int(round(DUR / (gp / 2)))
-    for gid, dx, dy in (("#g1", 260, -160), ("#g2", -280, 120), ("#g3", 180, 90)):  # slow drifting light, whole cycles in 15 s
-        js.append(f"tl.fromTo('{gid}',{{x:0,y:0}},{{x:{dx},y:{dy},duration:{gp/2},ease:'sine.inOut',yoyo:true,repeat:{halves-1}}},0);")
-    js.append(f"gsap.utils.toArray('.fl').forEach((el,i)=>{{tl.fromTo(el,{{y:-{M['float_px']}}},{{y:{M['float_px']},duration:{BAR},ease:'sine.inOut',yoyo:true,repeat:{int(round(DUR/BAR))-1}}},0);}});")
-    # gradient words / chip / CTA keep flowing (the colour slides along the text), whole cycles in 15 s
-    js.append(f"tl.fromTo('.gr,.big.gr2,.tkbig,.sn,.chip,#cta',{{backgroundPosition:'0% 50%'}},{{backgroundPosition:'100% 50%',duration:{BAR},ease:'sine.inOut',yoyo:true,repeat:{int(round(DUR/BAR))-1}}},0);")
-    js.append(f"tl.fromTo('.tile',{{y:-8}},{{y:8,duration:{BAR/2},ease:'sine.inOut',yoyo:true,repeat:{int(round(DUR/(BAR/2)))-1},stagger:{{each:0.15}}}},0);")
-    js.append(f"tl.fromTo('.scrimg',{{y:0}},{{y:-{M['screen_scroll_px']},duration:{2*BAR},ease:'sine.inOut',yoyo:true,repeat:{int(round(DUR/(2*BAR)))-1}}},0);")
+
+    def loop(half):  # yoyo half-period near `half` that fits a whole number of cycles in DUR -> seamless loop
+        n = max(1, round(DUR / (2 * half)))
+        return round(DUR / (2 * n), 4), 2 * n - 1
+    gh, gr_ = loop(M["glow_period_s"] / 2)
+    for gid, dx, dy in (("#g1", 260, -160), ("#g2", -280, 120), ("#g3", 180, 90)):  # slow drifting light
+        js.append(f"tl.fromTo('{gid}',{{x:0,y:0}},{{x:{dx},y:{dy},duration:{gh},ease:'sine.inOut',yoyo:true,repeat:{gr_}}},0);")
+    fh, fr = loop(BAR)
+    js.append(f"gsap.utils.toArray('.fl').forEach((el,i)=>{{tl.fromTo(el,{{y:-{M['float_px']}}},{{y:{M['float_px']},duration:{fh},ease:'sine.inOut',yoyo:true,repeat:{fr}}},0);}});")
+    # gradient words / chip / CTA keep flowing (the colour slides along the text)
+    js.append(f"tl.fromTo('.gr,.big.gr2,.tkbig,.sn,.chip,#cta,.wa',{{backgroundPosition:'0% 50%'}},{{backgroundPosition:'100% 50%',duration:{fh},ease:'sine.inOut',yoyo:true,repeat:{fr}}},0);")
+    th, tr = loop(BAR / 2)
+    js.append(f"tl.fromTo('.tile',{{y:-8}},{{y:8,duration:{th},ease:'sine.inOut',yoyo:true,repeat:{tr},stagger:{{each:0.15}}}},0);")
+    sh, sr = loop(2 * BAR)
+    js.append(f"tl.fromTo('.scrimg',{{y:0}},{{y:-{M['screen_scroll_px']},duration:{sh},ease:'sine.inOut',yoyo:true,repeat:{sr}}},0);")
     events, t, first_p = [], BAR * M["dock_pulse_every_bars"], True
     while t < DUR - 0.5:
         ir = "" if first_p else ",immediateRender:false"
@@ -227,8 +304,30 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
             if typ == "steps":
                 js.append(f"tl.fromTo('{sel} .st',{{x:-120,opacity:0}},{{x:0,opacity:1,duration:0.45,ease:E,stagger:0.3,immediateRender:false}},{t0+0.15:.3f});")
                 events += [{"t": round(t0 + 0.25 + 0.3 * j, 3), "sfx": "pop"} for j in range(len(beats[k]["items"][:4]))]
+            if typ == "worry":
+                tw = t0 + 0.75  # worry readable ~0.75 s, then crossed out, then the answer
+                js.append(f"tl.set('{sel} .ans,{sel} .vis',{{opacity:0}},{t0:.3f});tl.set('{sel} .strk,{sel} .bfill,{sel} .pline',{{scaleX:0}},{t0:.3f});")
+                js.append(f"tl.fromTo('{sel} .strk',{{scaleX:0}},{{scaleX:1,duration:0.3,ease:'power2.out',immediateRender:false}},{tw:.3f});")
+                js.append(f"tl.fromTo('{sel} .wq',{{opacity:1,scale:1}},{{opacity:0.45,scale:0.9,duration:0.3,immediateRender:false}},{tw+0.25:.3f});")
+                js.append(f"tl.fromTo('{sel} .ans',{{y:50,opacity:0}},{{y:0,opacity:1,duration:0.45,ease:E,stagger:0.12,immediateRender:false}},{tw+0.35:.3f});")
+                js.append(f"tl.fromTo('{sel} .vis',{{y:60,opacity:0}},{{y:0,opacity:1,duration:0.5,ease:E,immediateRender:false}},{tw+0.5:.3f});")
+                events += [{"t": round(tw, 3), "sfx": "whoosh"}, {"t": round(tw + 0.4, 3), "sfx": "ding"}]
+                kind = beats[k]["visual"]["kind"]
+                if kind == "bars":
+                    js.append(f"tl.fromTo('{sel} .bfill',{{scaleX:0}},{{scaleX:1,duration:0.6,ease:E,stagger:0.25,immediateRender:false}},{tw+0.6:.3f});")
+                    events += [{"t": round(tw + 0.65 + 0.25 * j, 3), "sfx": "pop"} for j in range(3)]
+                if kind == "phone":
+                    js.append(f"tl.fromTo('{sel} .rfg',{{strokeDashoffset:628}},{{strokeDashoffset:0,duration:1.6,ease:'power2.inOut',immediateRender:false}},{tw+0.6:.3f});")
+                    js.append(f"tl.fromTo('{sel} .pfill',{{scaleX:0.05}},{{scaleX:0.8,duration:2.2,ease:'none',immediateRender:false}},{tw+0.5:.3f});")
+                if kind == "path":
+                    js.append(f"tl.fromTo('{sel} .pline',{{scaleX:0}},{{scaleX:1,duration:0.9,ease:'power2.inOut',immediateRender:false}},{tw+0.6:.3f});")
+                    js.append(f"tl.fromTo('{sel} .pn',{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.4,ease:E,stagger:0.3,immediateRender:false}},{tw+0.6:.3f});")
+                    js.append(f"tl.fromTo('{sel} .pchip',{{y:30,opacity:0}},{{y:0,opacity:1,duration:0.4,ease:E,immediateRender:false}},{tw+1.6:.3f});")
+                    events += [{"t": round(tw + 0.65 + 0.3 * j, 3), "sfx": "pop"} for j in range(3)]
+                if kind == "stack":
+                    js.append(f"tl.fromTo('{sel} .sc',{{y:-500,rotation:-25,opacity:0}},{{y:0,rotation:(i)=>[-8,5,-3,9,-6,4,-9,6][i%8],opacity:1,duration:0.45,ease:E,stagger:0.09,immediateRender:false}},{tw+0.55:.3f});")
         if idx < len(sched) - 1:
-            ex = f"{sel} .e,{sel} .tkclip,{sel} .st"
+            ex = f"{sel} .e,{sel} .tkclip,{sel} .st,{sel} .ans,{sel} .vis"
             js.append(f"tl.fromTo('{ex}',{{y:0,opacity:1}},{{y:-60,opacity:0,duration:{M['exit_s']},ease:'{M['exit_ease']}',immediateRender:false}},{t1-M['exit_s']:.3f});tl.set('{sel}',{{opacity:0}},{t1:.3f});")
             js.append(f"tl.set('{ex}',{{y:0,opacity:1}},{t1+0.01:.3f});")
     js.append(f"tl.set('#root',{{}},{DUR});")

@@ -18,7 +18,12 @@ work folder `W=temp/motion-sale-poster/<short-name>` · needs ffmpeg, Node 22+, 
    2–4 reasons/extras. Ask only for what is missing (price, product). Never invent claims (deadline, "ผ่อน 0 %",
    "ใบรับรอง", "จำนวนจำกัด") — ask. Short Thai lines, reread each for a second meaning (memory: ui-copy-and-colour).
 2. **No voiceover** (this style has none). If the user wants a voice, switch to meme-voiceover-course-ad or broll-insert-lesson-short.
-3. **Plan the beats** (beat 0 + up to 3 more in 15 s; beat 0 comes back at the end):
+3. **Sell to the hesitant, not just show the product** (user 2026-11-27: "สิ่งที่โชว์ เช่นหน้าจอ ไม่ได้ตอบหรือปิดการขายคนที่ลังเลได้จริง").
+   Read the offer's landing page (`$W/cap/extracted/visible-text.txt`) for its worries/FAQ/proof and build one `worry` beat per worry:
+   worry bubble → crossed out → big gradient answer with a REAL number → visual proof (`bars` price per day, `phone` + time ring,
+   `path` 01-02-03 covers, `stack` of covers). Put deadline + rating in the dock foot. Use `"bars": {"first":2,"each":2,"return":1}`
+   (≈20.6 s) so each answer has ~3 s to read. Example: `examples/skillpass_ai_objections.json` (approved direction, v3).
+3b. **Plan the beats** (beat 0 + up to 3 more in 15 s; beat 0 comes back at the end):
    - beat 0 `title` (cover, on screen at frame 0): urgency chip + 2-line headline (2nd line gradient) + laptop scrolling a REAL page screenshot
    - then 2–3 of `tools` (glass tiles with real AI-tool logos), `ticket` (coupon prints out of a slot), `steps` (01/02/03 list), `cards` (4 real covers)
    - every head = white words + `head_grad` (purple→pink) words on their own line, like the brand ads
