@@ -22,8 +22,22 @@ def main():
     bed = os.path.join(work, "bed.wav")
     m = CFG["music"]
     if not a.no_music:
-        subprocess.run(["python3" if not os.environ.get("PY") else os.environ["PY"], os.path.join(SK, "scripts", "make_bed.py"),
-                        "--dur", str(dur), "--out", bed, "--style", m["style"], "--bpm", str(m["bpm"]), "--energy", m["energy"]], check=True)
+        # make_bed fades its last 1.2 s to silence -> a gap when the clip loops. Render 2 bars longer, keep
+        # exactly `dur`, and add what rings past the end onto the start, so the music runs straight through the loop.
+        bar = 60 / m["bpm"] * 4
+        raw = os.path.join(work, "bed_long.wav")
+        subprocess.run([os.environ.get("PY", "python3"), os.path.join(SK, "scripts", "make_bed.py"), "--dur", str(dur + 2 * bar),
+                        "--out", raw, "--style", m["style"], "--bpm", str(m["bpm"]), "--energy", m["energy"]], check=True)
+        import wave
+        import numpy as np
+        w = wave.open(raw)
+        sr, ch = w.getframerate(), w.getnchannels()
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, ch)
+        n, tail = int(round(dur * sr)), int(0.8 * sr)
+        y = x[:n].copy()
+        y[:tail] += x[n:n + tail] * np.linspace(1, 0, tail)[:, None]
+        o = wave.open(bed, "wb"); o.setnchannels(ch); o.setsampwidth(2); o.setframerate(sr)
+        o.writeframes(np.clip(y, -32768, 32767).astype(np.int16).tobytes()); o.close()
     inputs, filt = [], []
     if not a.no_music:
         inputs += ["-i", bed]

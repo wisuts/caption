@@ -79,3 +79,13 @@ duration = whole bars of the music (128 BPM → 8 bars = 15 s) so the loop is se
 Fonts OFL (assets/fonts/LICENSE.txt). AI-tool logos = their owners' trademarks, used the way FutureSkill's own page uses them (assets/tools/README.txt). SFX CC0 (assets/sfx/CREDITS.txt). Music synthesised. FutureSkill logos/covers =
 the user's own brand. Pexels/Pixabay = commercial OK, but no identifiable person may look like they endorse the product.
 Every render writes `$W/credits.txt`; list anything unsure (e.g. instructor photos on covers are fine for FutureSkill's own ads).
+
+## Motion bugs the user caught (v3, 2026-11-27) — check every build
+- **Flash before entrance**: anything with a staggered or delayed entrance must be hidden at the beat start (`tl.set(... {opacity:0}, t0)`),
+  or it shows ~3 frames, vanishes, then slides in ("กระตุก"). Builder does this for `.e`, covers, path nodes, answers.
+- **Two tweens on one property**: never float (`.fl`) an element that also slides in on `y` — float its parent instead.
+- **Seamless loop**: total length = whole music bars (`bars.first + n*bars.each + bars.return`); every idle motion uses `loop()` so it
+  ends where it started; no staggered idle loops; music is rendered longer and its tail folded onto the start (no fade-out gap).
+- **Check by frames, not by eye on a sheet**: `$PY $SK/scripts/check_flash.py $W/final.mp4 $W/beats.json` prints dips at each beat start
+  plus the audio/picture seam; a dip right at a beat start = the old scene leaving (fine), a dip after new text appeared = flash (bug).
+- No decorative line through the middle (the arc crossed the content).

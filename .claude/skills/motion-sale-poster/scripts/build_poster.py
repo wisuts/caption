@@ -112,7 +112,7 @@ def beat_html(i, b, out):
             vis = f'<div class="vis pathv"><i class="pline"></i><div class="pnodes">{nodes}</div><div class="pchip">✦ {esc(v["chip"])}</div></div>'
         elif k == "stack":
             imgs = [copy_img(p, out, f"b{i}_s{j}", 420) for j, p in enumerate(v["images"][:8])]
-            vis = '<div class="vis stackv fl">' + "".join(f'<img class="sc" src="{p}"/>' for p in imgs) + "</div>"
+            vis = '<div class="vis stackv">' + "".join(f'<img class="sc" src="{p}"/>' for p in imgs) + "</div>"
         else:
             raise SystemExit(f"unknown visual {k}")
         return top + vis
@@ -254,7 +254,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
 """
     tp, d = spec["top"], spec["dock"]
     beats_html = "".join(f'<div class="beat" id="bt{k}">{beat_html(k, b, out)}</div>' for k, b in enumerate(beats))
-    body = (f'<div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div><div id="arc"></div><div id="floor"></div>'
+    body = (f'<div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div><div id="floor"></div>'
             f'<div id="top"><b>{esc(tp["name"])}</b><span class="tdot"></span><span class="tt">{esc(tp["tag"])}</span><img src="assets/logo/logo.png"/></div>'
             f'<div id="stage">{beats_html}</div>'
             f'<div id="price"><div class="shine"></div><span class="pold">{esc(d["old"])}</span><span class="pnew">{esc(d["new"])}</span>'
@@ -273,8 +273,6 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
     js.append(f"gsap.utils.toArray('.fl').forEach((el,i)=>{{tl.fromTo(el,{{y:-{M['float_px']}}},{{y:{M['float_px']},duration:{fh},ease:'sine.inOut',yoyo:true,repeat:{fr}}},0);}});")
     # gradient words / chip / CTA keep flowing (the colour slides along the text)
     js.append(f"tl.fromTo('.gr,.big.gr2,.tkbig,.sn,.chip,#cta,.wa',{{backgroundPosition:'0% 50%'}},{{backgroundPosition:'100% 50%',duration:{fh},ease:'sine.inOut',yoyo:true,repeat:{fr}}},0);")
-    th, tr = loop(BAR / 2)
-    js.append(f"tl.fromTo('.tile',{{y:-8}},{{y:8,duration:{th},ease:'sine.inOut',yoyo:true,repeat:{tr},stagger:{{each:0.15}}}},0);")
     sh, sr = loop(2 * BAR)
     js.append(f"tl.fromTo('.scrimg',{{y:0}},{{y:-{M['screen_scroll_px']},duration:{sh},ease:'sine.inOut',yoyo:true,repeat:{sr}}},0);")
     events, t, first_p = [], BAR * M["dock_pulse_every_bars"], True
@@ -290,7 +288,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
     for idx, (k, t0, t1) in enumerate(sched):
         sel, typ = f"#bt{k}", beats[k]["type"]
         if idx > 0:
-            js.append(f"tl.set('{sel}',{{opacity:1}},{t0:.3f});")
+            js.append(f"tl.set('{sel} .e',{{opacity:0,y:70}},{t0:.3f});tl.set('{sel}',{{opacity:1}},{t0:.3f});")
             js.append(f"tl.fromTo('{sel} .e',{{y:70,opacity:0}},{{y:0,opacity:1,duration:{M['enter_s']},ease:E,stagger:{M['enter_stagger_s']},immediateRender:false}},{t0:.3f});")
             js.append(f"tl.fromTo('#sweep',{{x:0,opacity:1}},{{x:2400,opacity:1,duration:{M['whip_s']},ease:'power2.inOut',immediateRender:false}},{t0-0.18:.3f});tl.set('#sweep',{{opacity:0}},{t0+0.2:.3f});")
             events += [{"t": round(t0 - 0.15, 3), "sfx": "whoosh"}, {"t": round(t0 + 0.2, 3), "sfx": "pop"}]
