@@ -26,8 +26,11 @@ export function CaptionThumbnail({ imageUrl }: { imageUrl: string | null }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={imgRef}
-        src={toPreviewImageUrl(urls[0])}
+        src={toPreviewImageUrl(urls[0], 200)}
         alt=""
+        // โหลดเฉพาะตอนเลื่อนใกล้ถึง ไม่ต้องโหลดทุกรูปพร้อมกันตั้งแต่เปิดหน้า
+        loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
         className="h-20 w-20 rounded-lg border border-surface-container-high object-cover"
       />

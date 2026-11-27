@@ -96,6 +96,8 @@ function SingleImage({
             src={toPreviewImageUrl(url)}
             alt={index != null ? `รูปประกอบแคปชันรูปที่ ${index}` : "รูปประกอบแคปชัน"}
             onError={() => setFailed(true)}
+            loading="lazy"
+            decoding="async"
             className="max-h-96 w-auto max-w-full rounded-lg border border-surface-container-high object-contain"
           />
         </a>

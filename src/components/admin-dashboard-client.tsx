@@ -62,7 +62,10 @@ export function AdminDashboardClient({ allCaptions }: { allCaptions: Caption[] }
 
   const items = useMemo(() => {
     const filtered = allCaptions.filter((c) => {
-      const matchStatus = status === ALL || c.status === status;
+      // ชิ้นที่ "ลงแล้ว" มีเยอะและจบงานแล้ว ซ่อนไว้ก่อนให้หน้าเบา
+      // จะเห็นก็ต่อเมื่อกดการ์ด "ลงแล้ว"
+      const matchStatus =
+        status === ALL ? c.status !== "published" : c.status === status;
       const matchBrand = brand === ALL || c.brands.includes(brand);
       const matchChannel = channel === ALL || c.channel === channel;
       return matchStatus && matchBrand && matchChannel;
@@ -192,7 +195,15 @@ export function AdminDashboardClient({ allCaptions }: { allCaptions: Caption[] }
           }
         />
       ) : items.length === 0 ? (
-        <EmptyState title="ไม่เจองานที่ตรงกับตัวกรองนี้" />
+        <>
+          <EmptyState title="ไม่เจองานที่ตรงกับตัวกรองนี้" />
+          {status === ALL && counts.published > 0 && (
+            <ShowPublishedButton
+              count={counts.published}
+              onClick={() => setStatus("published")}
+            />
+          )}
+        </>
       ) : (
         <>
           {/* วาง "เลือกทั้งหมด" ไว้เหนือแถบสรุปเสมอ ไม่งั้นพอแถบโผล่ขึ้นมา
@@ -261,9 +272,24 @@ export function AdminDashboardClient({ allCaptions }: { allCaptions: Caption[] }
               />
             ))}
           </div>
+
+          {status === ALL && counts.published > 0 && (
+            <ShowPublishedButton
+              count={counts.published}
+              onClick={() => setStatus("published")}
+            />
+          )}
         </>
       )}
     </main>
+  );
+}
+
+function ShowPublishedButton({ count, onClick }: { count: number; onClick: () => void }) {
+  return (
+    <Button type="button" variant="secondary" onClick={onClick} className="self-center">
+      ดูที่ลงแล้ว ({count} ชิ้น)
+    </Button>
   );
 }
 

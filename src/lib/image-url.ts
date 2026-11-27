@@ -8,10 +8,12 @@
 const DRIVE_FILE_ID = /drive\.google\.com\/file\/d\/([\w-]+)/;
 const DRIVE_ID_PARAM = /drive\.google\.com\/.*[?&]id=([\w-]+)/;
 
-export function toPreviewImageUrl(url: string): string {
+// width = ความกว้างรูปที่ขอจาก Drive — รูปย่อในรายการขอแค่เล็ก ๆ
+// (รูปเต็ม w1600 หนักราว 2.7 MB ต่อรูป ส่วน w200 แค่ราว 0.08 MB)
+export function toPreviewImageUrl(url: string, width = 1600): string {
   const driveId = url.match(DRIVE_FILE_ID)?.[1] ?? url.match(DRIVE_ID_PARAM)?.[1];
   if (driveId) {
-    return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
+    return `https://drive.google.com/thumbnail?id=${driveId}&sz=w${width}`;
   }
   return url;
 }
