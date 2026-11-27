@@ -1,0 +1,13 @@
+{
+ "_note": "Test clip: retargeting ad for people who visited but did not buy (5,990 -> 4,790). Images are real FutureSkill covers.",
+ "dock": {"label": "ราคาพิเศษเฉพาะคุณ", "old": "5,990", "new": "4,790", "unit": "บาท/ปี",
+          "save_label": "กดรับ", "save": "ส่วนลด 1,200 บาท", "foot": "Skill Pass AI · เรียนได้ทุกคอร์ส AI ทั้งปี"},
+ "beats": [
+  {"type": "title", "kicker": "ข้อเสนอพิเศษ", "title": "ลดเพิ่มให้อีก", "big": "1,200.-",
+   "images": ["temp/spai30/work/covers/ai-agent.jpg", "temp/spai30/work/covers/claude-projects.jpg", "temp/spai30/work/covers/ai-sales-agent.jpg"]},
+  {"type": "cards", "badge": "Skill Pass AI", "sub": "เรียนคอร์ส AI ได้ทุกคอร์ส ทั้งปี",
+   "images": ["temp/spai30/work/covers/productivity-claude-cowork.jpg", "temp/spai30/work/covers/ai-agent-rag.jpg", "temp/spai30/work/covers/google-sheets.jpg", "temp/spai30/work/covers/claude-code-cli-ai-agent.jpg", "temp/spai30/work/covers/business-automation-openclaw.jpg", "temp/spai30/work/covers/ai-agent-line-official-account.jpg"]},
+  {"type": "ticket", "badge": "คูปองพิเศษ", "big": "-1,200", "small": "ราคานี้สำหรับคุณเท่านั้น"},
+  {"type": "checklist", "badge": "คุ้มกว่าเดิม", "items": ["เรียนได้ทุกคอร์ส AI", "เรียนกี่รอบก็ได้ ทั้งปี", "ทำตามได้ทันที ทีละขั้น"]}
+ ]
+}

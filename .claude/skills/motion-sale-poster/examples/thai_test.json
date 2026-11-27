@@ -1,0 +1,8 @@
+{
+ "_note": "Thai stacked-vowel test. Run before using a new font: every word must show its marks fully, nothing clipped.",
+ "dock": {"label": "ซื้อ ทิ้ง ที่นี่ ปั๊ม", "old": "ปั๊ม", "new": "ซื้อ", "unit": "ที่นี่", "save_label": "ทิ้ง", "save": "ซื้อที่นี่ ปั๊มทิ้ง", "foot": "ซื้อ ทิ้ง ที่นี่ ปั๊ม ฎีกา ฐูปฏิ์"},
+ "beats": [
+  {"type": "title", "kicker": "ซื้อ ทิ้ง ที่นี่ ปั๊ม", "title": "ซื้อที่นี่ ปั๊มทิ้ง", "big": "ปั๊มซื้อ", "images": []},
+  {"type": "checklist", "badge": "ซื้อ ทิ้ง ที่นี่", "items": ["ซื้อ ทิ้ง ที่นี่ ปั๊ม", "ฎีกา ฐูปฏิ์ ญาติ", "น้ำ ป้ำ กุ้ง ปู่"]}
+ ]
+}
