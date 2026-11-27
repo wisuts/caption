@@ -57,14 +57,15 @@
  "layout": {
   "top_bar": 3.6,
   "stage_top": 11.0,
-  "stage_bottom": 63.0,
-  "price_top": 65.0,
-  "price_h": 8.2,
-  "cta_top": 75.2,
+  "stage_bottom": 62.0,
+  "price_top": 63.6,
+  "price_h": 12.4,
+  "cta_top": 77.6,
   "cta_h": 5.6,
-  "foot_top": 82.6,
+  "foot_top": 84.4,
   "side_margin_px": 70,
-  "_why": "brand ads 1080x1350: top line 3-4 %, headline 7-22 %, price box 23-31 %, hero 33-80 %, tools/CTA 80-95 %. In 9:16 the hero moves to the middle and the price/CTA sit 65-84 % (above Reels/TikTok buttons, ref clip 3 dock 64-92 %)."
+  "_why": "brand ads 1080x1350: top line 3-4 %, headline 7-22 %, price box 23-31 %, hero 33-80 %, tools/CTA 80-95 %. In 9:16 the hero moves to the middle and the price/CTA sit 65-84 % (above Reels/TikTok buttons, ref clip 3 dock 64-92 %).",
+  "_why2": "2026-11-27: product name + one-line info sit INSIDE the price box (user: a price alone = 'ราคาของสินค้าอะไรไม่รู้'); top line removed, logo alone centred."
  },
  "sizes_px": {
   "top_line": 27,
@@ -81,7 +82,9 @@
   "foot": 32,
   "tile_label": 40,
   "step_num": 64,
-  "step_text": 52
+  "step_text": 52,
+  "prod_name": 40,
+  "prod_tag": 34
  },
  "motion": {
   "enter_s": 0.5,

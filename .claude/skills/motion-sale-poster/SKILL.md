@@ -27,7 +27,8 @@ work folder `W=temp/motion-sale-poster/<short-name>` · needs ffmpeg, Node 22+, 
    - beat 0 `title` (cover, on screen at frame 0): urgency chip + 2-line headline (2nd line gradient) + laptop scrolling a REAL page screenshot
    - then 2–3 of `tools` (glass tiles with real AI-tool logos), `ticket` (coupon prints out of a slot), `steps` (01/02/03 list), `cards` (4 real covers)
    - every head = white words + `head_grad` (purple→pink) words on their own line, like the brand ads
-   - top: {name, tag}; dock: old, new, unit, tag (ทั้งปี), cta (gradient pill), foot.
+   - dock: product + product_tag (name and ONE short line, shown inside the price box: a price alone reads as "ราคาของสินค้าอะไรไม่รู้"), old, new, unit, tag (ทั้งปี), cta, foot (deadline + rating).
+   - no `top` line by default (it repeated the product line) — the logo sits alone, centred.
    **Look = Skill Pass AI brand (style-guide §11):** near-black + purple/pink glow, glass boxes, gradient key words.
    Never orange price, white pill lists, bouncy easing or sparkles — the user called that "ดูเด็ก".
 4. **Show the shot table and WAIT for OK** before fetching pictures or rendering:

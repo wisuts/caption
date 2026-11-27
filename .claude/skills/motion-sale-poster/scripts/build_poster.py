@@ -162,6 +162,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
 #top{{position:absolute;left:{sm-20}px;right:{sm-20}px;top:{y(L['top_bar'])}px;height:60px;display:flex;align-items:center;gap:14px;font-size:{Z['top_line']}px;white-space:nowrap}}
 #top b{{font-weight:800}} #top .tdot{{width:14px;height:14px;border-radius:50%;background:{C['lilac']}}} #top .tt{{color:{C['lilac']};font-family:'Anuphan';font-weight:600}}
 #top img{{margin-left:auto;height:38px}}
+#top.solo{{justify-content:center}} #top.solo img{{margin-left:0;height:46px}}
 #stage{{position:absolute;left:0;top:{st}px;width:{W}px;height:{sb-st}px}}
 .beat{{position:absolute;inset:0;opacity:0}}
 .gr{{{gr}}}
@@ -202,7 +203,12 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
 .st{{display:flex;align-items:center;gap:34px;padding:34px 0 40px;border-bottom:2px solid rgba(201,184,255,.18);font-family:'Anuphan';font-weight:600;font-size:{Z['step_text']}px}}
 .sn{{font-family:'PJS';font-weight:800;font-size:{Z['step_num']}px;width:96px;{gr}}}
 #price{{position:absolute;left:{sm}px;width:{W-2*sm}px;top:{y(L['price_top'])}px;height:{y(L['price_h'])}px;border-radius:34px;{glass};
-  display:flex;align-items:center;justify-content:center;gap:22px;overflow:hidden;box-shadow:inset 0 1px 0 {C['glass_hi']},0 0 40px rgba(155,92,255,.28)}}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 1px 0 {C['glass_hi']},0 0 40px rgba(155,92,255,.28)}}
+.prod{{display:flex;align-items:center;gap:16px;white-space:nowrap;padding-bottom:4px}}
+.prod b{{font-weight:800;font-size:{Z['prod_name']}px}} .prod i{{width:10px;height:10px;border-radius:50%;background:{C['lilac']}}}
+.prod span{{font-family:'Anuphan';font-weight:600;font-size:{Z['prod_tag']}px;color:{C['lilac']}}}
+.prow{{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:-6px}}
+.psep{{width:82%;height:2px;margin:10px 0 0;background:linear-gradient(90deg,rgba(201,184,255,0),rgba(201,184,255,.45),rgba(201,184,255,0))}}
 .pold{{font-weight:600;font-size:{Z['price_old']}px;color:{C['muted']};text-decoration:line-through;text-decoration-thickness:4px}}
 .pnew{{font-weight:800;font-size:{Z['price_new']}px;letter-spacing:-.02em}}
 .punit{{font-family:'Anuphan';font-weight:700;font-size:{Z['price_unit']}px;margin-left:-8px}}
@@ -252,13 +258,16 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
 #sweep{{position:absolute;top:-300px;left:-700px;width:380px;height:{H+600}px;transform:rotate(18deg);opacity:0;
   background:linear-gradient(90deg,rgba(201,184,255,0),rgba(201,184,255,.28),rgba(201,184,255,0))}}
 """
-    tp, d = spec["top"], spec["dock"]
+    tp, d = spec.get("top", {}), spec["dock"]
     beats_html = "".join(f'<div class="beat" id="bt{k}">{beat_html(k, b, out)}</div>' for k, b in enumerate(beats))
     body = (f'<div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div><div id="floor"></div>'
-            f'<div id="top"><b>{esc(tp["name"])}</b><span class="tdot"></span><span class="tt">{esc(tp["tag"])}</span><img src="assets/logo/logo.png"/></div>'
+            + (f'<div id="top"><b>{esc(tp["name"])}</b><span class="tdot"></span><span class="tt">{esc(tp["tag"])}</span><img src="assets/logo/logo.png"/></div>'
+               if tp.get("name") else '<div id="top" class="solo"><img src="assets/logo/logo.png"/></div>') +
             f'<div id="stage">{beats_html}</div>'
-            f'<div id="price"><div class="shine"></div><span class="pold">{esc(d["old"])}</span><span class="pnew">{esc(d["new"])}</span>'
-            f'<span class="punit">{esc(d["unit"])}</span><span class="pdiv"></span><span class="ptag">{esc(d["tag"])}</span></div>'
+            f'<div id="price"><div class="shine"></div>'
+            + (f'<div class="prod"><b>{esc(d["product"])}</b><i></i><span>{esc(d["product_tag"])}</span></div><div class="psep"></div>' if d.get("product") else "")
+            + f'<div class="prow"><span class="pold">{esc(d["old"])}</span><span class="pnew">{esc(d["new"])}</span>'
+            f'<span class="punit">{esc(d["unit"])}</span><span class="pdiv"></span><span class="ptag">{esc(d["tag"])}</span></div></div>'
             f'<div id="cta"><div class="shine"></div><span>{esc(d["cta"])}</span></div><div id="foot">{esc(d["foot"])}</div><div id="sweep"></div>')
 
     js = [f"const tl=gsap.timeline({{paused:true}});const E='{M['enter_ease']}';"]
