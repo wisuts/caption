@@ -2,3 +2,4 @@ Kanit: SIL Open Font License 1.1 (Cadson Demak / Google Fonts)
 Prompt: SIL Open Font License 1.1 (Cadson Demak / Google Fonts)
 Commercial use allowed.
 Mitr: SIL Open Font License 1.1 (Cadson Demak / Google Fonts). Commercial use allowed.
+Anuphan, Plus Jakarta Sans: SIL Open Font License 1.1 (google/fonts) - same fonts as futureskill.co. Commercial use allowed.

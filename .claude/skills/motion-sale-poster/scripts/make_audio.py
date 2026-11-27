@@ -37,7 +37,7 @@ def main():
         filt.append(f"[{base+k}]volume={A['sfx_gain_db'][ev['sfx']]}dB,adelay={ms}|{ms}[s{k}]")
         labels.append(f"[s{k}]")
     filt.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,atrim=0:{dur},"
-                f"loudnorm=I={A['target_lufs']}:TP={A['true_peak']}:LRA=9,aresample=48000,alimiter=limit={10**((A['true_peak']-0.5)/20):.3f}:level=false[out]")
+                f"loudnorm=I={A['target_lufs']}:TP={A['true_peak']}:LRA=9,aresample=48000,alimiter=limit={10**((A['true_peak']-1.5)/20):.3f}:level=false[out]")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[out]",
                     "-ac", "2", "-t", str(dur), a.out], check=True)
     with open(os.path.join(work, "credits.txt"), "a") as fh:

@@ -183,3 +183,32 @@ Unsure: the exact reference fonts (clip 3 is a brand font; clip 1 looks like Out
 - Whether clip 3's audio is a sung jingle or voice + music (Vietnamese; local transcription only).
 - Whether clip 3's SFX are separate sounds or part of the jingle.
 - Share-of-time numbers in §4 are by eye from 2-fps sheets (±10 %).
+
+---
+
+## 11. Brand look — Skill Pass AI (overrides §6 fonts and §7 colours; user 2026-11-27)
+
+The first test (purple background, orange price, white pills, bouncy coupon) was rejected: *"สไตล์ดูเด็กไม่เหมือนสินค้า SkillPass AI"*.
+The user sent 6 real Skill Pass AI ads (saved in `temp/motion-sale-poster/brand_ref/b1-b6.png`); the ad's landing page
+`futureskill.co/pages/skillpass/ai-comeback` was captured (`temp/motion-sale-poster/web/cap`). Motion/timing rules above stay; the LOOK is now:
+
+| item | measured from the brand ads / page | in config.json |
+|---|---|---|
+| background | near-black #080713 / #0F051B / #120C24 = 19–31 % of pixels, dark purple #1C132B–#2E1F42 another 14–28 % | bg #0B0912, bg2 #15111F |
+| light | soft purple glow #8C30C7–#A939CF + magenta #CA339D–#E324B0 from below/side, thin lilac arc lines (b6) | glow1 #6B01C4, glow2 #C13BC7, glow3 #7C4DFF, arc rgba(201,184,255,.28) |
+| key words | purple→pink gradient text (b1 "ที่ห้ามพลาด", b4 "งานคุณ?", b5 "AI Workflow") | grad #9B5CFF → #F22079 (page tokens) |
+| urgency chip | gradient pill with white text (b1 "นาทีทอง") | .chip |
+| price | glass box: thin lilac border, faint white fill, "4,790 บาท │ ทั้งปี", old price struck through grey (b6) | #price, border rgba(201,184,255,.45) |
+| CTA | wide gradient pill, white bold text (b3, b4) | #cta |
+| cards | dark glass tiles with real AI-tool logos (b1, b2, b3), laptop showing the real web page (b1, b4) | tools / title beats |
+| top line | "Skill Pass AI • คอร์สเรียน AI ออนไลน์ ครบ 250+ คอร์ส" left, colour FutureSkill logo right (b1, b2) | #top |
+| fonts | page: Anuphan (Thai, 700) + Plus Jakarta Sans (Latin/numbers, 800); ads look the same | Anuphan.ttf + PlusJakartaSans.ttf (OFL, google/fonts) |
+| English labels | small spaced caps in lilac ("AI AUTOMATION TECH", "REAL TOOLS · REAL COURSES") | .lbl (Thai labels get no letter-spacing — it splits marks) |
+
+Never in this brand look: orange/yellow price, white pill lists, bouncy back.out easing, sparkles, saturated
+purple full background, cartoon coupons. Ease is power3.out; motion comes from drifting glow, flowing gradient,
+floating tiles, scrolling laptop screen and glass shines.
+
+Test numbers after the restyle (qa.py): palette top #0B0814 37 %, #1E1030 20 %, #511D70 15 % (all within 70 of brand
+colours); moving share 0.95; middle change 4.9 (target 6.0 — dark backgrounds show less pixel change; ref clip 3 = 16.9);
+dock change 1.7 (ref 1.8–2.9); loop seam 0.3; −15.6 LUFS.

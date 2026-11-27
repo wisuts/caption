@@ -1,20 +1,22 @@
-"""Build a HyperFrames project for one motion sale poster (one frame that keeps moving, offer dock always on screen).
+"""Build a HyperFrames project for one motion sale poster in the Skill Pass AI brand look
+(near-black + purple/pink glow, glass cards, gradient words, offer dock that never leaves).
 
 Usage:
     python build_poster.py --spec poster.json --out temp/motion-sale-poster/<name>/hf
 
 poster.json (see examples/skillpass_ai_retarget.json):
-    logo            path to a logo PNG for a dark/colour background (default: assets/logo/futureskill_logo_badge.png)
-    dock            {label, old, new, unit, save_label, save, foot}   <- always on screen, never leaves
-    beats           list, played in order; the FIRST beat is on screen at frame 0 and comes back at the end (loop)
-        title     : {kicker, title, big, images:[3 paths]}            big headline + fan of 3 pictures
-        cards     : {badge, sub, images:[4 paths]}  (2x2; more would run into the price card)                  badge + grid of pictures flying in
-        ticket    : {badge, big, small}                               coupon stamps down + 2 small coupons behind
-        checklist : {badge, items:[2-4 short lines]}                  ticks pop in one by one
-        phone     : {badge, image}                                    phone slides up showing a screenshot
-Writes <out>/index.html, assets/, meta.json, hyperframes.json and <out>/../beats.json (times for SFX + QA).
+    top          {name, tag}                       top line: "Skill Pass AI • คอร์สเรียน AI ออนไลน์ ครบ 250+ คอร์ส" + logo right
+    dock         {old, new, unit, tag, cta, foot}  price glass box + gradient CTA pill + small line; on screen 100 %
+    beats        played in order; beat 0 is on screen at frame 0 and comes back at the end (seamless loop)
+      title  : {chip_pre, chip, chip_post, head, head_grad, screen}  urgency chip + 2-line headline + laptop showing a real page (scrolls)
+      tools  : {label, head, head_grad, tools:[3-5 of chatgpt claude codex gemini n8n copilot cursor lovable]}
+      cards  : {label, head, head_grad, images:[4 real covers]}
+      ticket : {label, head, head_grad, big, small}   coupon prints out of a slot
+      steps  : {label, head, head_grad, items:[2-4 lines]}   01 / 02 / 03 list with gradient numbers
+    `head_grad` = the words painted with the purple->pink gradient (brand ads always colour the key words).
+Writes <out>/index.html + assets/, and <out>/../beats.json (times for SFX + QA).
 """
-import argparse, json, os, shutil, subprocess, html
+import argparse, html, json, os, shutil, subprocess
 
 SK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(SK, "config.json")))
@@ -22,6 +24,8 @@ W, H = CFG["output"]["width"], CFG["output"]["height"]
 C, L, Z, M = CFG["colors"], CFG["layout"], CFG["sizes_px"], CFG["motion"]
 BAR = 60 / CFG["music"]["bpm"] * 4
 DUR = CFG["output"]["duration_s"]
+TOOL_NAMES = {"chatgpt": "ChatGPT", "claude": "Claude", "codex": "Codex", "gemini": "Gemini", "n8n": "n8n",
+              "copilot": "Copilot", "cursor": "Cursor", "lovable": "Lovable"}
 
 
 def y(pct):
@@ -32,42 +36,54 @@ def esc(s):
     return html.escape(str(s))
 
 
-def copy_img(src, out_dir, name, width=900):
-    """Resize any picture to <=width px JPG/PNG inside the project (covers are often 8000 px wide)."""
+def copy_img(src, out, name, width=900, crop_h=None):
     ext = ".png" if src.lower().endswith(".png") else ".jpg"
-    dst = os.path.join(out_dir, "assets", "img", name + ext)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf", f"scale='min({width},iw)':-2", "-q:v", "3", dst], check=True)
+    dst = os.path.join(out, "assets", "img", name + ext)
+    vf = f"scale='min({width},iw)':-2"
+    if crop_h:  # keep the top part of a tall page screenshot
+        vf = f"crop=iw:'min(ih,iw*{crop_h})':0:0,{vf}"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf", vf, "-q:v", "3", dst], check=True)
     return "assets/img/" + name + ext
 
 
-def badge(text, sub=None):
-    s = f'<div class="badge"><span class="spark">✦</span>{esc(text)}</div>'
-    if sub:
-        s += f'<div class="bsub">{esc(sub)}</div>'
-    return f'<div class="bwrap e">{s}</div>'
+def head(b, cls="hd"):
+    g = f' <span class="gr">{esc(b["head_grad"])}</span>' if b.get("head_grad") else ""
+    return f'<div class="{cls} e">{esc(b["head"])}{g}</div>'
+
+
+def label(b):
+    if not b.get("label"):
+        return ""
+    thai = any("\u0e00" <= ch <= "\u0e7f" for ch in b["label"])  # letter-spacing breaks Thai marks apart
+    return f'<div class="lbl{" th" if thai else ""} e"><span class="dot"></span>{esc(b["label"])}</div>'
 
 
 def beat_html(i, b, out):
     t = b["type"]
     if t == "title":
-        imgs = [copy_img(p, out, f"b{i}_{k}") for k, p in enumerate(b.get("images", [])[:3])]
-        fan = "".join(f'<img class="fan f{k} e fl" src="{p}"/>' for k, p in enumerate(imgs))
-        return (f'<div class="kicker e">{esc(b["kicker"])}</div><div class="ttl e">{esc(b["title"])}</div>'
-                f'<div class="big e">{esc(b["big"])}</div><div class="fanbox">{fan}</div>')
+        scr = copy_img(b["screen"], out, f"b{i}_scr", 900, crop_h=1.7)
+        chip = (f'<div class="chiprow e"><span class="hg">⏳</span> {esc(b.get("chip_pre", ""))} '
+                f'<span class="chip">{esc(b["chip"])}</span> {esc(b.get("chip_post", ""))}</div>')
+        hd = f'<div class="big e">{esc(b["head"])}</div><div class="big gr2 e">{esc(b["head_grad"])}</div>'
+        lap = (f'<div class="lap e"><div class="fl"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>futureskill.co</span></div>'
+               f'<div class="scr"><img class="scrimg" src="{scr}"/></div></div><div class="base"></div></div></div>')
+        return chip + hd + lap
+    if t == "tools":
+        tiles = ""
+        for n in b["tools"][:5]:
+            shutil.copy(os.path.join(SK, "assets", "tools", n + ".svg"), os.path.join(out, "assets", "tools", n + ".svg"))
+            tiles += f'<div class="tile e"><img src="assets/tools/{n}.svg"/><span>{TOOL_NAMES[n]}</span></div>'
+        return label(b) + head(b) + f'<div class="tiles fl">{tiles}</div>'
     if t == "cards":
         imgs = [copy_img(p, out, f"b{i}_{k}", 700) for k, p in enumerate(b["images"][:4])]
-        grid = "".join(f'<img class="card e" src="{p}"/>' for p in imgs)
-        return badge(b["badge"], b.get("sub")) + f'<div class="grid fl">{grid}</div>'
+        return label(b) + head(b) + '<div class="grid fl">' + "".join(f'<img class="card e" src="{p}"/>' for p in imgs) + "</div>"
     if t == "ticket":
-        small = "".join(f'<div class="tk mini m{k} e"><div class="stub"></div><div class="tb">{esc(b["big"])}</div></div>' for k in range(2))
-        return (badge(b["badge"]) + f'<div class="tkbox">{small}<div class="tk main e fl"><div class="stub"></div>'
-                f'<div class="tb">{esc(b["big"])}</div><div class="ts">{esc(b["small"])}</div></div></div>')
-    if t == "checklist":
-        rows = "".join(f'<div class="ck"><span class="tick">✓</span>{esc(s)}</div>' for s in b["items"][:4])
-        return badge(b["badge"]) + f'<div class="cklist">{rows}</div>'
-    if t == "phone":
-        p = copy_img(b["image"], out, f"b{i}_ph", 700)
-        return badge(b["badge"]) + f'<div class="phone e fl"><img src="{p}"/></div>'
+        return (label(b) + head(b) + '<div class="slot e"></div><div class="tkclip"><div class="tk">'
+                f'<div class="tkbig">{esc(b["big"])}</div><div class="tksm">{esc(b["small"])}</div>'
+                '<div class="tkcut l"></div><div class="tkcut r"></div><div class="tkdash"></div></div></div>')
+    if t == "steps":
+        rows = "".join(f'<div class="st"><span class="sn">{k + 1:02d}</span>{esc(s)}</div>' for k, s in enumerate(b["items"][:4]))
+        return label(b) + head(b) + f'<div class="steps">{rows}</div>'
     raise SystemExit(f"unknown beat type {t}")
 
 
@@ -78,148 +94,153 @@ def main():
     a = ap.parse_args()
     spec = json.load(open(a.spec))
     out = a.out
-    os.makedirs(os.path.join(out, "assets", "img"), exist_ok=True)
+    for sub in ("img", "tools", "logo"):
+        os.makedirs(os.path.join(out, "assets", sub), exist_ok=True)
     shutil.copytree(os.path.join(SK, "assets", "fonts"), os.path.join(out, "assets", "fonts"), dirs_exist_ok=True)
-    logo_src = spec.get("logo") or os.path.join(SK, "assets/logo/futureskill_logo_badge.png")
-    logo = copy_img(logo_src, out, "logo", 700)
+    shutil.copy(spec.get("logo") or os.path.join(SK, "assets/logo/futureskill_logo_color_on_dark.png"), os.path.join(out, "assets/logo/logo.png"))
 
     beats = spec["beats"]
-    # timing: beat 0 holds first_hold_bars, others bars_each; beat 0 returns as the last beat
-    first = CFG["beats"]["first_hold_bars"] * BAR
-    each = CFG["beats"]["bars_each"] * BAR
-    n_mid = len(beats) - 1
-    ret_at = first + n_mid * each
+    first, each = CFG["beats"]["first_hold_bars"] * BAR, CFG["beats"]["bars_each"] * BAR
+    ret_at = first + (len(beats) - 1) * each
     if ret_at > DUR - 1.2:
         raise SystemExit(f"too many beats for {DUR}s: use at most {int((DUR - 1.2 - first) / each) + 1}")
     sched = [(0, 0.0, first)] + [(k, first + (k - 1) * each, first + k * each) for k in range(1, len(beats))] + [(0, ret_at, DUR)]
 
-    d = spec["dock"]
-    beats_html = "".join(f'<div class="beat" id="bt{k}">{beat_html(k, b, out)}</div>' for k, b in enumerate(beats))
     st, sb = y(L["stage_top"]), y(L["stage_bottom"])
+    sm = L["side_margin_px"]
+    gr = f"background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']},{C['grad_a']});background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent"
+    glass = f"background:{C['glass_bg']};border:2px solid {C['glass_border']}"
     css = f"""
-@font-face{{font-family:'Kanit';src:url('assets/fonts/Kanit-Black.ttf');font-weight:900}}
-@font-face{{font-family:'Kanit';src:url('assets/fonts/Kanit-Bold.ttf');font-weight:700}}
-@font-face{{font-family:'Kanit';src:url('assets/fonts/Kanit-SemiBold.ttf');font-weight:600}}
+@font-face{{font-family:'Anuphan';src:url('assets/fonts/Anuphan.ttf');font-weight:100 700}}
+@font-face{{font-family:'PJS';src:url('assets/fonts/PlusJakartaSans.ttf');font-weight:200 800}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
-#root{{position:relative;width:{W}px;height:{H}px;overflow:hidden;font-family:Kanit;color:{C['text']};
-  background:radial-gradient(ellipse 70% 45% at 50% 38%,{C['bg_light']} 0%,{C['bg']} 55%,{C['bg_dark']} 100%)}}
-.streak{{position:absolute;top:-400px;width:180px;height:{H+800}px;transform:rotate(24deg);
-  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.18) 50%,rgba(255,255,255,0) 100%)}}
-#band{{position:absolute;left:0;top:{y(L['band_top'])}px;width:{W}px;height:{H}px;background:{C['band']}}}
-#logo{{position:absolute;left:0;width:{W}px;top:{y(L['logo_top'])}px;height:{y(L['logo_h'])}px;display:flex;justify-content:center}}
-#logo img{{height:100%}}
+#root{{position:relative;width:{W}px;height:{H}px;overflow:hidden;font-family:'PJS','Anuphan';color:{C['text']};background:{C['bg']}}}
+.glow{{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}}
+#g1{{width:900px;height:900px;left:-260px;top:620px;background:{C['glow1']}}}
+#g2{{width:760px;height:760px;left:520px;top:980px;background:{C['glow2']};opacity:.38}}
+#g3{{width:700px;height:520px;left:180px;top:60px;background:{C['glow3']};opacity:.22}}
+#arc{{position:absolute;left:-300px;top:1080px;width:1680px;height:700px;border-radius:50%;border-top:3px solid rgba(201,184,255,.28)}}
+#floor{{position:absolute;left:0;top:{y(62)}px;width:{W}px;height:{H}px;background:linear-gradient(180deg,rgba(11,9,18,0) 0%,rgba(11,9,18,.75) 30%,{C['bg']} 70%)}}
+#top{{position:absolute;left:{sm-20}px;right:{sm-20}px;top:{y(L['top_bar'])}px;height:60px;display:flex;align-items:center;gap:14px;font-size:{Z['top_line']}px;white-space:nowrap}}
+#top b{{font-weight:800}} #top .tdot{{width:14px;height:14px;border-radius:50%;background:{C['lilac']}}} #top .tt{{color:{C['lilac']};font-family:'Anuphan';font-weight:600}}
+#top img{{margin-left:auto;height:38px}}
 #stage{{position:absolute;left:0;top:{st}px;width:{W}px;height:{sb-st}px}}
 .beat{{position:absolute;inset:0;opacity:0}}
-.bwrap{{position:absolute;left:0;width:{W}px;top:{y(L['badge_top'])-st}px;text-align:center}}
-.badge{{display:inline-block;position:relative;background:{C['badge_bg']};border:4px solid {C['badge_border']};border-radius:18px;
-  padding:10px 56px 22px;font-weight:900;font-size:{Z['badge']}px;line-height:1.25;box-shadow:0 14px 30px rgba(0,0,0,.35)}}
-.spark{{position:absolute;left:16px;top:6px;font-size:34px;color:{C['accent']}}}
-.bsub{{margin-top:18px;font-weight:600;font-size:{Z['badge_sub']}px;text-shadow:0 4px 12px rgba(0,0,0,.4)}}
-.kicker{{position:absolute;left:0;width:{W}px;top:50px;text-align:center;font-weight:600;font-size:{Z['title_kicker']}px;line-height:1.4}}
-.ttl{{position:absolute;left:0;width:{W}px;top:150px;text-align:center;font-weight:900;font-size:{Z['title']}px;line-height:1.35;text-shadow:0 8px 22px rgba(0,0,0,.35)}}
-.big{{position:absolute;left:0;width:{W}px;top:330px;text-align:center;font-weight:900;font-size:{Z['title_big']}px;line-height:1.3;color:{C['accent']};
-  -webkit-text-stroke:10px {C['band']};paint-order:stroke fill;text-shadow:0 14px 30px rgba(0,0,0,.35)}}
-.fanbox{{position:absolute;left:0;top:640px;width:{W}px;height:300px}}
-.fan{{position:absolute;width:380px;border-radius:18px;box-shadow:0 16px 34px rgba(0,0,0,.4);border:5px solid #fff}}
-.f0{{left:90px;top:36px;transform:rotate(-6deg)}}.f1{{left:350px;top:0;z-index:2}}.f2{{left:610px;top:36px;transform:rotate(6deg)}}
-.grid{{position:absolute;left:{L['side_margin_px']-20}px;top:290px;width:{W-2*L['side_margin_px']+40}px;display:grid;grid-template-columns:1fr 1fr;gap:26px}}
-.card{{width:100%;border-radius:16px;border:4px solid #fff;box-shadow:0 12px 26px rgba(0,0,0,.35)}}
-.tkbox{{position:absolute;left:0;top:260px;width:{W}px;height:600px}}
-.tk{{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff;color:{C['cta_text']};
-  border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.4);overflow:hidden}}
-.tk .stub{{position:absolute;left:0;top:0;bottom:0;width:70px;background:{C['accent']};border-right:6px dashed #fff}}
-.tk.main{{left:150px;top:120px;width:780px;height:380px;padding-left:70px}}
-.tk.mini{{width:380px;height:180px;padding-left:60px;opacity:.95}}
-.tk.mini .stub{{width:50px}}.tk.mini .tb{{font-size:84px}}
-.m0{{left:40px;top:0}}.m1{{left:660px;top:30px}}
-.tb{{font-weight:900;font-size:{Z['ticket_big']}px;line-height:1.1}}
-.ts{{font-weight:700;font-size:{Z['ticket_small']}px;color:{C['band']}}}
-.cklist{{position:absolute;left:{L['side_margin_px']}px;top:300px;width:{W-2*L['side_margin_px']}px;display:flex;flex-direction:column;gap:30px}}
-.ck{{background:#fff;color:{C['band']};border-radius:60px;padding:18px 34px 26px;font-weight:700;font-size:{Z['check_item']}px;display:flex;align-items:center;gap:24px;
-  box-shadow:0 12px 26px rgba(0,0,0,.3)}}
-.tick{{flex:none;width:76px;height:76px;border-radius:50%;background:{C['accent']};color:{C['band']};font-weight:900;font-size:52px;line-height:76px;text-align:center}}
-.phone{{position:absolute;left:310px;top:250px;width:460px;height:700px;border-radius:56px;background:#111;padding:18px;box-shadow:0 20px 44px rgba(0,0,0,.45)}}
-.phone img{{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:40px}}
-#price{{position:absolute;left:{L['side_margin_px']-10}px;width:{W-2*L['side_margin_px']+20}px;top:{y(L['price_top'])}px;height:{y(L['price_h'])}px;
-  background:{C['band']};border:5px solid {C['accent']};border-radius:30px;text-align:center;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4)}}
-.plabel{{margin-top:10px;line-height:1.4;font-weight:600;font-size:{Z['price_label']}px;color:{C['text_muted']}}}
-.prow{{display:flex;justify-content:center;align-items:baseline;gap:22px;margin-top:0}}
-.pold{{font-weight:600;font-size:{Z['price_old']}px;color:{C['text_muted']};text-decoration:line-through;text-decoration-thickness:5px}}
-.pnew{{font-weight:900;font-size:{Z['price_new']}px;line-height:1.3;color:{C['accent']}}}
-.punit{{font-weight:700;font-size:{Z['price_unit']}px}}
-.shine{{position:absolute;top:-40px;left:-300px;width:160px;height:400px;transform:rotate(20deg);
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0))}}
-#cta{{position:absolute;left:{L['side_margin_px']-10}px;width:{W-2*L['side_margin_px']+20}px;top:{y(L['cta_top'])}px;height:{y(L['cta_h'])}px;
-  background:{C['cta_bg']};border-radius:22px;display:flex;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35)}}
-.clabel{{flex:none;background:{C['cta_label_bg']};color:{C['cta_label_text']};font-weight:900;font-size:{Z['cta_label']}px;display:flex;align-items:center;padding:0 34px 8px}}
-.ctext{{flex:1;color:{C['cta_text']};font-weight:900;font-size:{Z['cta_text']}px;display:flex;align-items:center;justify-content:center;padding-bottom:8px}}
-#foot{{position:absolute;left:0;width:{W}px;top:{y(L['foot_top'])}px;text-align:center;font-weight:600;font-size:{Z['foot']}px;color:{C['text_muted']}}}
-#whip{{position:absolute;top:-300px;left:-700px;width:420px;height:{H+600}px;transform:rotate(18deg);opacity:0;
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0))}}
+.gr{{{gr}}}
+.lbl{{position:absolute;left:0;width:{W}px;top:20px;text-align:center;font-weight:700;font-size:{Z['label']}px;letter-spacing:.28em;color:{C['lilac']};text-transform:uppercase}}
+.lbl.th{{letter-spacing:0;font-family:'Anuphan';font-size:{Z['label']+6}px}}
+.lbl .dot{{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 16px 4px 0;background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']})}}
+.hd{{position:absolute;left:{sm}px;width:{W-2*sm}px;top:78px;text-align:center;font-family:'Anuphan';font-weight:700;font-size:{Z['head']}px;line-height:1.32}}
+.hd .gr{{display:block}}
+.chiprow{{position:absolute;left:0;width:{W}px;top:6px;text-align:center;font-family:'Anuphan';font-weight:700;font-size:{Z['chip']}px;line-height:1.5}}
+.chip{{display:inline-block;padding:0 34px 6px;border-radius:30px;background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']},{C['grad_a']});background-size:200% 100%;line-height:1.45}}
+.hg{{font-size:{Z['chip']-8}px}}
+.big{{position:absolute;left:0;width:{W}px;text-align:center;font-family:'Anuphan';font-weight:700;font-size:{Z['head_big']}px;line-height:1.3;top:118px}}
+.big.gr2{{top:300px;{gr}}}
+.lap{{position:absolute;left:{(W-860)//2}px;top:540px;width:860px;perspective:1400px}}
+.lid{{width:860px;height:470px;border-radius:24px;background:#16141d;border:3px solid #4a4656;padding:12px;transform:rotateX(6deg);
+  box-shadow:0 0 60px rgba(155,92,255,.45),0 30px 60px rgba(0,0,0,.6);overflow:hidden}}
+.bar{{height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#24212d;border-radius:12px 12px 0 0;font-size:16px;color:{C['muted']}}}
+.bar i{{width:11px;height:11px;border-radius:50%;background:#5b566a}} .bar span{{margin-left:16px}}
+.scr{{height:404px;overflow:hidden;border-radius:0 0 12px 12px;background:#0b0912}}
+.scrimg{{width:100%;display:block}}
+.base{{width:960px;height:26px;margin-left:-50px;border-radius:0 0 40px 40px;background:linear-gradient(180deg,#d9d7e0,#8c8996)}}
+.tiles{{position:absolute;left:{sm}px;width:{W-2*sm}px;top:380px;display:flex;flex-wrap:wrap;justify-content:center;gap:28px;perspective:1300px}}
+.tile{{width:270px;height:270px;border-radius:40px;{glass};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  box-shadow:inset 0 1px 0 {C['glass_hi']},0 18px 40px rgba(0,0,0,.45),0 0 34px rgba(155,92,255,.25)}}
+.tile img{{width:120px;height:120px}} .tile span{{font-weight:700;font-size:{Z['tile_label']}px}}
+.grid{{position:absolute;left:{sm}px;width:{W-2*sm}px;top:340px;display:grid;grid-template-columns:1fr 1fr;gap:24px;perspective:1400px}}
+.card{{width:100%;border-radius:22px;border:2px solid {C['glass_border']};box-shadow:0 0 30px rgba(155,92,255,.35),0 18px 36px rgba(0,0,0,.5)}}
+.slot{{position:absolute;left:{(W-880)//2}px;top:330px;width:880px;height:56px;border-radius:28px;background:linear-gradient(180deg,#3a3646,#1a1822);
+  box-shadow:inset 0 -10px 0 #0b0912,0 0 40px rgba(155,92,255,.5)}}
+.tkclip{{position:absolute;left:{(W-800)//2}px;top:358px;width:800px;height:560px;overflow:hidden}}
+.tk{{position:absolute;left:0;top:0;width:800px;height:520px;border-radius:0 0 34px 34px;
+  background:linear-gradient(180deg,#f7f3ff,#e3d6fb);color:#1D1730;text-align:center;padding-top:70px;box-shadow:0 30px 60px rgba(0,0,0,.5)}}
+.tkbig{{font-weight:800;font-size:200px;line-height:1.05;{gr}}}
+.tksm{{font-family:'Anuphan';font-weight:700;font-size:46px;margin-top:10px;color:#2B2442}}
+.tkdash{{position:absolute;left:40px;right:40px;top:400px;border-top:4px dashed rgba(43,36,66,.25)}}
+.tkcut{{position:absolute;top:380px;width:44px;height:44px;border-radius:50%;background:{C['bg']}}} .tkcut.l{{left:-22px}} .tkcut.r{{right:-22px}}
+.steps{{position:absolute;left:{sm+30}px;width:{W-2*sm-60}px;top:420px}}
+.st{{display:flex;align-items:center;gap:34px;padding:34px 0 40px;border-bottom:2px solid rgba(201,184,255,.18);font-family:'Anuphan';font-weight:600;font-size:{Z['step_text']}px}}
+.sn{{font-family:'PJS';font-weight:800;font-size:{Z['step_num']}px;width:96px;{gr}}}
+#price{{position:absolute;left:{sm}px;width:{W-2*sm}px;top:{y(L['price_top'])}px;height:{y(L['price_h'])}px;border-radius:34px;{glass};
+  display:flex;align-items:center;justify-content:center;gap:22px;overflow:hidden;box-shadow:inset 0 1px 0 {C['glass_hi']},0 0 40px rgba(155,92,255,.28)}}
+.pold{{font-weight:600;font-size:{Z['price_old']}px;color:{C['muted']};text-decoration:line-through;text-decoration-thickness:4px}}
+.pnew{{font-weight:800;font-size:{Z['price_new']}px;letter-spacing:-.02em}}
+.punit{{font-family:'Anuphan';font-weight:700;font-size:{Z['price_unit']}px;margin-left:-8px}}
+.pdiv{{width:3px;height:90px;background:rgba(255,255,255,.6)}}
+.ptag{{font-family:'Anuphan';font-weight:700;font-size:{Z['price_tag']}px}}
+.shine{{position:absolute;top:-60px;left:-260px;width:140px;height:400px;transform:rotate(20deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0))}}
+#cta{{position:absolute;left:{sm+20}px;width:{W-2*sm-40}px;top:{y(L['cta_top'])}px;height:{y(L['cta_h'])}px;border-radius:60px;overflow:hidden;
+  background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']},{C['grad_a']});background-size:200% 100%;display:flex;align-items:center;justify-content:center;
+  font-family:'Anuphan';font-weight:700;font-size:{Z['cta']}px;box-shadow:0 0 40px rgba(242,32,121,.45),0 14px 30px rgba(0,0,0,.4)}}
+#cta span{{padding-bottom:6px}}
+#foot{{position:absolute;left:0;width:{W}px;top:{y(L['foot_top'])}px;text-align:center;font-family:'Anuphan';font-weight:500;font-size:{Z['foot']}px;color:{C['muted']}}}
+#sweep{{position:absolute;top:-300px;left:-700px;width:380px;height:{H+600}px;transform:rotate(18deg);opacity:0;
+  background:linear-gradient(90deg,rgba(201,184,255,0),rgba(201,184,255,.28),rgba(201,184,255,0))}}
 """
-    streaks = "".join(f'<div class="streak" id="sk{k}" style="left:{x}px"></div>' for k, x in enumerate([-200, 260, 720]))
-    dock = (f'<div id="price"><div class="shine"></div><div class="plabel">{esc(d["label"])}</div>'
-            f'<div class="prow"><span class="pold">{esc(d["old"])}</span><span class="pnew">{esc(d["new"])}</span>'
-            f'<span class="punit">{esc(d["unit"])}</span></div></div>'
-            f'<div id="cta"><div class="clabel">{esc(d["save_label"])}</div><div class="ctext">{esc(d["save"])}</div></div>'
-            f'<div id="foot">{esc(d["foot"])}</div>')
+    tp, d = spec["top"], spec["dock"]
+    beats_html = "".join(f'<div class="beat" id="bt{k}">{beat_html(k, b, out)}</div>' for k, b in enumerate(beats))
+    body = (f'<div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div><div id="arc"></div><div id="floor"></div>'
+            f'<div id="top"><b>{esc(tp["name"])}</b><span class="tdot"></span><span class="tt">{esc(tp["tag"])}</span><img src="assets/logo/logo.png"/></div>'
+            f'<div id="stage">{beats_html}</div>'
+            f'<div id="price"><div class="shine"></div><span class="pold">{esc(d["old"])}</span><span class="pnew">{esc(d["new"])}</span>'
+            f'<span class="punit">{esc(d["unit"])}</span><span class="pdiv"></span><span class="ptag">{esc(d["tag"])}</span></div>'
+            f'<div id="cta"><div class="shine"></div><span>{esc(d["cta"])}</span></div><div id="foot">{esc(d["foot"])}</div><div id="sweep"></div>')
 
     js = [f"const tl=gsap.timeline({{paused:true}});const E='{M['enter_ease']}';"]
-    # background streaks drift for the whole clip, period divides the duration -> seamless loop
-    per = M["streak_period_s"]
-    for k in range(3):
-        js.append(f"tl.fromTo('#sk{k}',{{x:-500}},{{x:900,duration:{per},ease:'none',repeat:{int(DUR/per)-1}}},{-k*per/3 if k else 0});")
-    # gentle float on every .fl element, one cycle per 2 bars -> whole cycles in 15 s
-    js.append(f"gsap.utils.toArray('.fl').forEach((el,i)=>{{tl.fromTo(el,{{y:-{M['float_px']}}},{{y:{M['float_px']},duration:{BAR},ease:'sine.inOut',yoyo:true,repeat:{int(DUR/BAR)-1}}},0);}});")
-    # dock: never moves away; pulse + shine every N bars
-    nb = M["dock_pulse_every_bars"]
-    t = BAR * nb
-    events = []
-    first_pulse = True
+    gp = M["glow_period_s"]
+    halves = int(round(DUR / (gp / 2)))
+    for gid, dx, dy in (("#g1", 260, -160), ("#g2", -280, 120), ("#g3", 180, 90)):  # slow drifting light, whole cycles in 15 s
+        js.append(f"tl.fromTo('{gid}',{{x:0,y:0}},{{x:{dx},y:{dy},duration:{gp/2},ease:'sine.inOut',yoyo:true,repeat:{halves-1}}},0);")
+    js.append(f"gsap.utils.toArray('.fl').forEach((el,i)=>{{tl.fromTo(el,{{y:-{M['float_px']}}},{{y:{M['float_px']},duration:{BAR},ease:'sine.inOut',yoyo:true,repeat:{int(round(DUR/BAR))-1}}},0);}});")
+    # gradient words / chip / CTA keep flowing (the colour slides along the text), whole cycles in 15 s
+    js.append(f"tl.fromTo('.gr,.big.gr2,.tkbig,.sn,.chip,#cta',{{backgroundPosition:'0% 50%'}},{{backgroundPosition:'100% 50%',duration:{BAR},ease:'sine.inOut',yoyo:true,repeat:{int(round(DUR/BAR))-1}}},0);")
+    js.append(f"tl.fromTo('.tile',{{y:-8}},{{y:8,duration:{BAR/2},ease:'sine.inOut',yoyo:true,repeat:{int(round(DUR/(BAR/2)))-1},stagger:{{each:0.15}}}},0);")
+    js.append(f"tl.fromTo('.scrimg',{{y:0}},{{y:-{M['screen_scroll_px']},duration:{2*BAR},ease:'sine.inOut',yoyo:true,repeat:{int(round(DUR/(2*BAR)))-1}}},0);")
+    events, t, first_p = [], BAR * M["dock_pulse_every_bars"], True
     while t < DUR - 0.5:
-        ir = "" if first_pulse else ",immediateRender:false"
-        first_pulse = False
-        js.append(f"tl.fromTo('#price',{{scale:1}},{{scale:{M['dock_pulse_scale']},duration:0.18,yoyo:true,repeat:1,ease:'power1.inOut'{ir}}},{t:.3f});")
-        js.append(f"tl.fromTo('#price .shine',{{x:0}},{{x:1300,duration:0.7,ease:'power1.inOut'{ir}}},{t:.3f});")
-        js.append(f"tl.fromTo('#cta',{{scale:1}},{{scale:1.03,duration:0.15,yoyo:true,repeat:1{ir}}},{t+0.12:.3f});")
+        ir = "" if first_p else ",immediateRender:false"
+        first_p = False
+        js.append(f"tl.fromTo('#price .shine',{{x:0}},{{x:1400,duration:0.8,ease:'power1.inOut'{ir}}},{t:.3f});")
+        js.append(f"tl.fromTo('#cta .shine',{{x:0}},{{x:1400,duration:0.8,ease:'power1.inOut'{ir}}},{t+0.15:.3f});")
+        js.append(f"tl.fromTo('#cta',{{scale:1}},{{scale:{M['dock_pulse_scale']},duration:0.2,yoyo:true,repeat:1{ir}}},{t+0.15:.3f});")
         events.append({"t": round(t, 3), "sfx": "sparkle"})
-        t += BAR * nb
-    # beats
-    js.append("tl.set('#bt0',{opacity:1},0);")
+        t += BAR * M["dock_pulse_every_bars"]
+    js.append("tl.set('.tile',{rotationY:-10},0);tl.set('.card',{rotationX:8},0);tl.set('#bt0',{opacity:1},0);")
     for idx, (k, t0, t1) in enumerate(sched):
-        sel = f"#bt{k}"
-        if idx > 0:  # enter (beat 0 at idx 0 is already on screen at frame 0: post-cover rule)
+        sel, typ = f"#bt{k}", beats[k]["type"]
+        if idx > 0:
             js.append(f"tl.set('{sel}',{{opacity:1}},{t0:.3f});")
-            js.append(f"tl.fromTo('{sel} .e',{{x:320,scale:0.85,opacity:0}},{{x:0,scale:1,opacity:1,duration:{M['enter_s']},ease:E,stagger:{M['enter_stagger_s']},immediateRender:false}},{t0:.3f});")
-            js.append(f"tl.fromTo('#whip',{{x:0,opacity:1}},{{x:2400,opacity:1,duration:{M['whip_s']},ease:'power2.inOut',immediateRender:false}},{t0-0.15:.3f});tl.set('#whip',{{opacity:0}},{t0+0.16:.3f});")
-            events.append({"t": round(t0 - 0.12, 3), "sfx": "whoosh"})
-            events.append({"t": round(t0 + 0.25, 3), "sfx": "pop"})
-            if beats[k]["type"] == "ticket":
-                js.append(f"tl.fromTo('{sel} .main',{{rotation:-14}},{{rotation:-5,duration:0.4,ease:'back.out(3)',immediateRender:false}},{t0+0.1:.3f});")
-                events.append({"t": round(t0 + 0.35, 3), "sfx": "ding"})
-            if beats[k]["type"] == "checklist":
-                js.append(f"tl.fromTo('{sel} .ck',{{x:-700,opacity:0}},{{x:0,opacity:1,duration:0.4,ease:E,stagger:0.28,immediateRender:false}},{t0+0.05:.3f});")
-                for j in range(len(beats[k]["items"][:4])):
-                    events.append({"t": round(t0 + 0.2 + 0.28 * j, 3), "sfx": "pop"})
-        if idx < len(sched) - 1:  # exit
-            te = t1 - M["exit_s"]
-            ex = f"{sel} .e,{sel} .ck"
-            js.append(f"tl.fromTo('{ex}',{{x:0,scale:1,opacity:1}},{{x:-360,scale:0.9,opacity:0,duration:{M['exit_s']},ease:'{M['exit_ease']}',immediateRender:false}},{te:.3f});tl.set('{sel}',{{opacity:0}},{t1:.3f});")
-            js.append(f"tl.set('{ex}',{{x:0,scale:1,opacity:1}},{t1+0.01:.3f});")
-    # hold the very end for an exact loop
+            js.append(f"tl.fromTo('{sel} .e',{{y:70,opacity:0}},{{y:0,opacity:1,duration:{M['enter_s']},ease:E,stagger:{M['enter_stagger_s']},immediateRender:false}},{t0:.3f});")
+            js.append(f"tl.fromTo('#sweep',{{x:0,opacity:1}},{{x:2400,opacity:1,duration:{M['whip_s']},ease:'power2.inOut',immediateRender:false}},{t0-0.18:.3f});tl.set('#sweep',{{opacity:0}},{t0+0.2:.3f});")
+            events += [{"t": round(t0 - 0.15, 3), "sfx": "whoosh"}, {"t": round(t0 + 0.2, 3), "sfx": "pop"}]
+            if typ == "tools":
+                js.append(f"tl.fromTo('{sel} .tile',{{rotationY:-70}},{{rotationY:-10,duration:0.8,ease:E,stagger:0.08,immediateRender:false}},{t0:.3f});")
+            if typ == "cards":
+                js.append(f"tl.fromTo('{sel} .card',{{rotationX:45}},{{rotationX:8,duration:0.7,ease:E,stagger:0.09,immediateRender:false}},{t0:.3f});")
+            if typ == "ticket":
+                js.append(f"tl.fromTo('{sel} .tk',{{y:-540}},{{y:0,duration:0.8,ease:'power2.out',immediateRender:false}},{t0+0.05:.3f});")
+                events.append({"t": round(t0 + 0.6, 3), "sfx": "ding"})
+            if typ == "steps":
+                js.append(f"tl.fromTo('{sel} .st',{{x:-120,opacity:0}},{{x:0,opacity:1,duration:0.45,ease:E,stagger:0.3,immediateRender:false}},{t0+0.15:.3f});")
+                events += [{"t": round(t0 + 0.25 + 0.3 * j, 3), "sfx": "pop"} for j in range(len(beats[k]["items"][:4]))]
+        if idx < len(sched) - 1:
+            ex = f"{sel} .e,{sel} .tkclip,{sel} .st"
+            js.append(f"tl.fromTo('{ex}',{{y:0,opacity:1}},{{y:-60,opacity:0,duration:{M['exit_s']},ease:'{M['exit_ease']}',immediateRender:false}},{t1-M['exit_s']:.3f});tl.set('{sel}',{{opacity:0}},{t1:.3f});")
+            js.append(f"tl.set('{ex}',{{y:0,opacity:1}},{t1+0.01:.3f});")
     js.append(f"tl.set('#root',{{}},{DUR});")
     js.append("window.__timelines=window.__timelines||{};window.__timelines['main']=tl;")
-    js.append("document.fonts.ready.then(()=>{for(const f of ['900 60px Kanit','700 60px Kanit','600 60px Kanit'])if(!document.fonts.check(f))throw new Error('font failed: '+f);});")
+    js.append("document.fonts.ready.then(()=>{for(const f of ['700 60px Anuphan','800 60px PJS'])if(!document.fonts.check(f))throw new Error('font failed: '+f);});")
 
     page = f"""<!doctype html>
 <html lang="th"><head><meta charset="UTF-8"/><meta name="viewport" content="width={W}, height={H}"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>{css}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="{W}" data-height="{H}" data-fps="{CFG['output']['fps']}">
-{streaks}<div id="band"></div><div id="logo"><img src="{logo}"/></div>
-<div id="stage">{beats_html}</div>
-{dock}<div id="whip"></div>
+{body}
 </div>
 <script>
 {chr(10).join(js)}
@@ -227,11 +248,11 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
     open(os.path.join(out, "index.html"), "w").write(page)
     json.dump({"id": "motion-sale-poster", "name": "motion-sale-poster"}, open(os.path.join(out, "meta.json"), "w"))
     json.dump({}, open(os.path.join(out, "hyperframes.json"), "w"))
-    beats_out = {"duration": DUR, "bar_s": BAR,
-                 "beats": [{"beat": k, "type": beats[k]["type"], "start": round(t0, 3), "end": round(t1, 3)} for k, t0, t1 in sched],
-                 "sfx": sorted(events, key=lambda e: e["t"])}
-    json.dump(beats_out, open(os.path.join(os.path.dirname(out.rstrip("/")), "beats.json"), "w"), ensure_ascii=False, indent=1)
-    print("built", out, "beats:", [(b["type"], b["start"]) for b in beats_out["beats"]])
+    bj = {"duration": DUR, "bar_s": BAR,
+          "beats": [{"beat": k, "type": beats[k]["type"], "start": round(t0, 3), "end": round(t1, 3)} for k, t0, t1 in sched],
+          "sfx": sorted(events, key=lambda e: e["t"])}
+    json.dump(bj, open(os.path.join(os.path.dirname(out.rstrip("/")), "beats.json"), "w"), ensure_ascii=False, indent=1)
+    print("built", out, [(b["type"], b["start"]) for b in bj["beats"]])
 
 
 if __name__ == "__main__":

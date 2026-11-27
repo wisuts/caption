@@ -1,8 +1,9 @@
 {
- "_note": "Thai stacked-vowel test. Run before using a new font: every word must show its marks fully, nothing clipped.",
- "dock": {"label": "ซื้อ ทิ้ง ที่นี่ ปั๊ม", "old": "ปั๊ม", "new": "ซื้อ", "unit": "ที่นี่", "save_label": "ทิ้ง", "save": "ซื้อที่นี่ ปั๊มทิ้ง", "foot": "ซื้อ ทิ้ง ที่นี่ ปั๊ม ฎีกา ฐูปฏิ์"},
+ "_note": "Thai stacked-vowel test. Every mark of these words must be whole and must not touch the line above.",
+ "top": {"name": "ซื้อ ทิ้ง", "tag": "ที่นี่ ปั๊ม ฎีกา ฐูปฏิ์"},
+ "dock": {"old": "ปั๊ม", "new": "ซื้อ", "unit": "ที่นี่", "tag": "ทิ้ง", "cta": "ซื้อที่นี่ ปั๊มทิ้ง น้ำ ป้ำ", "foot": "ซื้อ ทิ้ง ที่นี่ ปั๊ม ฎีกา ฐูปฏิ์"},
  "beats": [
-  {"type": "title", "kicker": "ซื้อ ทิ้ง ที่นี่ ปั๊ม", "title": "ซื้อที่นี่ ปั๊มทิ้ง", "big": "ปั๊มซื้อ", "images": []},
-  {"type": "checklist", "badge": "ซื้อ ทิ้ง ที่นี่", "items": ["ซื้อ ทิ้ง ที่นี่ ปั๊ม", "ฎีกา ฐูปฏิ์ ญาติ", "น้ำ ป้ำ กุ้ง ปู่"]}
+  {"type": "title", "chip_pre": "ซื้อ!", "chip": "ทิ้งที่นี่", "chip_post": "ปั๊ม", "head": "ซื้อที่นี่", "head_grad": "ปั๊มทิ้งปู่", "screen": "temp/motion-sale-poster/web/cap/screenshots/full-page.png"},
+  {"type": "steps", "label": "ซื้อ ทิ้ง ที่นี่", "head": "ซื้อ ทิ้ง ที่นี่", "head_grad": "ปั๊ม ฎีกา", "items": ["ซื้อ ทิ้ง ที่นี่ ปั๊ม", "ฎีกา ฐูปฏิ์ ญาติ", "น้ำ ป้ำ กุ้ง ปู่"]}
  ]
 }

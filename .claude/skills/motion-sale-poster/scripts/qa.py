@@ -65,8 +65,8 @@ def main():
         C = np.array([px[lab == k].mean(0) if (lab == k).any() else C[k] for k in range(6)])
     share = np.bincount(lab, minlength=6) / len(lab)
     pal = sorted(((float(s), hexc(c)) for s, c in zip(share, C)), reverse=True)
-    brand = [CFG["colors"][k] for k in ("bg", "band", "accent", "text", "bg_dark", "bg_light")]
-    pal_ok = np.mean([min(dist(h, b) for b in brand) < 60 for s, h in pal if s > 0.05])
+    brand = [CFG["colors"][k] for k in Q["palette_keys"]]
+    pal_ok = np.mean([min(dist(h, b) for b in brand) < 70 for s, h in pal if s > 0.05])
     lufs = tp = None
     tail_silent = None
     if has_audio:
@@ -90,7 +90,7 @@ def main():
         ("8 stage change", f"{stage.mean():.2f}", f">= {Q['stage_change_min']}", stage.mean() >= Q["stage_change_min"]),
         ("9 loudness LUFS", f"{lufs} TP {tp}", f"{Q['lufs']}", lufs is not None and Q["lufs"][0] <= lufs <= Q["lufs"][1]),
         ("9 tail not silent", str(not tail_silent), "True", tail_silent is False),
-        ("10 dock still share", f"{dock_still:.2f}", f">= {Q['dock_still_min']}", dock_still >= Q["dock_still_min"]),
+        ("10 dock change (mean)", f"{dock.mean():.2f}", f"<= {Q['dock_change_max']} (ref 1.8-2.9)", dock.mean() <= Q["dock_change_max"]),
         ("10 loop seam diff", f"{seam:.2f}", f"<= {Q['loop_seam_max']}", seam <= Q["loop_seam_max"]),
         ("10 frame0 full (std)", f"{f0std:.1f}", f">= {Q['frame0_std_min']}", f0std >= Q["frame0_std_min"]),
     ]

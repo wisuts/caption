@@ -1,5 +1,5 @@
 {
- "_note": "All style numbers for motion-sale-poster. Measured from the reference clips (see style-guide.md). Scripts read only this file. y values are % of frame height (1920).",
+ "_note": "All style numbers for motion-sale-poster. Motion/timing measured from the 6 Pinterest refs; LOOK from the 6 Skill Pass AI brand ads + futureskill.co/pages/skillpass/ai-comeback (see style-guide.md). Scripts read only this file. y values are % of 1920.",
  "output": {
   "width": 1080,
   "height": 1920,
@@ -20,85 +20,82 @@
   "_why": "ref clip 3 changes the middle picture every 1.0-3.0 s (mean 2.6 s); 1.5 bars = 2.81 s"
  },
  "colors": {
-  "bg": "#6F31FA",
-  "bg_light": "#9A6BFF",
-  "bg_dark": "#4A1BC4",
-  "band": "#14082E",
-  "badge_bg": "#14082E",
-  "badge_border": "#F8A808",
-  "accent": "#F8A808",
+  "bg": "#0B0912",
+  "bg2": "#15111F",
+  "glow1": "#6B01C4",
+  "glow2": "#C13BC7",
+  "glow3": "#7C4DFF",
+  "grad_a": "#9B5CFF",
+  "grad_b": "#F22079",
   "text": "#FFFFFF",
-  "text_muted": "#C9B8F5",
-  "cta_bg": "#FFFFFF",
-  "cta_text": "#4A1BC4",
-  "cta_label_bg": "#F8A808",
-  "cta_label_text": "#14082E"
+  "text_soft": "#F2F2F8",
+  "muted": "#A9A1C2",
+  "lilac": "#C9B8FF",
+  "glass_bg": "rgba(255,255,255,0.06)",
+  "glass_border": "rgba(201,184,255,0.45)",
+  "glass_hi": "rgba(255,255,255,0.14)",
+  "_why": "brand ads: bg #080713-#120C24 (19-31 % of pixels), glow purple #8C30C7-#A939CF, pink #CA339D-#E324B0, light glass #E7E3F7; page tokens #0B0912 #15111F #7C4DFF #9B5CFF #F22079 #C9B8FF #A9A1C2"
  },
  "fonts": {
-  "head": {
-   "family": "Kanit",
-   "file": "Kanit-Black.ttf",
-   "weight": 900
+  "thai": {
+   "family": "Anuphan",
+   "file": "Anuphan.ttf",
+   "weights": "100 700"
   },
-  "head_alt": [
-   "Prompt-Black.ttf",
-   "Mitr-Bold.ttf"
-  ],
-  "body": {
-   "family": "Kanit",
-   "file": "Kanit-SemiBold.ttf",
-   "weight": 600
+  "latin": {
+   "family": "PJS",
+   "file": "PlusJakartaSans.ttf",
+   "weights": "200 800"
   },
-  "bold": {
-   "family": "Kanit",
-   "file": "Kanit-Bold.ttf",
-   "weight": 700
-  }
+  "_why": "futureskill.co ai-comeback page uses Anuphan (Thai) + Plus Jakarta Sans (Latin/numbers); stack 'PJS','Anuphan' so Thai falls back to Anuphan",
+  "alt_thai": [
+   "Kanit-Bold.ttf",
+   "Prompt-ExtraBold.ttf",
+   "NotoSansThai (body)"
+  ]
  },
  "layout": {
-  "logo_top": 4.7,
-  "logo_h": 4.0,
-  "stage_top": 12.5,
-  "stage_bottom": 61.0,
-  "band_top": 68.5,
-  "price_top": 61.5,
-  "price_h": 14.0,
-  "cta_top": 76.5,
-  "cta_h": 6.3,
-  "foot_top": 84.5,
-  "badge_top": 14.5,
-  "side_margin_px": 100,
-  "_why": "ref clip 3: logo 11-21%, picture 21-65%, offer card 64-75%, code bar 77-84%, footer 85-92%, colour band from 69%. Footer kept above 88% so Reels/TikTok buttons do not cover the price."
+  "top_bar": 3.6,
+  "stage_top": 11.0,
+  "stage_bottom": 63.0,
+  "price_top": 65.0,
+  "price_h": 8.2,
+  "cta_top": 75.2,
+  "cta_h": 5.6,
+  "foot_top": 82.6,
+  "side_margin_px": 70,
+  "_why": "brand ads 1080x1350: top line 3-4 %, headline 7-22 %, price box 23-31 %, hero 33-80 %, tools/CTA 80-95 %. In 9:16 the hero moves to the middle and the price/CTA sit 65-84 % (above Reels/TikTok buttons, ref clip 3 dock 64-92 %)."
  },
  "sizes_px": {
-  "badge": 84,
-  "badge_sub": 46,
-  "title_kicker": 56,
-  "title": 120,
-  "title_big": 230,
-  "ticket_big": 190,
-  "ticket_small": 46,
-  "check_item": 58,
-  "price_label": 40,
-  "price_old": 56,
-  "price_new": 140,
-  "price_unit": 48,
-  "cta_label": 50,
-  "cta_text": 70,
-  "foot": 40
+  "top_line": 27,
+  "label": 30,
+  "head": 96,
+  "head_big": 150,
+  "chip": 64,
+  "sub": 40,
+  "price_old": 50,
+  "price_new": 112,
+  "price_unit": 46,
+  "price_tag": 44,
+  "cta": 54,
+  "foot": 32,
+  "tile_label": 40,
+  "step_num": 64,
+  "step_text": 52
  },
  "motion": {
-  "enter_s": 0.45,
-  "enter_ease": "back.out(1.7)",
-  "enter_stagger_s": 0.07,
-  "exit_s": 0.25,
+  "enter_s": 0.5,
+  "enter_ease": "power3.out",
+  "enter_stagger_s": 0.08,
+  "exit_s": 0.28,
   "exit_ease": "power2.in",
-  "whip_s": 0.3,
-  "float_px": 16,
-  "streak_period_s": 7.5,
+  "whip_s": 0.35,
+  "float_px": 18,
+  "glow_period_s": 7.5,
   "dock_pulse_every_bars": 2,
-  "dock_pulse_scale": 1.04,
-  "_why": "ref clip 3: elements overshoot in, leave in ~0.25 s with a diagonal whip; offer dock stays put (90-100% band 100% still) and only pulses/shines"
+  "dock_pulse_scale": 1.025,
+  "screen_scroll_px": 520,
+  "_why": "timing from ref clip 3; ease softened from back.out (bouncy = childish per user 2026-11-27) to power3.out; glass shine instead of colour pulses"
  },
  "audio": {
   "target_lufs": -15.0,
@@ -118,7 +115,6 @@
   }
  },
  "qa_targets": {
-  "dock_still_min": 0.7,
   "stage_change_min": 6.0,
   "moving_share_min": 0.85,
   "beat_gap_s": [
@@ -130,6 +126,19 @@
    -13.0
   ],
   "loop_seam_max": 6.0,
-  "frame0_std_min": 25
+  "frame0_std_min": 25,
+  "palette_keys": [
+   "bg",
+   "bg2",
+   "glow1",
+   "glow2",
+   "grad_a",
+   "grad_b",
+   "text",
+   "muted",
+   "lilac"
+  ],
+  "dock_change_max": 3.0,
+  "_why": "dock: ref clip 3 offer band changes 1.8-2.9 (shine/pulse) vs 17-19 in the middle; it must stay put, not be frozen"
  }
 }
