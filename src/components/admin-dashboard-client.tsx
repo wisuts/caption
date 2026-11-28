@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
+import { useUrlFilter } from "@/lib/use-url-filter";
+import { ListPositionKeeper } from "@/components/list-position";
 import { CaptionRow } from "@/components/caption-row";
 import { EmptyState } from "@/components/empty-state";
 import { SortSelect } from "@/components/sort-select";
@@ -9,7 +11,7 @@ import { MarkPublishedButton } from "@/components/mark-published-button";
 import { BulkPublishBar } from "@/components/bulk-publish-bar";
 import { CopyLinkButton } from "@/components/copy-link-button";
 import { AutoRefresh } from "@/components/auto-refresh";
-import { sortCaptions, type SortOrder } from "@/lib/sort-captions";
+import { sortCaptions, SORT_ORDERS } from "@/lib/sort-captions";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { signOutAction } from "@/lib/actions/auth";
@@ -36,10 +38,19 @@ const ALL = "all" as const;
 // หน้ารวมงานของเจ้าของ (PRD 5.1) — ทุกสถานะในรายการเดียว เรียงตามความเคลื่อนไหวล่าสุด
 // รับข้อมูลจริงจาก server component แม่ (src/app/admin/page.tsx) แล้วกรองฝั่ง client
 export function AdminDashboardClient({ allCaptions }: { allCaptions: Caption[] }) {
-  const [status, setStatus] = useState<CaptionStatus | typeof ALL>(ALL);
-  const [brand, setBrand] = useState<Brand | typeof ALL>(ALL);
-  const [channel, setChannel] = useState<Channel | typeof ALL>(ALL);
-  const [sort, setSort] = useState<SortOrder>("newest");
+  // ตัวกรองเก็บไว้ในที่อยู่หน้าเว็บ กดย้อนกลับมาแล้วยังกรองไว้เหมือนเดิม
+  const [status, setStatus] = useUrlFilter<CaptionStatus | typeof ALL>(
+    "status",
+    [ALL, ...CAPTION_STATUSES],
+    ALL
+  );
+  const [brand, setBrand] = useUrlFilter<Brand | typeof ALL>("brand", [ALL, ...BRANDS], ALL);
+  const [channel, setChannel] = useUrlFilter<Channel | typeof ALL>(
+    "channel",
+    [ALL, ...CHANNELS],
+    ALL
+  );
+  const [sort, setSort] = useUrlFilter("sort", SORT_ORDERS, "newest");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   function toggleSelected(id: string) {
@@ -91,6 +102,7 @@ export function AdminDashboardClient({ allCaptions }: { allCaptions: Caption[] }
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-space-lg px-gutter-desktop py-space-xl">
+      <ListPositionKeeper area="admin" />
       <div className="flex flex-col gap-space-md sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-space-xs">
           <h1 className="text-display-lg text-on-background">จัดการแคปชันทั้งหมด</h1>

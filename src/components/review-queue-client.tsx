@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useUrlFilter } from "@/lib/use-url-filter";
+import { ListPositionKeeper } from "@/components/list-position";
 import { CaptionRow } from "@/components/caption-row";
 import { EmptyState } from "@/components/empty-state";
 import { SortSelect } from "@/components/sort-select";
 import { buttonVariants } from "@/components/ui/button";
-import { sortCaptions, type SortOrder } from "@/lib/sort-captions";
+import { sortCaptions, SORT_ORDERS } from "@/lib/sort-captions";
 import type { Caption } from "@/lib/types";
 
 export type JustReviewed = {
@@ -26,7 +28,7 @@ export function ReviewQueueClient({
   awaitingOwner: Caption[];
   justReviewed: JustReviewed | null;
 }) {
-  const [sort, setSort] = useState<SortOrder>("newest");
+  const [sort, setSort] = useUrlFilter("sort", SORT_ORDERS, "newest");
   const items = useMemo(() => sortCaptions(allCaptions, sort), [allCaptions, sort]);
   const waiting = useMemo(
     () => sortCaptions(awaitingOwner, "newest"),
@@ -35,6 +37,7 @@ export function ReviewQueueClient({
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-space-lg px-gutter-desktop py-space-xl">
+      <ListPositionKeeper area="public" />
       {justReviewed && (
         <div className="flex flex-col gap-space-xs rounded-xl bg-tertiary-fixed p-space-md text-on-tertiary-fixed shadow-sm">
           <p className="text-body-md font-semibold">

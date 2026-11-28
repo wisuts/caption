@@ -5,7 +5,8 @@ import type { Caption } from "@/lib/types";
  * มีตัวเลือกให้สลับ และมีป้ายบอกชัด ๆ ว่าอันบนสุดคืออันใหม่หรืออันเก่า
  * จะได้ไม่ต้องเดาเวลาเปิดมาเจอรายการยาว ๆ
  */
-export type SortOrder = "newest" | "oldest";
+export const SORT_ORDERS = ["newest", "oldest"] as const;
+export type SortOrder = (typeof SORT_ORDERS)[number];
 
 export const SORT_LABEL: Record<SortOrder, string> = {
   newest: "ใหม่สุดอยู่บน",

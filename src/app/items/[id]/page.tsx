@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BackToListLink } from "@/components/list-position";
 import { notFound } from "next/navigation";
 import { BrandBadges } from "@/components/brand-badge";
 import { ChannelBadge } from "@/components/channel-badge";
@@ -36,12 +37,10 @@ export default async function ItemDetailPage({
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-space-lg px-gutter-desktop py-space-xl">
-      <Link
-        href="/"
-        className="w-fit text-body-sm font-medium text-on-surface-variant hover:text-primary"
-      >
-        ← กลับไปหน้าคิวรอตรวจ
-      </Link>
+      {/* กลับไปหน้ารายการจุดเดิม (ตัวกรอง + ตำแหน่งที่เลื่อนไว้) */}
+      <BackToListLink area="public" fallbackHref="/">
+        ← ย้อนกลับ
+      </BackToListLink>
 
       <div className="flex flex-col gap-space-md rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
         <div className="flex flex-wrap items-center gap-space-xs">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BackToListLink } from "@/components/list-position";
 import { notFound } from "next/navigation";
 import { BrandBadges } from "@/components/brand-badge";
 import { ChannelBadge } from "@/components/channel-badge";
@@ -41,12 +42,10 @@ export default async function AdminItemDetailPage({
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-space-lg px-gutter-desktop py-space-xl">
-      <Link
-        href="/admin"
-        className="w-fit text-body-sm font-medium text-on-surface-variant hover:text-primary"
-      >
+      {/* กลับไปหน้ารายการจุดเดิม (ตัวกรอง + ตำแหน่งที่เลื่อนไว้) */}
+      <BackToListLink area="admin" fallbackHref="/admin">
         ← กลับหน้ารวมงาน
-      </Link>
+      </BackToListLink>
 
       {unsentEdit && (
         <div className="flex flex-col gap-space-xs rounded-xl bg-amber-50 p-space-md text-amber-900 shadow-sm">

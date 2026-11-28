@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
+import { useUrlFilter } from "@/lib/use-url-filter";
+import { ListPositionKeeper } from "@/components/list-position";
 import { CaptionRow } from "@/components/caption-row";
 import { EmptyState } from "@/components/empty-state";
 import {
@@ -12,7 +14,7 @@ import {
 } from "@/components/ui/select";
 import { SortSelect } from "@/components/sort-select";
 import { CopyLinkButton } from "@/components/copy-link-button";
-import { sortCaptions, type SortOrder } from "@/lib/sort-captions";
+import { sortCaptions, SORT_ORDERS } from "@/lib/sort-captions";
 import { BRANDS, CHANNELS, type Brand, type Channel, type Caption } from "@/lib/types";
 
 const ALL = "all" as const;
@@ -20,9 +22,14 @@ const ALL = "all" as const;
 // หน้าคลังงานที่ผ่านแล้ว (PRD 4.3) — ไม่ต้อง login มีตัวกรองแบรนด์/ช่องทาง
 // รับข้อมูลจริงจาก server component แม่ (src/app/archive/page.tsx) แล้วกรองฝั่ง client
 export function ArchiveClient({ allCaptions }: { allCaptions: Caption[] }) {
-  const [brand, setBrand] = useState<Brand | typeof ALL>(ALL);
-  const [channel, setChannel] = useState<Channel | typeof ALL>(ALL);
-  const [sort, setSort] = useState<SortOrder>("newest");
+  // ตัวกรองเก็บไว้ในที่อยู่หน้าเว็บ กดย้อนกลับมาแล้วยังกรองไว้เหมือนเดิม
+  const [brand, setBrand] = useUrlFilter<Brand | typeof ALL>("brand", [ALL, ...BRANDS], ALL);
+  const [channel, setChannel] = useUrlFilter<Channel | typeof ALL>(
+    "channel",
+    [ALL, ...CHANNELS],
+    ALL
+  );
+  const [sort, setSort] = useUrlFilter("sort", SORT_ORDERS, "newest");
 
   const items = useMemo(() => {
     const filtered = allCaptions.filter((c) => {
@@ -40,6 +47,7 @@ export function ArchiveClient({ allCaptions }: { allCaptions: Caption[] }) {
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-space-lg px-gutter-desktop py-space-xl">
+      <ListPositionKeeper area="public" />
       <div className="flex flex-col gap-space-xs">
         <h1 className="text-display-lg text-on-background">คลังงานที่ผ่านแล้ว</h1>
         <p className="text-body-md text-on-surface-variant">
