@@ -58,6 +58,15 @@ work folder `W=temp/motion-sale-poster/<short-name>` · needs ffmpeg, Node 22+, 
 9. **Deliver:** copy to `~/Desktop/คลิปพร้อมโพสต์/<ชื่อไทย>.mp4`, move the replaced draft to Trash, `open -R` it, and tell the
    user in plain Thai what changed, how to check it (watch it loop twice on a phone), and what is next.
 
+## Picture first, few words (user 2026-11-30: "ตัวหนังสือเยอะมาก เยอะเกิน โมชั่นควรเน้นความเป็นภาพ")
+Default to `scene` beats: ONE short caption (2–4 words, the answer) + ONE big picture that acts it out. No worry question,
+no "ข้อกังวล n/4" label, no small explanation lines, no words inside the picture except one stamp/number.
+Kinds: `calendar_stamp` (desk calendar, stamp slams on), `months_fan` (free month card + 12 months dealt out), `coins`
+(stack flies off, one big coin with the per-day price), `clock` (phone + ring filling to N minutes), `wall` (tilted wall of real
+covers scrolling). Dock text kept to: product name, price, short tag, deadline badge, short CTA (no foot line).
+Pacing `"bars": {"first":1,"each":1.5,"return":1}` = 15 s. Example: `examples/skillpass_ai_free_december.json`.
+Use `worry` beats only if the user asks for spelled-out objections.
+
 ## A fresh look every clip (user 2026-11-30)
 Viewers must not feel it is the same video, but the theme stays so the product is recognisable.
 - Before the shot table run `$PY $SK/scripts/pick_look.py` → a `look` that differs from the last clip on every dimension:

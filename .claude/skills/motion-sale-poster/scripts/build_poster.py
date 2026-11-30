@@ -104,6 +104,40 @@ def beat_html(i, b, out):
     if t == "steps":
         rows = "".join(f'<div class="st"><span class="sn">{k + 1:02d}</span>{esc(s)}</div>' for k, s in enumerate(b["items"][:4]))
         return label(b) + head(b) + f'<div class="steps">{rows}</div>'
+    if t == "scene":  # picture-first beat: one short caption + one big moving picture (user 2026-11-30: "ตัวหนังสือเยอะเกิน")
+        k = b["kind"]
+        def fitc(txt):
+            base = sum(1 for ch in txt if not ("\u0e31" == ch or "\u0e34" <= ch <= "\u0e3a" or "\u0e47" <= ch <= "\u0e4e"))
+            return min(124, int(940 / (base * 0.6)))
+        cap = f'<div class="scap e" style="font-size:{fitc(b["caption"])}px">{esc(b["caption"])}</div>'
+        if k == "calendar_stamp":
+            dots = "".join('<i></i>' for _ in range(35))
+            v = (f'<div class="sv e"><div class="dcal fl"><div class="dring"><i></i><i></i><i></i><i></i></div>'
+                 f'<div class="dhead">{esc(b["month"])}</div><div class="ddots">{dots}</div></div>'
+                 f'<div class="stamp"><span>{esc(b["stamp"])}</span></div></div>')
+        elif k == "months_fan":
+            hot = f'<div class="mhot fl"><b>{esc(b["months"][0])}</b><span>{esc(b["first_tag"])}</span></div>'
+            cards = "".join(f'<div class="mf"><b>{esc(m)}</b></div>' for m in b["months"][1:])
+            v = f'<div class="sv e">{hot}<div class="mdeal">{cards}</div></div>'
+        elif k == "coins":
+            coins = "".join(f'<i class="coin" style="bottom:{j * 16}px"></i>' for j in range(24))
+            v = (f'<div class="sv e"><div class="cstack">{coins}</div>'
+                 f'<div class="bigcoin"><span>{esc(b["coin"])}</span><small>{esc(b.get("coin_unit", ""))}</small></div></div>')
+        elif k == "clock":
+            img = copy_img(b["image"], out, f"b{i}_ph", 600) if b.get("image") else ""
+            ph = f'<div class="ph2 fl"><div class="phs"><img src="{img}"/><div class="play">▶</div><div class="pbar"><i class="pfill"></i></div></div></div>' if img else ""
+            v = (f'<div class="sv e clockv">{ph}<div class="ring big"><svg viewBox="0 0 240 240"><defs><linearGradient id="rg{i}" x1="0" x2="1">'
+                 f'<stop offset="0" stop-color="{C["grad_a"]}"/><stop offset="1" stop-color="{C["grad_b"]}"/></linearGradient></defs>'
+                 f'<circle cx="120" cy="120" r="100" class="rbg"/><circle cx="120" cy="120" r="100" class="rfg" stroke="url(#rg{i})"/></svg>'
+                 f'<div class="rt"><b>{esc(b["ring"])}</b><span>{esc(b["ring_unit"])}</span></div></div></div>')
+        elif k == "wall":
+            imgs = [copy_img(p, out, f"b{i}_w{j}", 420) for j, p in enumerate(b["images"][:24])]
+            per = max(1, len(imgs) // 4)  # every picture once (the same picture twice confuses the renderer)
+            col = lambda c: "".join(f'<img src="{imgs[c * per + r]}"/>' for r in range(per))
+            v = '<div class="sv e wallv"><div class="wall">' + "".join(f'<div class="wcol c{c}">{col(c)}</div>' for c in range(4)) + "</div></div>"
+        else:
+            raise SystemExit(f"unknown scene kind {k}")
+        return cap + v
     if t == "worry":
         v = b["visual"]
         if LOOK["worry"] == "chat":
@@ -308,6 +342,39 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
 .mgrid{{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;width:100%;margin-top:26px}}
 .mc{{font-style:normal;text-align:center;padding:12px 0 16px;border-radius:18px;{glass};font-family:'Anuphan';font-weight:600;font-size:30px;color:{C['text_soft']}}}
 .mcap{{margin-top:22px;font-family:'Anuphan';font-weight:700;font-size:40px;color:{C['lilac']}}}
+.scap{{position:absolute;left:0;width:{W}px;top:30px;text-align:center;font-family:'Anuphan';font-weight:700;line-height:1.3;{gr}}}
+.sv{{position:absolute;left:0;width:{W}px;top:250px;height:720px}}
+.dcal{{position:absolute;left:{(W-560)//2}px;top:40px;width:560px;height:600px;border-radius:40px;{glass};overflow:visible;
+  box-shadow:inset 0 1px 0 {C['glass_hi']},0 30px 60px rgba(0,0,0,.5),0 0 50px {C['grad_a']}44}}
+.dring{{position:absolute;left:90px;right:90px;top:-26px;display:flex;justify-content:space-between}}
+.dring i{{width:22px;height:56px;border-radius:12px;background:linear-gradient(180deg,#e9e6f2,#8f8b9c)}}
+.dhead{{margin:0;padding:44px 0 22px;border-radius:40px 40px 0 0;text-align:center;font-family:'Anuphan';font-weight:700;font-size:64px;
+  background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']})}}
+.ddots{{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;padding:34px 40px}}
+.ddots i{{height:44px;border-radius:12px;background:rgba(255,255,255,.10)}}
+.stamp{{position:absolute;left:{(W-430)//2}px;top:250px;width:430px;height:250px;border-radius:40px;border:12px solid {C['grad_b']};
+  transform:rotate(-12deg);display:flex;align-items:center;justify-content:center;background:rgba(11,9,18,.55);
+  box-shadow:0 0 60px {C['grad_b']}99}}
+.stamp span{{font-family:'Anuphan';font-weight:700;font-size:170px;line-height:1;padding-bottom:20px;{gr}}}
+.mhot{{position:absolute;left:{(W-300)//2}px;top:10px;width:300px;height:250px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,{C['grad_a']},{C['grad_b']});box-shadow:0 0 60px {C['grad_b']}99;z-index:2}}
+.mhot b{{font-family:'Anuphan';font-weight:700;font-size:64px;line-height:1.3}} .mhot span{{font-family:'Anuphan';font-weight:700;font-size:80px;line-height:1.2}}
+.mdeal{{position:absolute;left:{sm}px;width:{W-2*sm}px;top:320px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}}
+.mf{{height:120px;border-radius:22px;{glass};background:#1b1528;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(0,0,0,.45)}}
+.mf b{{font-family:'Anuphan';font-weight:700;font-size:38px}}
+.cstack{{position:absolute;left:{W//2-150}px;top:120px;width:300px;height:520px}}
+.coin{{position:absolute;left:0;width:300px;height:70px;border-radius:50%;background:linear-gradient(180deg,{C['grad_a']},{C['bg2']});
+  border:3px solid {C['lilac']}88;box-shadow:0 6px 0 {C['bg2']}}}
+.bigcoin{{position:absolute;left:{W//2-190}px;top:180px;width:380px;height:380px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,{C['grad_a']},{C['bg2']} 75%);border:8px solid {C['lilac']}aa;box-shadow:0 0 70px {C['grad_a']}99}}
+.bigcoin span{{font-weight:800;font-size:170px;line-height:1}} .bigcoin small{{font-family:'Anuphan';font-weight:700;font-size:48px;color:{C['lilac']}}}
+.clockv{{display:flex;align-items:center;justify-content:center;gap:60px}}
+.ph2{{width:300px;height:520px;border-radius:48px;background:#16141d;border:3px solid #4a4656;padding:14px;box-shadow:0 0 50px {C['grad_a']}66;transform:rotate(-6deg)}}
+.ring.big{{width:420px;height:420px}} .ring.big .rt b{{font-size:180px}} .ring.big .rt span{{font-size:52px}}
+.wallv{{overflow:hidden;perspective:1200px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}}
+.wall{{position:absolute;left:-60px;top:-260px;width:{W+120}px;display:flex;gap:22px;transform:rotateX(22deg) rotateZ(-8deg)}}
+.wcol{{flex:1;display:flex;flex-direction:column;gap:22px}}
+.wcol img{{width:100%;border-radius:18px;border:2px solid {C['glass_border']};box-shadow:0 0 24px {C['grad_a']}55}}
 #pbadge{{position:absolute;right:{sm+26}px;top:{y(L['price_top'])-30}px;padding:6px 26px 12px;border-radius:30px;
   background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']});font-family:'Anuphan';font-weight:700;font-size:34px;box-shadow:0 8px 24px rgba(0,0,0,.45)}}
 #sweep{{position:absolute;top:-300px;left:-700px;width:380px;height:{H+600}px;transform:rotate(18deg);opacity:0;
@@ -322,7 +389,8 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
                if tp.get("name") else '<div id="top" class="solo"><img src="assets/logo/logo.png"/></div>') +
             f'<div id="stage">{beats_html}</div>'
             f'<div id="price"><div class="shine"></div>'
-            + (f'<div class="prod"><b>{esc(d["product"])}</b><i></i><span>{esc(d["product_tag"])}</span></div><div class="psep"></div>' if d.get("product") else "")
+            + (f'<div class="prod"><b>{esc(d["product"])}</b>' + (f'<i></i><span>{esc(d["product_tag"])}</span>' if d.get("product_tag") else "")
+               + '</div><div class="psep"></div>' if d.get("product") else "")
             + '<div class="prow">' + (f'<span class="pold">{esc(d["old"])}</span>' if d.get("old") else "") + f'<span class="pnew">{esc(d["new"])}</span>'
             f'<span class="punit">{esc(d["unit"])}</span><span class="pdiv"></span><span class="ptag">{esc(d["tag"])}</span></div></div>'
             + (f'<div id="pbadge">{esc(d["badge"])}</div>' if d.get("badge") else "") +
@@ -360,6 +428,8 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
         events.append({"t": round(t, 3), "sfx": "sparkle"})
         t += BAR * M["dock_pulse_every_bars"]
     js.append("tl.set('.tile',{rotationY:-10},0);tl.set('.card',{rotationX:8},0);tl.set('#bt0',{opacity:1},0);")
+    js.append("tl.set('.bigcoin',{opacity:1,scale:1},0);")
+
     for idx, (k, t0, t1) in enumerate(sched):
         sel, typ = f"#bt{k}", beats[k]["type"]
         if idx > 0:
@@ -385,6 +455,32 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
             if typ == "steps":
                 js.append(f"tl.fromTo('{sel} .st',{{x:-120,opacity:0}},{{x:0,opacity:1,duration:0.45,ease:E,stagger:0.3,immediateRender:false}},{t0+0.15:.3f});")
                 events += [{"t": round(t0 + 0.25 + 0.3 * j, 3), "sfx": "pop"} for j in range(len(beats[k]["items"][:4]))]
+            if typ == "scene":
+                kind = beats[k]["kind"]
+                ta = t0 + 0.35  # caption first, then the picture acts
+                if kind == "calendar_stamp":
+                    js.append(f"tl.set('{sel} .stamp',{{opacity:0,scale:2.6}},{t0:.3f});")
+                    js.append(f"tl.fromTo('{sel} .stamp',{{opacity:0,scale:2.6}},{{opacity:1,scale:1,duration:0.28,ease:'power4.in',immediateRender:false}},{ta+0.2:.3f});")
+                    js.append(f"tl.fromTo('{sel} .dcal',{{x:0}},{{x:10,duration:0.05,yoyo:true,repeat:5,immediateRender:false}},{ta+0.48:.3f});")
+                    events.append({"t": round(ta + 0.48, 3), "sfx": "ding"})
+                if kind == "months_fan":
+                    # the 12 months are dealt out from behind the free December card, one by one
+                    js.append(f"tl.set('{sel} .mf',{{opacity:0,x:0,y:-260,scale:0.5,rotation:-20}},{t0:.3f});")
+                    js.append(f"tl.fromTo('{sel} .mf',{{opacity:0,y:-260,scale:0.5,rotation:-20}},{{opacity:1,y:0,scale:1,rotation:0,duration:0.45,ease:E,stagger:0.07,immediateRender:false}},{ta+0.15:.3f});")
+                    events += [{"t": round(ta + 0.1, 3), "sfx": "whoosh"}, {"t": round(ta + 0.8, 3), "sfx": "ding"}]
+                if kind == "coins":
+                    js.append(f"tl.set('{sel} .coin',{{opacity:1,x:0,y:0,rotation:0}},{t0:.3f});tl.set('{sel} .bigcoin',{{opacity:0,scale:0.2}},{t0:.3f});")
+                    js.append(f"tl.fromTo('{sel} .coin',{{x:0,y:0,rotation:0,opacity:1}},{{x:(i)=>(i%2?1:-1)*(500+i*12),y:(i)=>-200+i*9,rotation:(i)=>(i%2?1:-1)*90,opacity:0,duration:0.6,ease:'power2.in',stagger:{{each:0.025,from:'end'}},immediateRender:false}},{ta+0.3:.3f});")
+                    js.append(f"tl.fromTo('{sel} .bigcoin',{{opacity:0,scale:0.2}},{{opacity:1,scale:1,duration:0.5,ease:E,immediateRender:false}},{ta+1.0:.3f});")
+                    events += [{"t": round(ta + 0.35, 3), "sfx": "whoosh"}, {"t": round(ta + 1.05, 3), "sfx": "ding"}]
+                if kind == "clock":
+                    js.append(f"tl.set('{sel} .rfg',{{strokeDashoffset:628}},{t0:.3f});")
+                    js.append(f"tl.fromTo('{sel} .rfg',{{strokeDashoffset:628}},{{strokeDashoffset:0,duration:1.6,ease:'power2.inOut',immediateRender:false}},{ta:.3f});")
+                    js.append(f"tl.fromTo('{sel} .pfill',{{scaleX:0.05}},{{scaleX:0.8,duration:2.2,ease:'none',immediateRender:false}},{ta:.3f});")
+                    events.append({"t": round(ta + 1.6, 3), "sfx": "ding"})
+                if kind == "wall":
+                    js.append(f"tl.fromTo('{sel} .wcol.c0,{sel} .wcol.c2',{{y:0}},{{y:-420,duration:{t1 - t0:.3f},ease:'none',immediateRender:false}},{t0:.3f});")
+                    js.append(f"tl.fromTo('{sel} .wcol.c1,{sel} .wcol.c3',{{y:-420}},{{y:0,duration:{t1 - t0:.3f},ease:'none',immediateRender:false}},{t0:.3f});")
             if typ == "worry":
                 tw = t0 + (1.05 if LOOK["worry"] == "chat" else 0.75)  # worry readable, then crossed out / dimmed, then the answer
                 if LOOK["worry"] == "chat":  # typing dots, then the message
