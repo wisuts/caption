@@ -1,92 +1,87 @@
 ---
 name: motion-sale-poster
-description: Use when the user gives sales copy / a short script (offer, price, promo, retargeting ad) and wants a vertical 9:16 MOTION SALE POSTER — one picture that keeps moving, no voiceover, the price/offer dock stays on screen the whole time, the middle changes every ~2.8 s (laptop with the real page / AI-tool glass tiles / coupon / 01-02-03 list), Skill Pass AI brand look (near-black, purple-pink glow, glass, gradient words), music + SFX, ~15 s seamless loop, paced like the Shopee Food 10.10 reference. Triggers - "ทำโปสเตอร์ขยับได้", "ภาพขายของที่ขยับ", "คลิปโปรโมชั่นไม่มีเสียงพากย์", "ทำแบบ Shopee Food", "ยิงแอดโปรลดราคา", "motion poster". Not for clips with a voiceover or a story (use meme-voiceover-course-ad, broll-insert-lesson-short or flat-character-story-ad), not for editing real footage (thai-pop-explainer, skillpass-reel-style).
+description: Use when the user gives sales copy / an offer (price drop, promo, retargeting ad for people who visited but did not buy) and wants a vertical 9:16 MOTION SALE POSTER with NO voiceover — one frame that keeps moving, Skill Pass AI brand look (near-black, purple-pink glow, glass boxes, gradient key words), product name + price + CTA dock on screen the whole time, the middle answers the buyer's worries one by one (worry crossed out → real number → visual proof), groove music + SFX, ~19 s seamless loop. Triggers - "ทำโปสเตอร์ขยับได้", "ภาพขายของที่ขยับ", "คลิปโปรโมชั่นไม่มีเสียงพากย์", "ยิงแอดโปรลดราคา", "แอดรีทาร์เก็ต", "ปิดการขายคนที่ลังเล", "ทำแบบ Shopee Food", "motion poster". Not for clips with a voiceover or a story (use meme-voiceover-course-ad, broll-insert-lesson-short or flat-character-story-ad), not for editing real footage (thai-pop-explainer, skillpass-reel-style).
 ---
 
 # motion-sale-poster
 
-One frame, always moving: logo on top, a changing "beat" in the middle, and the offer dock (price + CTA bar) that
-never leaves. 1080×1920, 30 fps, 15.0 s, loops on the beat. All numbers live in `config.json`; why they are what they
-are is in `style-guide.md`. Talk to the user in plain Thai (CLAUDE.md).
+**Approved result (2026-11-30, "ใช้ได้"):** `examples/APPROVED_skillpass_ai_objections.json` →
+`~/Desktop/คลิปพร้อมโพสต์/ทดสอบ_โปสเตอร์ขยับได้_v3.3_ไม่มีวันหมดเขต.mp4`. Start every new poster from that spec.
 
-`SK=.claude/skills/motion-sale-poster` · `PY=~/Developer/futureskill-video-kit/video-use/.venv/bin/python` (has numpy, requests) ·
-work folder `W=temp/motion-sale-poster/<short-name>` · needs ffmpeg, Node 22+, `npx hyperframes` (auto-downloads).
+What it is: logo alone at the top · a cover beat (urgency chip, 2-line headline, real AI-tool tiles) · one beat per buyer
+worry · the cover returns and joins frame 0 · a dock that never leaves: glass box with **product name + one line** above
+the price, gradient CTA pill, small proof line. 1080×1920, 30 fps, 10 bars at 128 BPM = 18.75 s.
+Numbers live in `config.json`; how they were measured in `style-guide.md` (§1–10 timing from the Pinterest refs,
+§11 brand look from the Skill Pass AI ads). Talk to the user in plain Thai (CLAUDE.md).
+
+`SK=.claude/skills/motion-sale-poster` · `PY=~/Developer/futureskill-video-kit/video-use/.venv/bin/python` (numpy, requests) ·
+work folder `W=temp/motion-sale-poster/<short-name>` · needs ffmpeg, Node 22+, `npx hyperframes` (auto-downloads). Costs no credits.
 
 ## Steps
 
-1. **Read the copy.** From the user's text pick out: product, old price, new price, unit (บาท/ปี…), saving, who it is for,
-   2–4 reasons/extras. Ask only for what is missing (price, product). Never invent claims (deadline, "ผ่อน 0 %",
-   "ใบรับรอง", "จำนวนจำกัด") — ask. Short Thai lines, reread each for a second meaning (memory: ui-copy-and-colour).
-2. **No voiceover** (this style has none). If the user wants a voice, switch to meme-voiceover-course-ad or broll-insert-lesson-short.
-3. **Sell to the hesitant, not just show the product** (user 2026-11-27: "สิ่งที่โชว์ เช่นหน้าจอ ไม่ได้ตอบหรือปิดการขายคนที่ลังเลได้จริง").
-   Read the offer's landing page (`$W/cap/extracted/visible-text.txt`) for its worries/FAQ/proof and build one `worry` beat per worry:
-   worry bubble → crossed out → big gradient answer with a REAL number → visual proof (`bars` price per day, `phone` + time ring,
-   `path` 01-02-03 covers, `stack` of covers). Put deadline + rating in the dock foot. Use `"bars": {"first":2,"each":2,"return":1}`
-   (≈20.6 s) so each answer has ~3 s to read. Example: `examples/skillpass_ai_objections.json` (approved direction, v3).
-3b. **Plan the beats** (beat 0 + up to 3 more in 15 s; beat 0 comes back at the end):
-   - beat 0 `title` (cover, on screen at frame 0): urgency chip + 2-line headline (2nd line gradient) + laptop scrolling a REAL page screenshot
-   - then 2–3 of `tools` (glass tiles with real AI-tool logos), `ticket` (coupon prints out of a slot), `steps` (01/02/03 list), `cards` (4 real covers)
-   - every head = white words + `head_grad` (purple→pink) words on their own line, like the brand ads
-   - dock: product + product_tag (name and ONE short line, shown inside the price box: a price alone reads as "ราคาของสินค้าอะไรไม่รู้"), old, new, unit, tag (ทั้งปี), cta, foot (deadline + rating).
-   - no `top` line by default (it repeated the product line) — the logo sits alone, centred.
-   **Look = Skill Pass AI brand (style-guide §11):** near-black + purple/pink glow, glass boxes, gradient key words.
-   Never orange price, white pill lists, bouncy easing or sparkles — the user called that "ดูเด็ก".
-4. **Show the shot table and WAIT for OK** before fetching pictures or rendering:
+1. **Get the offer.** Product, old/new price, unit, saving, CTA, and the landing page URL. Ask only for what is missing.
+   Never invent claims (deadline, ผ่อน 0 %, ใบรับรอง, จำนวนจำกัด). Ask whether to show a deadline; default = none
+   (user chose the no-deadline version). No voiceover in this style — for a voice use meme-voiceover-course-ad.
+2. **Read the landing page** — it holds the worries and the real numbers:
+   `npx --yes hyperframes capture <url> -o $W/cap --skip-vision`, then read `$W/cap/extracted/visible-text.txt`
+   (sections like "ปัญหาที่คุณกลัว", FAQ, reviews, stats). Pick up to 4 worries, each with ONE real number as the answer.
+3. **Write the copy** in the customer's words (user: the screen must "ตอบหรือปิดการขายคนที่ลังเลได้จริง", not just show the product):
+   - cover: chip_pre / chip / chip_post + head (white) + head_grad (gradient, own line) + 5 tool logos + one short `sub`.
+   - worry beats: `worry` (what they think, in quotes) → `answer` (big number, ≤ 13 chars or it drops to 96 px) →
+     `answer_small` (one line, no orphan word) → `visual`: `bars` (price per year/month/day), `phone` (+ time ring),
+     `path` (3 covers 01-02-03 + chip), `stack` (8 covers).
+   - dock: `product` + `product_tag` (one short line — a price alone reads as "ราคาของสินค้าอะไรไม่รู้"), old, new, unit,
+     tag (ทั้งปี), cta, foot = proof (rating, learners); deadline only if the user asked.
+   - Avoid: "ยังคิดอยู่ใช่ไหม" / "ยังลังเล" hooks (rejected), jargon as the answer (prefer what it does for them),
+     a top line repeating the product (removed). Reread every Thai line for a second meaning.
+4. **Show the shot table and WAIT for OK** (times: cover 0–1.9, worry n starts 1.9 + 3.75×(n−1), cover returns at the last bar):
 
-   | เวลา | ตรงกลาง (ป้าย / ภาพ) | ข้อความ | ป้ายราคาด้านล่าง |
-   |---|---|---|---|
-   | 0.0–3.7 | title + ปก 3 ใบ | … | ค้างตลอด |
-   | 3.7–6.6 | … | … | ค้างตลอด |
-   | … | กลับหน้าแรก (วนต่อ) | | |
-   Times: beat 0 = 3.75 s, each next = 2.81 s, return at 3.75 + n×2.81. Also say: music = groove without melody, SFX whoosh/pop.
-5. **Pictures.** Real brand material first (user rule). Page screenshot for the laptop:
-   `npx --yes hyperframes capture <landing-page-url> -o $W/cap --skip-vision` → `$W/cap/screenshots/full-page.png`.
-   Tool logos: `assets/tools/*.svg` (from FutureSkill's own page). Course covers already on disk
-   (`temp/spai30/work/covers` = AI, `temp/sps/hf_front/covers` = mixed, `temp/d3/web/covers` = Data), screenshots of
-   futureskill.co (prices hidden). Only if nothing real fits: `$PY $SK/scripts/fetch_free.py --q "<english query>" --n 3 --out $W/img`
-   (Pexels/Pixabay, logs `credits.json`). No AI images unless the user approves the cost (kie.ai). No GIPHY/memes here.
-6. **Write the spec** `$W/poster.json` (copy `$SK/examples/skillpass_ai_retarget.json`, absolute or repo-relative image paths).
-7. **Render:** `bash $SK/scripts/render.sh $W/poster.json $W` (add `--draft` for a fast look, `--no-music` if asked).
-   It builds `$W/hf`, lints (must be 0 errors, 0 warnings), renders, makes `bed.wav` + SFX (`make_audio.py`), muxes
-   `final.mp4`, runs `qa.py`, writes `credits.txt`.
-8. **QA — all must be PASS** (`qa.py` table): size/fps/15 s, beat gaps, palette = brand, moving share ≥ 0.85,
-   middle change ≥ 6 (dark brand look measures ~5: judge by eye), −16.5…−13 LUFS & TP ≤ −1.4, tail not silent, dock change ≤ 3, loop seam ≤ 6, frame 0 full.
-   Then LOOK at `final_sheet.jpg` and snapshots (`cd $W/hf && npx hyperframes snapshot . --at 0,1.9,4.6,7.4,10.3,13,14.97 --no-end -o ../snap`):
-   nothing hidden behind the price card, Thai marks not clipped, no text touching the edges.
-9. **Deliver** (memory: final-files-easy-to-find): copy to `~/Desktop/คลิปพร้อมโพสต์/<ชื่อไทย>.mp4`, open Finder, tell the user in
-   plain Thai what is on screen, how to test (play on phone, watch it loop), and what is next. Frame 0 is the cover (post-cover skill) — already full.
+   | เวลา | ข้อกังวล → คำตอบ | ภาพประกอบ |
+   |---|---|---|
+   | 0.0–1.9 | ปก: ด่วน! [นาทีทอง] เฉพาะคุณ / ดีลพิเศษ ที่ห้ามพลาด | โลโก้เครื่องมือ AI 5 ตัว |
+   | 1.9–5.6 | "ราคายังสูงไปหน่อย" → วันละ ~13 บาท | แท่งราคา ปี/เดือน/วัน |
+   | … | … | … |
+   | 16.9–18.75 | กลับหน้าปก (วนต่อ) | |
+   Plus the dock text and "เพลงกลอง+เบส ไม่มีทำนอง, เสียงวูบ/ป๊อป".
+5. **Pictures:** real brand material only — tool logos `assets/tools/*.svg`, course covers on disk (`temp/spai30/work/covers` = AI,
+   `temp/sps/hf_front/covers` = mixed, `temp/d3/web/covers` = Data) or from the capture (`$W/cap/assets`). Only if nothing fits:
+   `$PY $SK/scripts/fetch_free.py --q "<english query>" --n 3 --out $W/img` (logs credits). No AI images without approving the cost.
+6. **Spec:** copy `examples/APPROVED_skillpass_ai_objections.json` to `$W/poster.json` and change only the words, numbers, images.
+7. **Render:** `bash $SK/scripts/render.sh $W/poster.json $W` (`--draft` for a fast look). Lint must say 0 errors, 0 warnings.
+8. **Check — every time:**
+   - `qa.py` table (printed by render.sh). Known: "stage change" reads ~3 on the dark look and the palette check can flag the
+     deep glow #430B70 — judge those two by eye. Everything else must PASS.
+   - `$PY -I $SK/scripts/check_flash.py $W/final.mp4 $W/beats.json`: a dip right at a beat start = old scene leaving (fine);
+     a dip after new text appeared = flash (bug). Last line must show frame diff last vs first < 1 (seamless picture loop).
+   - Snapshots of every beat after it settles: `cd $W/hf && npx --yes hyperframes snapshot . --at 0.5,4.2,8,11.8,15.5 --no-end -o ../snap`
+     — nothing touching the price box, Thai marks whole, no line wrapping to one orphan word.
+9. **Deliver:** copy to `~/Desktop/คลิปพร้อมโพสต์/<ชื่อไทย>.mp4`, move the replaced draft to Trash, `open -R` it, and tell the
+   user in plain Thai what changed, how to check it (watch it loop twice on a phone), and what is next.
 
-## New font or new text? Thai test first
-`$PY $SK/scripts/build_poster.py --spec $SK/examples/thai_test.json --out temp/motion-sale-poster/thai_test/hf` then
-snapshot at 0.5 and 5.5 s. Every mark of "ซื้อ ทิ้ง ที่นี่ ปั๊ม ฎีกา ฐูปฏิ์ น้ำ" must be whole and not touch the line above.
-Anuphan passes at line-height 1.3; never put letter-spacing on Thai text (it splits vowels from consonants).
+## Rules the user set (do not undo)
+- Look = Skill Pass AI ads: near-black + purple/pink glow, glass boxes, gradient key words, Anuphan + Plus Jakarta Sans.
+  Never orange/yellow price, white pill lists, bouncy easing, sparkles, saturated purple background ("ดูเด็ก").
+- Cover at the start is short (1 bar); the price dock never moves away; no decorative lines across the content.
+- **No flashes:** anything with a delayed/staggered entrance is hidden at its beat start (builder does it — keep it when adding beats).
+- **No two tweens on one property** (e.g. float + slide-in on `y`) — float the parent.
+- **Seamless loop:** whole music bars; idle motions via `loop()`; no staggered idle loops; music tail folded onto the start.
 
-## Changing the look
-Only edit `config.json` (colours, fonts, sizes, layout %, motion, audio). Layout values are % of 1920 px height.
-Keep: dock bottom ≤ 88 % (platform buttons), one background for the whole clip, first beat on screen at frame 0,
-duration = whole bars of the music (128 BPM → 8 bars = 15 s) so the loop is seamless.
+## New font or new words? Thai test
+`$PY $SK/scripts/build_poster.py --spec $SK/examples/thai_test.json --out temp/motion-sale-poster/thai_test/hf`, snapshot 0.5 and 5.5 s.
+"ซื้อ ทิ้ง ที่นี่ ปั๊ม ฎีกา ฐูปฏิ์ น้ำ" must keep every mark and not touch the line above. Never letter-space Thai.
 
-## Scripts
+## Files
 | file | does |
 |---|---|
-| `build_poster.py` | spec → HyperFrames page (`hf/index.html`) + `beats.json` (times for SFX/QA) |
-| `make_audio.py` | groove bed (`make_bed.py`, synthesised, no samples) + CC0 SFX at beat times → −15 LUFS, limiter |
-| `render.sh` | build → lint → render → audio → mux → QA in one go |
-| `qa.py` | measures the clip vs `config.json` targets, prints PASS/FAIL + 1–10 scores, makes a frame sheet |
-| `fetch_free.py` | Pexels/Pixabay search + download + credits |
-| `make_bed.py` | copied from broll-insert-lesson-short (style `groove`) |
+| `scripts/build_poster.py` | spec → `hf/index.html` + `beats.json`. Beat types: `title`, `worry` (bars/phone/path/stack), and older `tools`, `ticket`, `steps`, `cards` |
+| `scripts/render.sh` | build → lint → render → music + SFX → mux → qa |
+| `scripts/make_audio.py` / `make_bed.py` | synthesised groove 128 BPM (no samples), CC0 SFX on beat events, −15 LUFS, seamless loop |
+| `scripts/qa.py` | measures size, beats, palette, motion, loudness, dock, loop seam, frame 0 |
+| `scripts/check_flash.py` | frame-by-frame flash finder + picture/audio seam |
+| `scripts/fetch_free.py` | Pexels/Pixabay search + credits |
+| `config.json` | every colour, font, size, layout %, timing, audio and QA target |
+| `examples/` | `APPROVED_skillpass_ai_objections.json` (use this), `*_with_deadline.json`, `old_v2_product_showcase.json` (rejected direction: shows product only), `thai_test.json` |
 
 ## Rights
-Fonts OFL (assets/fonts/LICENSE.txt). AI-tool logos = their owners' trademarks, used the way FutureSkill's own page uses them (assets/tools/README.txt). SFX CC0 (assets/sfx/CREDITS.txt). Music synthesised. FutureSkill logos/covers =
-the user's own brand. Pexels/Pixabay = commercial OK, but no identifiable person may look like they endorse the product.
-Every render writes `$W/credits.txt`; list anything unsure (e.g. instructor photos on covers are fine for FutureSkill's own ads).
-
-## Motion bugs the user caught (v3, 2026-11-27) — check every build
-- **Flash before entrance**: anything with a staggered or delayed entrance must be hidden at the beat start (`tl.set(... {opacity:0}, t0)`),
-  or it shows ~3 frames, vanishes, then slides in ("กระตุก"). Builder does this for `.e`, covers, path nodes, answers.
-- **Two tweens on one property**: never float (`.fl`) an element that also slides in on `y` — float its parent instead.
-- **Seamless loop**: total length = whole music bars (`bars.first + n*bars.each + bars.return`); every idle motion uses `loop()` so it
-  ends where it started; no staggered idle loops; music is rendered longer and its tail folded onto the start (no fade-out gap).
-- **Check by frames, not by eye on a sheet**: `$PY $SK/scripts/check_flash.py $W/final.mp4 $W/beats.json` prints dips at each beat start
-  plus the audio/picture seam; a dip right at a beat start = the old scene leaving (fine), a dip after new text appeared = flash (bug).
-- No decorative line through the middle (the arc crossed the content).
+Fonts OFL (`assets/fonts/LICENSE.txt`). AI-tool logos = their owners' trademarks, used the way FutureSkill's own page uses them
+(`assets/tools/README.txt`). SFX CC0, music synthesised. FutureSkill logo/covers = the user's brand. Every render writes `$W/credits.txt`.

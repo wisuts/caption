@@ -137,8 +137,9 @@ def main():
     first = bars.get("first", CFG["beats"]["first_hold_bars"]) * BAR
     each = bars.get("each", CFG["beats"]["bars_each"]) * BAR
     ret_at = first + (len(beats) - 1) * each
-    if "return" in bars:
-        DUR = round(ret_at + bars["return"] * BAR, 4)
+    ret_bars = bars.get("return", CFG["beats"].get("return_bars"))
+    if ret_bars is not None:
+        DUR = round(ret_at + ret_bars * BAR, 4)
     if ret_at > DUR - 0.9:  # the returning cover needs at least ~0.9 s to settle
         raise SystemExit(f"too many beats for {DUR}s: use at most {int((DUR - 1.2 - first) / each) + 1}, or set bars.return")
     sched = [(0, 0.0, first)] + [(k, first + (k - 1) * each, first + k * each) for k in range(1, len(beats))] + [(0, ret_at, DUR)]

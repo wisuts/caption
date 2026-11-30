@@ -4,7 +4,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "duration_s": 15.0,
+  "duration_s": 18.75,
   "crf": 18
  },
  "music": {
@@ -15,9 +15,10 @@
   "_why": "128 BPM = 1.875 s per bar, 8 bars = exactly 15 s, so the clip loops on the beat"
  },
  "beats": {
-  "bars_each": 1.5,
-  "first_hold_bars": 2.0,
-  "_why": "ref clip 3 changes the middle picture every 1.0-3.0 s (mean 2.6 s); 1.5 bars = 2.81 s"
+  "first_hold_bars": 1,
+  "bars_each": 2,
+  "return_bars": 1,
+  "_why": "APPROVED v3.3 (2026-11-30): cover 1 bar (1.9 s, user: 3.7 s was too long), each worry 2 bars (3.75 s to read), cover returns 1 bar so the loop joins frame 0; 10 bars = 18.75 s at 128 BPM"
  },
  "colors": {
   "bg": "#0B0912",
@@ -121,8 +122,8 @@
   "stage_change_min": 6.0,
   "moving_share_min": 0.85,
   "beat_gap_s": [
-   1.0,
-   3.2
+   1.8,
+   3.8
   ],
   "lufs": [
    -16.5,

@@ -1,5 +1,5 @@
 {
- "_note": "v3 retargeting ad: answers the 4 worries listed on futureskill.co/pages/skillpass/ai-comeback (all numbers from that page, 2026-11-27). 10 whole bars = 18.75 s so music and picture both loop on the beat; cover 1.9 s at start (user: first frame held too long), the cover re-enters in the last bar and joins frame 0. Variant without any deadline (user 2026-11-30): foot = rating + learners.",
+ "_note": "APPROVED 2026-11-30 (user: 'ใช้ได้'). Retargeting ad for people who visited futureskill.co/pages/skillpass/ai-comeback but did not buy. Answers the page's 4 worries with its real numbers. No deadline (use the *_with_deadline example only while a dated promo runs). 10 bars = 18.75 s.",
  "bars": {
   "first": 1,
   "each": 2,

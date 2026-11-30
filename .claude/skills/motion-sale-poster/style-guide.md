@@ -212,3 +212,9 @@ floating tiles, scrolling laptop screen and glass shines.
 Test numbers after the restyle (qa.py): palette top #0B0814 37 %, #1E1030 20 %, #511D70 15 % (all within 70 of brand
 colours); moving share 0.95; middle change 4.9 (target 6.0 — dark backgrounds show less pixel change; ref clip 3 = 16.9);
 dock change 1.7 (ref 1.8–2.9); loop seam 0.3; −15.6 LUFS.
+
+## 12. Approved state (2026-11-30)
+User approved v3.3 without a deadline ("ใช้ได้ เซฟเป็นสกิลเลย"): `examples/APPROVED_skillpass_ai_objections.json`.
+Path there: v1 Shopee-style purple/orange = "ดูเด็ก" → v2 brand look but product showcase = "ไม่ได้ตอบหรือปิดการขายคนที่ลังเล" →
+v3 one worry per beat with real numbers → fixes: covers flashing, cover too long, stutter, arc line, loop seam, product name in the price box, no deadline.
+Re-rendered from a fresh folder with the defaults: PSNR 59 dB vs the approved video (same picture).
