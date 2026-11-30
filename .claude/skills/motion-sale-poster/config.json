@@ -144,5 +144,44 @@
   ],
   "dock_change_max": 3.0,
   "_why": "dock: ref clip 3 offer band changes 1.8-2.9 (shine/pulse) vs 17-19 in the middle; it must stay put, not be frozen"
+ },
+ "looks": {
+  "_why": "user 2026-11-30: every clip should look different so viewers don't feel it's the same video, but keep the theme so the product is recognisable. Logo, fonts, near-black, glass, dock layout stay; these rotate. pick_look.py chooses values that differ from the last clip (looks_log.json).",
+  "accent": {
+   "pink": [
+    "#9B5CFF",
+    "#F22079",
+    "#6B01C4",
+    "#C13BC7"
+   ],
+   "violet": [
+    "#7C4DFF",
+    "#C13BC7",
+    "#3A1F73",
+    "#6B01C4"
+   ],
+   "lilac": [
+    "#C9B8FF",
+    "#7C4DFF",
+    "#3A1F73",
+    "#7C4DFF"
+   ]
+  },
+  "bg": [
+   "glow",
+   "beams"
+  ],
+  "cover": [
+   "tools",
+   "calendar"
+  ],
+  "worry": [
+   "bubble",
+   "chat"
+  ],
+  "transition": [
+   "sweep",
+   "zoom"
+  ]
  }
 }

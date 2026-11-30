@@ -24,6 +24,7 @@ W, H = CFG["output"]["width"], CFG["output"]["height"]
 C, L, Z, M = CFG["colors"], CFG["layout"], CFG["sizes_px"], CFG["motion"]
 BAR = 60 / CFG["music"]["bpm"] * 4
 DUR = CFG["output"]["duration_s"]
+LOOK = {"accent": "pink", "bg": "glow", "cover": "tools", "worry": "bubble", "transition": "sweep"}  # set from spec["look"]
 TOOL_NAMES = {"chatgpt": "ChatGPT", "claude": "Claude", "codex": "Codex", "gemini": "Gemini", "n8n": "n8n",
               "copilot": "Copilot", "cursor": "Cursor", "lovable": "Lovable"}
 
@@ -64,7 +65,20 @@ def beat_html(i, b, out):
         scr = copy_img(b["screen"], out, f"b{i}_scr", 900, crop_h=1.7) if b.get("screen") else ""
         chip = (f'<div class="chiprow e"><span class="hg">⏳</span> {esc(b.get("chip_pre", ""))} '
                 f'<span class="chip">{esc(b["chip"])}</span> {esc(b.get("chip_post", ""))}</div>')
-        hd = f'<div class="big e">{esc(b["head"])}</div><div class="big gr2 e">{esc(b["head_grad"])}</div>'
+        def fit(txt):  # shrink a headline line so it fits 940 px (Thai marks above/below don't take width)
+            base = sum(1 for ch in txt if not ("\u0e31" == ch or "\u0e34" <= ch <= "\u0e3a" or "\u0e47" <= ch <= "\u0e4e"))
+            return min(Z["head_big"], int(940 / (base * 0.6)))
+        hd = (f'<div class="big e" style="font-size:{fit(b["head"])}px">{esc(b["head"])}</div>'
+              f'<div class="big gr2 e" style="font-size:{fit(b["head_grad"])}px">{esc(b["head_grad"])}</div>')
+        if b.get("calendar"):  # month grid, every day stamped (e.g. "ฟรี")
+            cal = b["calendar"]
+            heads = "".join(f'<b>{d}</b>' for d in cal.get("weekdays", ["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา"]))
+            cells = '<i class="cc empty"></i>' * cal["first_weekday"]
+            for dday in range(1, cal["days"] + 1):
+                st = f'<em class="stp">{esc(cal["stamp"])}</em>' if dday >= cal.get("from_day", 1) else ""
+                cells += f'<i class="cc"><span>{dday}</span>{st}</i>'
+            return (chip + hd + f'<div class="cal e"><div class="calh">{esc(cal["title"])}</div><div class="calw">{heads}</div>'
+                    f'<div class="calg">{cells}</div><i class="calsheen"></i></div>')
         if b.get("tools"):  # product shot = real AI-tool tiles + one line (no laptop)
             tiles = ""
             for n in b["tools"][:5]:
@@ -92,7 +106,12 @@ def beat_html(i, b, out):
         return label(b) + head(b) + f'<div class="steps">{rows}</div>'
     if t == "worry":
         v = b["visual"]
-        top = (label(b) + f'<div class="wq e"><span class="wqm">“</span>{esc(b["worry"])}<span class="wqm">”</span><i class="strk"></i></div>'
+        if LOOK["worry"] == "chat":
+            q = (f'<div class="wq chat e"><i class="wav">?</i><div class="wbody"><span class="typ"><i></i><i></i><i></i></span>'
+                 f'<span class="wtx">{esc(b["worry"])}</span></div></div>')
+        else:
+            q = f'<div class="wq e"><span class="wqm">“</span>{esc(b["worry"])}<span class="wqm">”</span><i class="strk"></i></div>'
+        top = (label(b) + q +
                f'<div class="wa ans" style="font-size:{120 if len(b["answer"]) <= 13 else 96}px">{esc(b["answer"])}</div><div class="ws ans">{esc(b["answer_small"])}</div>')
         k = v["kind"]
         if k == "bars":
@@ -110,6 +129,11 @@ def beat_html(i, b, out):
             imgs = [copy_img(p, out, f"b{i}_p{j}", 500) for j, p in enumerate(v["images"][:3])]
             nodes = "".join(f'<div class="pn"><img src="{p}"/><span class="pnum">{j + 1:02d}</span></div>' for j, p in enumerate(imgs))
             vis = f'<div class="vis pathv"><i class="pline"></i><div class="pnodes">{nodes}</div><div class="pchip">✦ {esc(v["chip"])}</div></div>'
+        elif k == "months":
+            first, rest = v["items"][0], v["items"][1:]
+            cells = "".join(f'<i class="mc">{esc(m)}</i>' for m in rest)
+            vis = (f'<div class="vis monthsv"><div class="mhero"><b>{esc(first[0])}</b><span>{esc(first[1])}</span></div>'
+                   f'<div class="mgrid">{cells}</div><div class="mcap">{esc(v.get("caption", ""))}</div></div>')
         elif k == "stack":
             imgs = [copy_img(p, out, f"b{i}_s{j}", 420) for j, p in enumerate(v["images"][:8])]
             vis = '<div class="vis stackv">' + "".join(f'<img class="sc" src="{p}"/>' for p in imgs) + "</div>"
@@ -126,6 +150,9 @@ def main():
     a = ap.parse_args()
     spec = json.load(open(a.spec))
     out = a.out
+    LOOK.update(spec.get("look", {}))
+    acc = CFG["looks"]["accent"][LOOK["accent"]]
+    C.update(grad_a=acc[0], grad_b=acc[1], glow1=acc[2], glow2=acc[3])
     for sub in ("img", "tools", "logo"):
         os.makedirs(os.path.join(out, "assets", sub), exist_ok=True)
     shutil.copytree(os.path.join(SK, "assets", "fonts"), os.path.join(out, "assets", "fonts"), dirs_exist_ok=True)
@@ -256,19 +283,49 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
 .pchip{{position:absolute;left:0;right:0;top:260px;margin:0 auto;width:max-content;padding:14px 40px 20px;border-radius:40px;{glass};font-family:'Anuphan';font-weight:700;font-size:42px;color:{C['text_soft']}}}
 .stackv{{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:30px}}
 .sc{{width:100%;border-radius:14px;border:2px solid {C['glass_border']};box-shadow:0 10px 24px rgba(0,0,0,.5)}}
+.beam{{position:absolute;top:-420px;width:170px;height:{H+400}px;transform:rotate(16deg);transform-origin:50% 0;filter:blur(18px);
+  background:linear-gradient(180deg,{C['grad_a']}88 0%,{C['grad_b']}33 45%,rgba(0,0,0,0) 80%)}}
+.cal{{position:absolute;left:{(W-820)//2}px;top:500px;width:820px;padding:14px 20px 18px;border-radius:34px;{glass};overflow:hidden}}
+.calh{{text-align:center;font-family:'Anuphan';font-weight:700;font-size:34px;margin-bottom:4px}}
+.calw,.calg{{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}}
+.calw b{{text-align:center;font-family:'Anuphan';font-weight:600;font-size:24px;color:{C['muted']};padding-bottom:2px}}
+.cc{{position:relative;height:54px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(201,184,255,.22)}}
+.cc.empty{{background:none;border:none}}
+.cc span{{position:absolute;left:9px;top:2px;font-weight:700;font-size:20px;color:{C['muted']}}}
+.stp{{position:absolute;right:8px;bottom:2px;font-style:normal;font-family:'Anuphan';font-weight:700;font-size:26px;{gr}}}
+.calsheen{{position:absolute;top:-100px;left:-300px;width:160px;height:900px;transform:rotate(20deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.14),rgba(255,255,255,0))}}
+.wq.chat{{left:{sm+20}px;width:auto;max-width:{W-2*sm-60}px;text-align:left;display:flex;align-items:center;gap:22px;padding:0;
+  background:none;border:none;border-radius:0;overflow:visible}}
+.wav{{flex:none;width:84px;height:84px;border-radius:50%;background:#2B2442;border:2px solid {C['glass_border']};font-style:normal;
+  font-family:'PJS';font-weight:800;font-size:44px;line-height:80px;text-align:center;color:{C['lilac']}}}
+.wbody{{position:relative;padding:18px 34px 26px;border-radius:40px 40px 40px 10px;background:rgba(255,255,255,.10);border:2px solid {C['glass_border']};min-width:220px}}
+.typ{{position:absolute;left:34px;top:34px;display:flex;gap:10px}} .typ i{{width:16px;height:16px;border-radius:50%;background:{C['lilac']}}}
+.monthsv{{display:flex;flex-direction:column;align-items:center}}
+.mhero{{display:flex;align-items:center;gap:20px;padding:12px 40px 18px;border-radius:30px;background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']});
+  box-shadow:0 0 40px {C['grad_b']}66}}
+.mhero b{{font-family:'Anuphan';font-weight:700;font-size:46px}} .mhero span{{font-family:'Anuphan';font-weight:700;font-size:56px}}
+.mgrid{{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;width:100%;margin-top:26px}}
+.mc{{font-style:normal;text-align:center;padding:12px 0 16px;border-radius:18px;{glass};font-family:'Anuphan';font-weight:600;font-size:30px;color:{C['text_soft']}}}
+.mcap{{margin-top:22px;font-family:'Anuphan';font-weight:700;font-size:40px;color:{C['lilac']}}}
+#pbadge{{position:absolute;right:{sm+26}px;top:{y(L['price_top'])-30}px;padding:6px 26px 12px;border-radius:30px;
+  background:linear-gradient(90deg,{C['grad_a']},{C['grad_b']});font-family:'Anuphan';font-weight:700;font-size:34px;box-shadow:0 8px 24px rgba(0,0,0,.45)}}
 #sweep{{position:absolute;top:-300px;left:-700px;width:380px;height:{H+600}px;transform:rotate(18deg);opacity:0;
   background:linear-gradient(90deg,rgba(201,184,255,0),rgba(201,184,255,.28),rgba(201,184,255,0))}}
 """
     tp, d = spec.get("top", {}), spec["dock"]
     beats_html = "".join(f'<div class="beat" id="bt{k}">{beat_html(k, b, out)}</div>' for k, b in enumerate(beats))
-    body = (f'<div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div><div id="floor"></div>'
+    beams = "".join(f'<div class="beam" id="bm{k}" style="left:{x}px"></div>' for k, x in enumerate([60, 330, 600, 870])) if LOOK["bg"] == "beams" else ""
+    g3 = '' if LOOK["bg"] == "beams" else '<div class="glow" id="g3"></div>'
+    body = (f'<div class="glow" id="g1"></div><div class="glow" id="g2"></div>{g3}{beams}<div id="floor"></div>'
             + (f'<div id="top"><b>{esc(tp["name"])}</b><span class="tdot"></span><span class="tt">{esc(tp["tag"])}</span><img src="assets/logo/logo.png"/></div>'
                if tp.get("name") else '<div id="top" class="solo"><img src="assets/logo/logo.png"/></div>') +
             f'<div id="stage">{beats_html}</div>'
             f'<div id="price"><div class="shine"></div>'
             + (f'<div class="prod"><b>{esc(d["product"])}</b><i></i><span>{esc(d["product_tag"])}</span></div><div class="psep"></div>' if d.get("product") else "")
-            + f'<div class="prow"><span class="pold">{esc(d["old"])}</span><span class="pnew">{esc(d["new"])}</span>'
+            + '<div class="prow">' + (f'<span class="pold">{esc(d["old"])}</span>' if d.get("old") else "") + f'<span class="pnew">{esc(d["new"])}</span>'
             f'<span class="punit">{esc(d["unit"])}</span><span class="pdiv"></span><span class="ptag">{esc(d["tag"])}</span></div></div>'
+            + (f'<div id="pbadge">{esc(d["badge"])}</div>' if d.get("badge") else "") +
             f'<div id="cta"><div class="shine"></div><span>{esc(d["cta"])}</span></div><div id="foot">{esc(d["foot"])}</div><div id="sweep"></div>')
 
     js = [f"const tl=gsap.timeline({{paused:true}});const E='{M['enter_ease']}';"]
@@ -279,6 +336,12 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
     gh, gr_ = loop(M["glow_period_s"] / 2)
     for gid, dx, dy in (("#g1", 260, -160), ("#g2", -280, 120), ("#g3", 180, 90)):  # slow drifting light
         js.append(f"tl.fromTo('{gid}',{{x:0,y:0}},{{x:{dx},y:{dy},duration:{gh},ease:'sine.inOut',yoyo:true,repeat:{gr_}}},0);")
+    if LOOK["bg"] == "beams":
+        bh, br = loop(BAR)
+        for k, (dx, op) in enumerate(((230, .95), (-250, .7), (210, .9), (-220, .65))):
+            js.append(f"tl.fromTo('#bm{k}',{{x:0,rotation:16,opacity:{op}}},{{x:{dx},rotation:{10 if k % 2 else 22},opacity:{round(op * .45, 2)},duration:{bh},ease:'sine.inOut',yoyo:true,repeat:{br}}},0);")
+    ch, cr = loop(BAR)
+    js.append(f"tl.fromTo('.calsheen',{{x:0}},{{x:1500,duration:{2 * ch},ease:'power1.inOut',repeat:{(cr + 1) // 2 - 1}}},0);")
     fh, fr = loop(BAR)
     js.append(f"gsap.utils.toArray('.fl').forEach((el,i)=>{{tl.fromTo(el,{{y:-{M['float_px']}}},{{y:{M['float_px']},duration:{fh},ease:'sine.inOut',yoyo:true,repeat:{fr}}},0);}});")
     # gradient words / chip / CTA keep flowing (the colour slides along the text)
@@ -292,15 +355,25 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
         js.append(f"tl.fromTo('#price .shine',{{x:0}},{{x:1400,duration:0.8,ease:'power1.inOut'{ir}}},{t:.3f});")
         js.append(f"tl.fromTo('#cta .shine',{{x:0}},{{x:1400,duration:0.8,ease:'power1.inOut'{ir}}},{t+0.15:.3f});")
         js.append(f"tl.fromTo('#cta',{{scale:1}},{{scale:{M['dock_pulse_scale']},duration:0.2,yoyo:true,repeat:1{ir}}},{t+0.15:.3f});")
+        if d.get("badge"):
+            js.append(f"tl.fromTo('#pbadge',{{scale:1}},{{scale:1.08,duration:0.2,yoyo:true,repeat:1{ir}}},{t+0.3:.3f});")
         events.append({"t": round(t, 3), "sfx": "sparkle"})
         t += BAR * M["dock_pulse_every_bars"]
     js.append("tl.set('.tile',{rotationY:-10},0);tl.set('.card',{rotationX:8},0);tl.set('#bt0',{opacity:1},0);")
     for idx, (k, t0, t1) in enumerate(sched):
         sel, typ = f"#bt{k}", beats[k]["type"]
         if idx > 0:
-            js.append(f"tl.set('{sel} .e',{{opacity:0,y:70}},{t0:.3f});tl.set('{sel}',{{opacity:1}},{t0:.3f});")
-            js.append(f"tl.fromTo('{sel} .e',{{y:70,opacity:0}},{{y:0,opacity:1,duration:{M['enter_s']},ease:E,stagger:{M['enter_stagger_s']},immediateRender:false}},{t0:.3f});")
-            js.append(f"tl.fromTo('#sweep',{{x:0,opacity:1}},{{x:2400,opacity:1,duration:{M['whip_s']},ease:'power2.inOut',immediateRender:false}},{t0-0.18:.3f});tl.set('#sweep',{{opacity:0}},{t0+0.2:.3f});")
+            if LOOK["transition"] == "zoom":  # new scene grows in from slightly big, old one shrinks away
+                fr_, to_ = "{y:0,scale:1.22,opacity:0}", "{y:0,scale:1,opacity:1"
+            else:
+                fr_, to_ = "{y:70,scale:1,opacity:0}", "{y:0,scale:1,opacity:1"
+            js.append(f"tl.set('{sel} .e',{fr_},{t0:.3f});tl.set('{sel}',{{opacity:1}},{t0:.3f});")
+            js.append(f"tl.fromTo('{sel} .e',{fr_},{to_},duration:{M['enter_s']},ease:E,stagger:{M['enter_stagger_s']},immediateRender:false}},{t0:.3f});")
+            if typ == "title" and beats[k].get("calendar"):
+                js.append(f"tl.set('{sel} .stp',{{opacity:0,scale:2}},{t0:.3f});")
+                js.append(f"tl.fromTo('{sel} .stp',{{opacity:0,scale:2}},{{opacity:1,scale:1,duration:0.25,ease:E,stagger:0.018,immediateRender:false}},{t0+0.3:.3f});")
+            if LOOK["transition"] == "sweep":
+                js.append(f"tl.fromTo('#sweep',{{x:0,opacity:1}},{{x:2400,opacity:1,duration:{M['whip_s']},ease:'power2.inOut',immediateRender:false}},{t0-0.18:.3f});tl.set('#sweep',{{opacity:0}},{t0+0.2:.3f});")
             events += [{"t": round(t0 - 0.15, 3), "sfx": "whoosh"}, {"t": round(t0 + 0.2, 3), "sfx": "pop"}]
             if typ == "tools":
                 js.append(f"tl.fromTo('{sel} .tile',{{rotationY:-70}},{{rotationY:-10,duration:0.8,ease:E,stagger:0.08,immediateRender:false}},{t0:.3f});")
@@ -313,7 +386,14 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
                 js.append(f"tl.fromTo('{sel} .st',{{x:-120,opacity:0}},{{x:0,opacity:1,duration:0.45,ease:E,stagger:0.3,immediateRender:false}},{t0+0.15:.3f});")
                 events += [{"t": round(t0 + 0.25 + 0.3 * j, 3), "sfx": "pop"} for j in range(len(beats[k]["items"][:4]))]
             if typ == "worry":
-                tw = t0 + 0.75  # worry readable ~0.75 s, then crossed out, then the answer
+                tw = t0 + (1.05 if LOOK["worry"] == "chat" else 0.75)  # worry readable, then crossed out / dimmed, then the answer
+                if LOOK["worry"] == "chat":  # typing dots, then the message
+                    js.append(f"tl.set('{sel} .wtx',{{opacity:0}},{t0:.3f});tl.set('{sel} .typ',{{opacity:1}},{t0:.3f});")
+                    js.append(f"tl.fromTo('{sel} .typ i',{{y:0}},{{y:-8,duration:0.12,yoyo:true,repeat:1,stagger:0.07,immediateRender:false}},{t0+0.1:.3f});")
+                    js.append(f"tl.set('{sel} .typ',{{opacity:0}},{t0+0.42:.3f});tl.set('{sel} .wtx',{{opacity:1}},{t0+0.42:.3f});")
+                    events.append({"t": round(t0 + 0.42, 3), "sfx": "pop"})
+                if beats[k]["visual"]["kind"] == "months":
+                    js.append(f"tl.set('{sel} .mc,{sel} .mhero,{sel} .mcap',{{opacity:0}},{t0:.3f});")
                 js.append(f"tl.set('{sel} .sc,{sel} .pn,{sel} .pchip',{{opacity:0}},{t0:.3f});")
                 js.append(f"tl.set('{sel} .ans,{sel} .vis',{{opacity:0}},{t0:.3f});tl.set('{sel} .strk,{sel} .bfill,{sel} .pline',{{scaleX:0}},{t0:.3f});")
                 js.append(f"tl.fromTo('{sel} .strk',{{scaleX:0}},{{scaleX:1,duration:0.3,ease:'power2.out',immediateRender:false}},{tw:.3f});")
@@ -333,12 +413,18 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{C['bg']}}}
                     js.append(f"tl.fromTo('{sel} .pn',{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.4,ease:E,stagger:0.3,immediateRender:false}},{tw+0.6:.3f});")
                     js.append(f"tl.fromTo('{sel} .pchip',{{y:30,opacity:0}},{{y:0,opacity:1,duration:0.4,ease:E,immediateRender:false}},{tw+1.6:.3f});")
                     events += [{"t": round(tw + 0.65 + 0.3 * j, 3), "sfx": "pop"} for j in range(3)]
+                if kind == "months":
+                    js.append(f"tl.fromTo('{sel} .mhero',{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.4,ease:E,immediateRender:false}},{tw+0.55:.3f});")
+                    js.append(f"tl.fromTo('{sel} .mc',{{y:30,opacity:0}},{{y:0,opacity:1,duration:0.3,ease:E,stagger:0.05,immediateRender:false}},{tw+0.85:.3f});")
+                    js.append(f"tl.fromTo('{sel} .mcap',{{opacity:0}},{{opacity:1,duration:0.3,immediateRender:false}},{tw+1.5:.3f});")
+                    events.append({"t": round(tw + 0.6, 3), "sfx": "ding"})
                 if kind == "stack":
                     js.append(f"tl.fromTo('{sel} .sc',{{y:-500,rotation:-25,opacity:0}},{{y:0,rotation:(i)=>[-8,5,-3,9,-6,4,-9,6][i%8],opacity:1,duration:0.45,ease:E,stagger:0.09,immediateRender:false}},{tw+0.55:.3f});")
         if idx < len(sched) - 1:
             ex = f"{sel} .e,{sel} .tkclip,{sel} .st,{sel} .ans,{sel} .vis"
-            js.append(f"tl.fromTo('{ex}',{{y:0,opacity:1}},{{y:-60,opacity:0,duration:{M['exit_s']},ease:'{M['exit_ease']}',immediateRender:false}},{t1-M['exit_s']:.3f});tl.set('{sel}',{{opacity:0}},{t1:.3f});")
-            js.append(f"tl.set('{ex}',{{y:0,opacity:1}},{t1+0.01:.3f});")
+            out_ = "{y:0,scale:0.86,opacity:0" if LOOK["transition"] == "zoom" else "{y:-60,scale:1,opacity:0"
+            js.append(f"tl.fromTo('{ex}',{{y:0,scale:1,opacity:1}},{out_},duration:{M['exit_s']},ease:'{M['exit_ease']}',immediateRender:false}},{t1-M['exit_s']:.3f});tl.set('{sel}',{{opacity:0}},{t1:.3f});")
+            js.append(f"tl.set('{ex}',{{y:0,scale:1,opacity:1}},{t1+0.01:.3f});")
     js.append(f"tl.set('#root',{{}},{DUR});")
     js.append("window.__timelines=window.__timelines||{};window.__timelines['main']=tl;")
     js.append("document.fonts.ready.then(()=>{for(const f of ['700 60px Anuphan','800 60px PJS'])if(!document.fonts.check(f))throw new Error('font failed: '+f);});")

@@ -1,0 +1,24 @@
+[
+ {
+  "clip": "skillpass_ai_objections (APPROVED v3.3)",
+  "date": "2026-11-30",
+  "look": {
+   "accent": "pink",
+   "bg": "glow",
+   "cover": "tools",
+   "worry": "bubble",
+   "transition": "sweep"
+  }
+ },
+ {
+  "clip": "skillpass_ai_free_december",
+  "date": "2026-11-30",
+  "look": {
+   "accent": "violet",
+   "bg": "beams",
+   "cover": "calendar",
+   "worry": "chat",
+   "transition": "zoom"
+  }
+ }
+]

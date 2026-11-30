@@ -58,6 +58,16 @@ work folder `W=temp/motion-sale-poster/<short-name>` · needs ffmpeg, Node 22+, 
 9. **Deliver:** copy to `~/Desktop/คลิปพร้อมโพสต์/<ชื่อไทย>.mp4`, move the replaced draft to Trash, `open -R` it, and tell the
    user in plain Thai what changed, how to check it (watch it loop twice on a phone), and what is next.
 
+## A fresh look every clip (user 2026-11-30)
+Viewers must not feel it is the same video, but the theme stays so the product is recognisable.
+- Before the shot table run `$PY $SK/scripts/pick_look.py` → a `look` that differs from the last clip on every dimension:
+  `accent` (pink / violet / lilac gradient), `bg` (glow / beams), `cover` (tools tiles / calendar), `worry` (bubble crossed out /
+  chat with typing dots), `transition` (sweep / zoom). Put it in the spec as `"look"` and name the differences in the shot table.
+- Never rotate: FutureSkill logo, fonts, near-black background, glass boxes, the dock (product + price + CTA + proof).
+- After delivery log it: `$PY $SK/scripts/pick_look.py --log "<clip>" --look '<json>'` (`looks_log.json`).
+- Add new options by adding CSS/JS in `build_poster.py` + the value in `config.json` → `looks`.
+- Promo without a discount: leave `old` empty; put the deadline in `badge` (pill on the price box) and in the cover chip.
+
 ## Rules the user set (do not undo)
 - Look = Skill Pass AI ads: near-black + purple/pink glow, glass boxes, gradient key words, Anuphan + Plus Jakarta Sans.
   Never orange/yellow price, white pill lists, bouncy easing, sparkles, saturated purple background ("ดูเด็ก").
@@ -73,14 +83,15 @@ work folder `W=temp/motion-sale-poster/<short-name>` · needs ffmpeg, Node 22+, 
 ## Files
 | file | does |
 |---|---|
-| `scripts/build_poster.py` | spec → `hf/index.html` + `beats.json`. Beat types: `title`, `worry` (bars/phone/path/stack), and older `tools`, `ticket`, `steps`, `cards` |
+| `scripts/build_poster.py` | spec → `hf/index.html` + `beats.json`. Beat types: `title` (tools or calendar cover), `worry` (bars/phone/path/stack/months), and older `tools`, `ticket`, `steps`, `cards` |
 | `scripts/render.sh` | build → lint → render → music + SFX → mux → qa |
 | `scripts/make_audio.py` / `make_bed.py` | synthesised groove 128 BPM (no samples), CC0 SFX on beat events, −15 LUFS, seamless loop |
 | `scripts/qa.py` | measures size, beats, palette, motion, loudness, dock, loop seam, frame 0 |
 | `scripts/check_flash.py` | frame-by-frame flash finder + picture/audio seam |
 | `scripts/fetch_free.py` | Pexels/Pixabay search + credits |
+| `scripts/pick_look.py` + `looks_log.json` | picks a look unlike the last clip; logs what each clip used |
 | `config.json` | every colour, font, size, layout %, timing, audio and QA target |
-| `examples/` | `APPROVED_skillpass_ai_objections.json` (use this), `*_with_deadline.json`, `old_v2_product_showcase.json` (rejected direction: shows product only), `thai_test.json` |
+| `examples/` | `APPROVED_skillpass_ai_objections.json` (use this), `skillpass_ai_free_december.json` (look 2: violet/beams/calendar/chat/zoom), `*_with_deadline.json`, `old_v2_product_showcase.json` (rejected direction: shows product only), `thai_test.json` |
 
 ## Rights
 Fonts OFL (`assets/fonts/LICENSE.txt`). AI-tool logos = their owners' trademarks, used the way FutureSkill's own page uses them
