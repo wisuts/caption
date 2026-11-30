@@ -1,0 +1,113 @@
+{
+ "_note": "Free-December promo v3 HERO mode (user picked gift cover + AI pictures for every scene, 2026-11-30). 6 kie.ai images.",
+ "mode": "hero",
+ "bars": {
+  "first": 1,
+  "each": 1.5,
+  "return": 1
+ },
+ "ticket": {
+  "product": "Skill Pass AI",
+  "product_tag": "แพ็กเกจเรียน AI 250+ คอร์ส",
+  "price": "5,990",
+  "unit": "บาท",
+  "tag": "+ ธ.ค. ฟรี",
+  "stub_label": "หมดเขต",
+  "stub_value": "4 ธ.ค.",
+  "cta": "สมัครวันนี้"
+ },
+ "beats": [
+  {
+   "image": ".claude/skills/motion-sale-poster/examples/hero_free_december/hero_gift.png",
+   "chip": "ของขวัญสิ้นปี",
+   "l1": "เรียนฟรี",
+   "l2": "ถึงสิ้นปี",
+   "rays": true
+  },
+  {
+   "image": ".claude/skills/motion-sale-poster/examples/hero_free_december/hero_months.png",
+   "l1": "ได้เรียน",
+   "l2": "13 เดือน",
+   "overlays": [
+    {
+     "text": "ธ.ค.",
+     "x": 517,
+     "y": 440,
+     "size": 64,
+     "dark": true
+    },
+    {
+     "text": "ฟรี",
+     "x": 517,
+     "y": 540,
+     "size": 96,
+     "dark": true
+    }
+   ]
+  },
+  {
+   "image": ".claude/skills/motion-sale-poster/examples/hero_free_december/hero_coin.png",
+   "l1": "เฉลี่ยวันละ",
+   "l2": "~15 บาท",
+   "overlays": [
+    {
+     "text": "15",
+     "x": 481,
+     "y": 389,
+     "size": 150,
+     "rot": -22,
+     "dark": true
+    }
+   ]
+  },
+  {
+   "image": ".claude/skills/motion-sale-poster/examples/hero_free_december/hero_time.png",
+   "l1": "วันละแค่",
+   "l2": "15 นาที",
+   "overlays": [
+    {
+     "text": "15",
+     "x": 727,
+     "y": 425,
+     "size": 100
+    },
+    {
+     "text": "นาที",
+     "x": 727,
+     "y": 500,
+     "size": 36
+    }
+   ]
+  },
+  {
+   "wall": [
+    "temp/spai30/work/covers/agentic-system-governance.jpg",
+    "temp/spai30/work/covers/ai-agent-claude-cowork.jpg",
+    "temp/spai30/work/covers/ai-agent-line-official-account.jpg",
+    "temp/spai30/work/covers/ai-agent-rag.jpg",
+    "temp/spai30/work/covers/ai-agent.jpg",
+    "temp/spai30/work/covers/ai-sales-agent-247.jpg",
+    "temp/spai30/work/covers/ai-sales-agent.jpg",
+    "temp/spai30/work/covers/business-automation-openclaw.jpg",
+    "temp/spai30/work/covers/chatgpt-work-skill-plugin-automation.jpg",
+    "temp/spai30/work/covers/claude-code-cli-ai-agent.jpg",
+    "temp/spai30/work/covers/claude-projects.jpg",
+    "temp/spai30/work/covers/course-2f2c024023-8399-43fc-96db-66077d4.jpg",
+    "temp/spai30/work/covers/course-2f4ab813cf-b9bb-4807-b13b-ed876a8.jpg",
+    "temp/spai30/work/covers/course-2f66c4e12d-7239-4548-bf55-3e6f14f.jpg",
+    "temp/spai30/work/covers/course-2f9b30fb16-9f8e-46fb-9df5-14e6148.jpg",
+    "temp/spai30/work/covers/data-24-deploy-roi.jpg",
+    "temp/spai30/work/covers/email.jpg",
+    "temp/spai30/work/covers/google-sheets.jpg",
+    "temp/spai30/work/covers/hr-operations-agent-onboarding-buddy-cla.jpg",
+    "temp/spai30/work/covers/line-mobile-first-google-ai-studio.jpg",
+    "temp/spai30/work/covers/productivity-claude-cowork.jpg",
+    "temp/spai30/work/covers/prompt-companyos-codex.jpg",
+    "temp/spai30/work/covers/qr-promptpay.jpg",
+    "temp/spai30/work/covers/specialist-agents-pipeline-it.jpg"
+   ],
+   "l1": "เรียนได้ทุกคอร์ส",
+   "l2": "250+ คอร์ส AI"
+  }
+ ]
+}

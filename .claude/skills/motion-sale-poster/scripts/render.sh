@@ -9,7 +9,8 @@ PY="${PY:-$HOME/Developer/futureskill-video-kit/video-use/.venv/bin/python}"
 NOMUSIC=""; Q="looks"
 for a in "$@"; do [ "$a" = "--no-music" ] && NOMUSIC="--no-music"; [ "$a" = "--draft" ] && Q="draft"; done
 mkdir -p "$W"; rm -f "$W/credits.txt"
-"$PY" "$SK/scripts/build_poster.py" --spec "$SPEC" --out "$W/hf"
+if grep -q '"mode": *"hero"' "$SPEC"; then BUILDER=build_hero.py; else BUILDER=build_poster.py; fi
+"$PY" "$SK/scripts/$BUILDER" --spec "$SPEC" --out "$W/hf"
 (cd "$W/hf" && npx --yes hyperframes lint . && npx --yes hyperframes render . -o ../video.mp4 --quality "$Q" --quiet)
 PY="$PY" "$PY" "$SK/scripts/make_audio.py" --beats "$W/beats.json" --out "$W/audio.wav" $NOMUSIC
 ffmpeg -loglevel error -y -i "$W/video.mp4" -i "$W/audio.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$W/final.mp4"

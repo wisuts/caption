@@ -183,5 +183,16 @@
    "sweep",
    "zoom"
   ]
+ },
+ "hero": {
+  "_why": "2026-11-30 user rejected the all-purple glass look ('ไม่สวย ม่วงเต็มไปหมด ไม่หยุดนิ้ว ไม่รู้ต้องอ่านอะไร'); approved still covers: black, white headline + pink key line, big AI 3D picture, white ticket price card.",
+  "bg": "#050408",
+  "pink_a": "#FF4FA3",
+  "pink_b": "#F22079",
+  "hero_left": -40,
+  "hero_top": 640,
+  "hero_width": 1160,
+  "l1_max": 190,
+  "l2_max": 190
  }
 }

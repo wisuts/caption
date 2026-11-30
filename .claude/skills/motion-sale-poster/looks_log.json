@@ -20,5 +20,16 @@
    "worry": "chat",
    "transition": "zoom"
   }
+ },
+ {
+  "clip": "free_december_v3_hero",
+  "date": "2026-11-30",
+  "look": {
+   "accent": "pink",
+   "bg": "hero-black",
+   "cover": "gift-3d",
+   "worry": "none",
+   "transition": "burst"
+  }
  }
 ]

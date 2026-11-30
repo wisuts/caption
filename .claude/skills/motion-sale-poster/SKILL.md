@@ -58,7 +58,22 @@ work folder `W=temp/motion-sale-poster/<short-name>` · needs ffmpeg, Node 22+, 
 9. **Deliver:** copy to `~/Desktop/คลิปพร้อมโพสต์/<ชื่อไทย>.mp4`, move the replaced draft to Trash, `open -R` it, and tell the
    user in plain Thai what changed, how to check it (watch it loop twice on a phone), and what is next.
 
-## Picture first, few words (user 2026-11-30: "ตัวหนังสือเยอะมาก เยอะเกิน โมชั่นควรเน้นความเป็นภาพ")
+## HERO mode — current default (user 2026-11-30)
+The glass/purple look was rejected: "ไม่สวย ม่วงเต็มไปหมด ป้ายราคาเรียบๆ ไม่หยุดนิ้ว ไม่รู้ต้องอ่านอะไร". Use `scripts/build_hero.py`
+(spec `"mode": "hero"`, render.sh picks it). Every scene: ONE big bright 3D picture on black (AI, kie.ai, ~10 บาท each — ask first),
+a 2-line headline (white line + pink line, ≤ ~10 characters each), the white ticket price card (product, price, short tag,
+stub = deadline + barcode) and a pink CTA pill. Something strong in the first second (picture bursts in, flash, light rays).
+Pink (#FF4FA3→#F22079) only on the key line, ticket tag and CTA — no purple fills, no glass boxes.
+1. Before generating, make 2-3 still cover mock-ups (one AI picture each) and let the user pick (`temp/.../mock/make.py` pattern).
+2. Picture prompt: "Premium 3D product render, glossy materials, dramatic purple and magenta rim lighting, deep black background
+   fading to pure black at all edges, soft reflection, centered subject, no text, no letters, no logos" + the object.
+   Generate 1:1 1K with `broll-insert-lesson-short/scripts/kie_image.py` (run without -I, from its folder); log credits.
+3. Words on a picture (month on a calendar card, number on a coin, minutes in a ring) are `overlays` at pixel x/y of the 1024 image.
+4. The "250+ courses" scene uses real covers (`wall`), not AI.
+Example: `examples/HERO_skillpass_ai_free_december.json` + its pictures in `examples/hero_free_december/`.
+
+## Older modes (kept for reference)
+### Picture first, few words (user 2026-11-30: "ตัวหนังสือเยอะมาก เยอะเกิน โมชั่นควรเน้นความเป็นภาพ")
 Default to `scene` beats: ONE short caption (2–4 words, the answer) + ONE big picture that acts it out. No worry question,
 no "ข้อกังวล n/4" label, no small explanation lines, no words inside the picture except one stamp/number.
 Kinds: `calendar_stamp` (desk calendar, stamp slams on), `months_fan` (free month card + 12 months dealt out), `coins`
