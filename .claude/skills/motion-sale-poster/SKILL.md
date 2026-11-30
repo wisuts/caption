@@ -76,6 +76,9 @@ Pink (#FF4FA3→#F22079) only on the key line, ticket tag and CTA — no purple 
    + "pure black background stays black, no text". Put `"video": <mp4>, "speed": 1.3-1.6` on the beat; build_hero speeds it up,
    cuts exact frames, and plays the returning cover BACKWARDS so the last frame is frame 0. Drop `overlays` (objects move).
    Expect qa "dock change" to read ~5 (the clip moves behind the CTA) — fine.
+6. **Layout (user 2026-11-30: ticket covered the picture, message unclear):** picture is 820 px square between the headline and the
+   ticket (top 650) so the ticket never covers the object; every scene has a `sub` = ONE short explanation line under the headline
+   (what the number means, e.g. "จ่าย 5,990 บาท เรียนได้ 13 เดือน").
 Example: `examples/HERO_skillpass_ai_free_december.json` + its pictures in `examples/hero_free_december/`.
 
 ## Older modes (kept for reference)

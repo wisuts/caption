@@ -63,7 +63,8 @@ def main():
     scenes = ""
     for k, b in enumerate(beats):
         chip = f'<div class="chip e"><span>{esc(b["chip"])}</span></div>' if b.get("chip") else ""
-        txt = (f'<div class="h h1 e" style="font-size:{fit(b["l1"], H_["l1_max"])}px">{esc(b["l1"])}</div>'
+        sub = f'<div class="sub e">{esc(b["sub"])}</div>' if b.get("sub") else ""
+        txt = sub + (f'<div class="h h1 e" style="font-size:{fit(b["l1"], H_["l1_max"])}px">{esc(b["l1"])}</div>'
                f'<div class="h h2 e" style="font-size:{fit(b["l2"], H_["l2_max"])}px">{esc(b["l2"])}</div>')
         if b.get("wall"):
             ims = [img(p, out, f"w{k}_{j}", 420) for j, p in enumerate(b["wall"][:24])]
@@ -103,25 +104,26 @@ def main():
 .logo{{position:absolute;top:70px;left:0;width:{W}px;text-align:center;z-index:5}} .logo img{{height:46px}}
 .beat{{position:absolute;inset:0;opacity:0}}
 .txt{{position:absolute;inset:0;z-index:3}}
-.chip{{position:absolute;left:0;width:{W}px;top:170px;text-align:center}}
+.chip{{position:absolute;left:0;width:{W}px;top:158px;text-align:center}}
 .chip span{{display:inline-block;padding:6px 34px 14px;border-radius:40px;border:2px solid rgba(255,255,255,.55);font-family:A;font-weight:700;font-size:44px;background:rgba(5,4,8,.5)}}
 .h{{position:absolute;left:0;width:{W}px;text-align:center;font-family:A;font-weight:700;line-height:1.15;letter-spacing:-1px}}
-.h1{{top:250px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.7)}}
-.h2{{top:470px;background:linear-gradient(90deg,{P1},{P2},{P1});background-size:200% 100%;-webkit-background-clip:text;color:transparent;
+.h1{{top:222px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.7)}}
+.h2{{top:410px;background:linear-gradient(90deg,{P1},{P2},{P1});background-size:200% 100%;-webkit-background-clip:text;color:transparent;
   filter:drop-shadow(0 0 30px {P2}77)}}
 .pic{{position:absolute;inset:0}}
+.sub{{position:absolute;left:60px;width:{W - 120}px;top:628px;text-align:center;font-family:A;font-weight:600;font-size:44px;line-height:1.4;color:#EDE8F5}}
 .hero{{position:absolute;left:{HX}px;top:{HY}px;width:{HW}px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}}
 .hv{{height:{HW}px}} .vclip{{position:absolute;left:0;top:0;width:{HW}px;height:{HW}px;object-fit:cover}}
-.glow{{position:absolute;left:{W // 2 - 450}px;top:{HY + 120}px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,{P2}55,transparent 65%)}}
-.rays{{position:absolute;left:{W // 2 - 900}px;top:{HY + 520 - 900}px;width:1800px;height:1800px;opacity:.55;
+.glow{{position:absolute;left:{W // 2 - 450}px;top:{HY - 40}px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,{P2}55,transparent 65%)}}
+.rays{{position:absolute;left:{W // 2 - 900}px;top:{HY + HW // 2 - 900}px;width:1800px;height:1800px;opacity:.55;
   background:repeating-conic-gradient(from 0deg,rgba(255,79,163,.22) 0deg 6deg,transparent 6deg 22deg);
   -webkit-mask-image:radial-gradient(circle,#000 10%,transparent 60%)}}
 .ov{{position:absolute;font-family:P,A;font-weight:800;line-height:1;white-space:nowrap;text-align:center;text-shadow:0 0 24px rgba(255,79,163,.6)}}
-.wallv{{overflow:hidden;perspective:1200px;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 33%,#000 45%,#000 70%,transparent 80%)}}
-.wall{{position:absolute;left:-60px;top:400px;width:{W + 120}px;display:flex;gap:22px;transform:rotateX(22deg) rotateZ(-8deg)}}
+.wallv{{overflow:hidden;perspective:1200px;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 36%,#000 44%,#000 68%,transparent 76%)}}
+.wall{{position:absolute;left:-60px;top:520px;width:{W + 120}px;display:flex;gap:22px;transform:rotateX(22deg) rotateZ(-8deg)}}
 .wcol{{flex:1;display:flex;flex-direction:column;gap:22px}} .wcol img{{width:100%;border-radius:18px;box-shadow:0 0 30px {P2}55}}
-.fade{{position:absolute;left:0;top:1260px;width:{W}px;height:240px;background:linear-gradient(180deg,rgba(5,4,8,0),{BG});z-index:4}}
-.flash{{position:absolute;left:{W // 2 - 600}px;top:{HY - 100}px;width:1200px;height:1200px;border-radius:50%;opacity:0;z-index:2;
+.fade{{position:absolute;left:0;top:1240px;width:{W}px;height:240px;background:linear-gradient(180deg,rgba(5,4,8,0),{BG});z-index:4}}
+.flash{{position:absolute;left:{W // 2 - 600}px;top:{HY + HW // 2 - 600}px;width:1200px;height:1200px;border-radius:50%;opacity:0;z-index:2;
   background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,79,163,.5) 30%,transparent 65%)}}
 .tk{{position:absolute;left:70px;top:1330px;width:940px;height:250px;display:flex;z-index:6;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6)) drop-shadow(0 0 40px {P2}44)}}
 .main,.stub{{background:#F7F5FB;color:#0B0912;position:relative;overflow:hidden}}

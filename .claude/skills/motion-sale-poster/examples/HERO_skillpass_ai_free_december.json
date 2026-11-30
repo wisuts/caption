@@ -24,28 +24,32 @@
    "l2": "ถึงสิ้นปี",
    "rays": true,
    "video": ".claude/skills/motion-sale-poster/examples/hero_free_december/gift.mp4",
-   "speed": 1.3
+   "speed": 1.3,
+   "sub": "สมัครวันนี้ เรียนเดือนธันวาคมฟรี"
   },
   {
    "image": ".claude/skills/motion-sale-poster/examples/hero_free_december/hero_months.png",
    "l1": "ได้เรียน",
    "l2": "13 เดือน",
    "video": ".claude/skills/motion-sale-poster/examples/hero_free_december/months.mp4",
-   "speed": 1.6
+   "speed": 1.6,
+   "sub": "ธ.ค. ฟรี + 1 ปีเต็ม เริ่มนับ 1 ม.ค."
   },
   {
    "image": ".claude/skills/motion-sale-poster/examples/hero_free_december/hero_coin.png",
    "l1": "เฉลี่ยวันละ",
    "l2": "~15 บาท",
    "video": ".claude/skills/motion-sale-poster/examples/hero_free_december/coin.mp4",
-   "speed": 1.6
+   "speed": 1.6,
+   "sub": "จ่าย 5,990 บาท เรียนได้ 13 เดือน"
   },
   {
    "image": ".claude/skills/motion-sale-poster/examples/hero_free_december/hero_time.png",
    "l1": "วันละแค่",
    "l2": "15 นาที",
    "video": ".claude/skills/motion-sale-poster/examples/hero_free_december/time.mp4",
-   "speed": 1.6
+   "speed": 1.6,
+   "sub": "เรียนบนมือถือได้ ดูย้อนหลังได้ตลอด"
   },
   {
    "wall": [
@@ -75,7 +79,8 @@
     "temp/spai30/work/covers/specialist-agents-pipeline-it.jpg"
    ],
    "l1": "เรียนได้ทุกคอร์ส",
-   "l2": "250+ คอร์ส AI"
+   "l2": "250+ คอร์ส AI",
+   "sub": "ChatGPT, Claude, n8n และเครื่องมือ AI อีกมาก"
   }
  ]
 }

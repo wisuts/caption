@@ -189,10 +189,11 @@
   "bg": "#050408",
   "pink_a": "#FF4FA3",
   "pink_b": "#F22079",
-  "hero_left": -40,
-  "hero_top": 640,
-  "hero_width": 1160,
-  "l1_max": 190,
-  "l2_max": 190
+  "hero_left": 130,
+  "hero_top": 650,
+  "hero_width": 820,
+  "l1_max": 170,
+  "l2_max": 170,
+  "_layout": "2026-11-30 user: ticket covered the pictures + unclear message -> smaller picture between headline and ticket, plus one explanation line under the headline"
  }
 }
