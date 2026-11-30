@@ -1,0 +1,110 @@
+{
+ "_note": "v3 retargeting ad: answers the 4 worries listed on futureskill.co/pages/skillpass/ai-comeback (all numbers from that page, 2026-11-27). 10 whole bars = 18.75 s so music and picture both loop on the beat; cover 1.9 s at start (user: first frame held too long), the cover re-enters in the last bar and joins frame 0. Variant without any deadline (user 2026-11-30): foot = rating + learners.",
+ "bars": {
+  "first": 1,
+  "each": 2,
+  "return": 1
+ },
+ "dock": {
+  "old": "5,990",
+  "new": "4,790",
+  "unit": "บาท",
+  "tag": "ทั้งปี",
+  "cta": "รับสิทธิ์ลดเพิ่ม 1,200 บาท",
+  "foot": "★ 4.4/5 จาก 8,100+ รีวิว · ผู้เรียน 250,000+ คน",
+  "product": "Skill Pass AI",
+  "product_tag": "แพ็กเกจเรียน AI ออนไลน์ 250+ คอร์ส"
+ },
+ "beats": [
+  {
+   "type": "title",
+   "chip_pre": "ด่วน!",
+   "chip": "นาทีทอง",
+   "chip_post": "เฉพาะคุณ",
+   "head": "ดีลพิเศษ",
+   "head_grad": "ที่ห้ามพลาด",
+   "tools": [
+    "chatgpt",
+    "claude",
+    "n8n",
+    "codex",
+    "copilot"
+   ],
+   "sub": "เรียนใช้เครื่องมือ AI จริง"
+  },
+  {
+   "type": "worry",
+   "label": "ข้อกังวล 1/4",
+   "worry": "ราคายังสูงไปหน่อย",
+   "answer": "วันละ ~13 บาท",
+   "answer_small": "หรือผ่อน 0% งวดละ ~479 บาท (สูงสุด 10 เดือน)",
+   "visual": {
+    "kind": "bars",
+    "rows": [
+     [
+      "ต่อปี",
+      "฿4,790"
+     ],
+     [
+      "ต่อเดือน",
+      "~399"
+     ],
+     [
+      "ต่อวัน",
+      "~13"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "worry",
+   "label": "ข้อกังวล 2/4",
+   "worry": "ไม่มีเวลาเรียน",
+   "answer": "วันละ 15 นาที",
+   "answer_small": "เรียนบนมือถือได้ ดูย้อนหลังได้ตลอดอายุสมาชิก",
+   "visual": {
+    "kind": "phone",
+    "image": "temp/spai30/work/covers/chatgpt-work-skill-plugin-automation.jpg",
+    "caption": "คอร์สส่วนใหญ่ยาว 1–3 ชั่วโมง แบ่งเรียนทีละนิดได้",
+    "ring": "15",
+    "ring_unit": "นาที/วัน"
+   }
+  },
+  {
+   "type": "worry",
+   "label": "ข้อกังวล 3/4",
+   "worry": "คอร์สเยอะ ไม่รู้เริ่มตรงไหน",
+   "answer": "90+ Learning Path",
+   "answer_small": "เรียงลำดับให้แล้ว เริ่มตามระดับของคุณ",
+   "visual": {
+    "kind": "path",
+    "images": [
+     "temp/spai30/work/covers/chatgpt-work-skill-plugin-automation.jpg",
+     "temp/spai30/work/covers/ai-agent.jpg",
+     "temp/spai30/work/covers/business-automation-openclaw.jpg"
+    ],
+    "chip": "AI Learning Assistant ช่วยวางแผนให้"
+   }
+  },
+  {
+   "type": "worry",
+   "label": "ข้อกังวล 4/4",
+   "worry": "ไม่แน่ใจว่าคุ้ม",
+   "answer": "230,000+ บาท",
+   "answer_small": "มูลค่าถ้าซื้อแยก · เรียนจบแค่ 2 คอร์สก็คุ้มแล้ว",
+   "visual": {
+    "kind": "stack",
+    "images": [
+     "temp/spai30/work/covers/ai-agent.jpg",
+     "temp/spai30/work/covers/claude-projects.jpg",
+     "temp/spai30/work/covers/ai-sales-agent.jpg",
+     "temp/spai30/work/covers/productivity-claude-cowork.jpg",
+     "temp/spai30/work/covers/ai-agent-rag.jpg",
+     "temp/spai30/work/covers/google-sheets.jpg",
+     "temp/spai30/work/covers/claude-code-cli-ai-agent.jpg",
+     "temp/spai30/work/covers/ai-agent-line-official-account.jpg"
+    ]
+   }
+  }
+ ]
+}
