@@ -70,6 +70,12 @@ Pink (#FF4FA3→#F22079) only on the key line, ticket tag and CTA — no purple 
    Generate 1:1 1K with `broll-insert-lesson-short/scripts/kie_image.py` (run without -I, from its folder); log credits.
 3. Words on a picture (month on a calendar card, number on a coin, minutes in a ring) are `overlays` at pixel x/y of the 1024 image.
 4. The "250+ courses" scene uses real covers (`wall`), not AI.
+5. **Real motion, not zoom** (user: "ทำไมแค่รูปภาพนิ่ง ซูมเข้าออก ไม่ได้เป็นกล่องเปิด"): turn each picture into a 5 s clip with
+   `scripts/kie_video.py` (Kling 3.0 pro ≈ $0.51 ≈ 17 บาท per clip, ask first; test the cover clip alone before the rest).
+   Start-frame URL = the "page" URL in kie_image's credits file. Prompt = what moves (box bursts open, coin spins, ring fills)
+   + "pure black background stays black, no text". Put `"video": <mp4>, "speed": 1.3-1.6` on the beat; build_hero speeds it up,
+   cuts exact frames, and plays the returning cover BACKWARDS so the last frame is frame 0. Drop `overlays` (objects move).
+   Expect qa "dock change" to read ~5 (the clip moves behind the CTA) — fine.
 Example: `examples/HERO_skillpass_ai_free_december.json` + its pictures in `examples/hero_free_december/`.
 
 ## Older modes (kept for reference)

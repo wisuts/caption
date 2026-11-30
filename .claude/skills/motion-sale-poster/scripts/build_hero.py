@@ -70,6 +70,21 @@ def main():
             per = max(1, len(ims) // 4)
             cols = "".join('<div class="wcol c%d">' % c + "".join(f'<img src="{ims[c * per + r]}"/>' for r in range(per)) + "</div>" for c in range(4))
             pic = f'<div class="pic wallv"><div class="wall">{cols}</div></div>'
+        elif b.get("video"):  # real motion: an AI image-to-video clip (kie_video.py), sped up to fit the scene
+            spans = [(t0_, t1_ - t0_) for kk, t0_, t1_ in sched if kk == k]
+            sp = b.get("speed", 1.5)
+            vids = ""
+            for n, (vs, vd) in enumerate(spans):
+                rev = n > 0 and k == 0  # the returning cover plays its opening backwards, so the last frame == frame 0
+                name = f"v{k}_{n}.mp4"
+                nf = round(vd * 30) + (0 if rev else 3)  # exact frame count at 30 fps; reversed -> its LAST frame is source frame 0
+                vf = f"setpts=PTS/{sp},fps=30,trim=end_frame={nf},setpts=PTS-STARTPTS" + (",reverse" if rev else "") + ",scale=1080:1080"
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", b["video"], "-vf", vf, "-an", "-c:v", "libx264", "-crf", "16",
+                                "-pix_fmt", "yuv420p", os.path.join(out, "assets", name)], check=True)
+                vids += (f'<video id="vid{k}_{n}" class="clip vclip" src="assets/{name}" data-start="{vs:.3f}" data-duration="{vd:.3f}" data-track-index="{2 + n}" '
+                         f'muted playsinline></video>')
+            rays = '<div class="rays"></div>' if b.get("rays") else ""
+            pic = f'<div class="pic">{rays}<div class="glow"></div><div class="hero hv">{vids}</div></div>'
         else:
             src = img(b["image"], out, f"hero{k}")
             rays = '<div class="rays"></div>' if b.get("rays") else ""
@@ -96,6 +111,7 @@ def main():
   filter:drop-shadow(0 0 30px {P2}77)}}
 .pic{{position:absolute;inset:0}}
 .hero{{position:absolute;left:{HX}px;top:{HY}px;width:{HW}px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}}
+.hv{{height:{HW}px}} .vclip{{position:absolute;left:0;top:0;width:{HW}px;height:{HW}px;object-fit:cover}}
 .glow{{position:absolute;left:{W // 2 - 450}px;top:{HY + 120}px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,{P2}55,transparent 65%)}}
 .rays{{position:absolute;left:{W // 2 - 900}px;top:{HY + 520 - 900}px;width:1800px;height:1800px;opacity:.55;
   background:repeating-conic-gradient(from 0deg,rgba(255,79,163,.22) 0deg 6deg,transparent 6deg 22deg);
@@ -150,7 +166,7 @@ def main():
         sel = f"#bt{k}"
         span = t1 - t0
         # slow push-in on the picture for the whole time it is on screen (starts at 1 so frame 0 == last frame)
-        if idx == 0:
+        if idx == 0 and not beats[k].get("video"):
             js.append(f"tl.fromTo('{sel} .hero,{sel} .ov',{{scale:1}},{{scale:1.06,duration:{span - 0.3:.3f},ease:'none'}},0);")
         if idx > 0:
             js.append(f"tl.set('{sel} .e',{{opacity:0,scale:1.5}},{t0:.3f});tl.set('{sel} .hero',{{opacity:0,scale:0.6,y:120}},{t0:.3f});"
@@ -161,7 +177,7 @@ def main():
             js.append(f"tl.fromTo('{sel} .ov',{{opacity:0,scale:0.3}},{{opacity:1,scale:1,duration:0.4,ease:E,stagger:0.1,immediateRender:false}},{t0 + 0.7:.3f});")
             js.append(f"tl.fromTo('{sel} .wcol',{{opacity:0,y:200}},{{opacity:1,y:0,duration:0.5,ease:E,stagger:0.08,immediateRender:false}},{t0 + 0.15:.3f});")
             push_end = t1 - 0.3
-            if idx < len(sched) - 1:  # the returning cover stays at scale 1 so the last frame equals frame 0
+            if idx < len(sched) - 1 and not beats[k].get("video"):  # returning cover stays at scale 1 so the last frame equals frame 0
               js.append(f"tl.fromTo('{sel} .hero,{sel} .ov',{{scale:1}},{{scale:1.06,duration:{push_end - t0 - 0.7:.3f},ease:'none',immediateRender:false}},{t0 + 0.7:.3f});")
             events += [{"t": round(t0, 3), "sfx": "whoosh"}, {"t": round(t0 + 0.5, 3), "sfx": "ding"}]
         if beats[k].get("wall"):
