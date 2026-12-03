@@ -1,0 +1,121 @@
+{
+ "_note": "Happy New Skill 2027 — CARD mode, look ง บัตรสมาชิกพรีเมียม (user 2026-12-03: keep only the colours, no people). Skill Pass AI 2y price.",
+ "mode": "card",
+ "bars": {
+  "first": 1,
+  "each": 1.5,
+  "return": 1
+ },
+ "card": {
+  "name": "SKILL PASS",
+  "tag": "ALL ACCESS · 250+ COURSES",
+  "ends": "31.12.26"
+ },
+ "cta": "สมัครด่วน ก่อนหมดเขต",
+ "sub_line": "Skill Pass AI · เรียนคอร์ส AI 250+ คอร์ส",
+ "beats": [
+  {
+   "kind": "cover",
+   "top": "บัตรเดียว เรียน AI ได้ทุกคอร์ส",
+   "hook": [
+    "ลด",
+    "2,000",
+    "บาท"
+   ],
+   "sub": "Happy New Skill · ถึง 31 ธ.ค. นี้"
+  },
+  {
+   "kind": "courses",
+   "covers": [
+    "/Users/artwisut/Downloads/Campaign Dec2026 new skill/Happy-New-Skill-2027-ALL/01-landing-page/happy-new-skill-2027-source/images/course-tech-claudecode-ai-dev.webp",
+    "temp/spai30/work/covers/ai-agent-line-official-account.jpg",
+    "/Users/artwisut/Downloads/Campaign Dec2026 new skill/Happy-New-Skill-2027-ALL/01-landing-page/happy-new-skill-2027-source/images/course-tech-data-agent-builder.webp",
+    "temp/spai30/work/covers/ai-agent-claude-cowork.jpg",
+    "/Users/artwisut/Downloads/Campaign Dec2026 new skill/Happy-New-Skill-2027-ALL/01-landing-page/happy-new-skill-2027-source/images/course-tech-codex-business-leaders.webp",
+    "temp/spai30/work/covers/ai-sales-agent-247.jpg"
+   ],
+   "word": [
+    "250+",
+    "คอร์ส AI"
+   ]
+  },
+  {
+   "kind": "tools",
+   "tools": [
+    [
+     "chatgpt",
+     "ChatGPT"
+    ],
+    [
+     "claude",
+     "Claude"
+    ],
+    [
+     "gemini",
+     "Gemini"
+    ],
+    [
+     "copilot",
+     "Copilot"
+    ],
+    [
+     "n8n",
+     "n8n"
+    ],
+    [
+     "cursor",
+     "Cursor"
+    ],
+    [
+     "codex",
+     "Codex"
+    ],
+    [
+     "lovable",
+     "Lovable"
+    ]
+   ],
+   "word": [
+    "20+",
+    "เครื่องมือ AI"
+   ]
+  },
+  {
+   "kind": "access",
+   "word": [
+    "",
+    "เรียนได้ทุกคอร์ส"
+   ],
+   "word_top": 1060
+  },
+  {
+   "kind": "price",
+   "feats": [
+    [
+     "250+",
+     "คอร์ส AI"
+    ],
+    [
+     "20+",
+     "เครื่องมือ"
+    ],
+    [
+     "ทุกคอร์ส",
+     "ไม่ต้องซื้อเพิ่ม"
+    ]
+   ],
+   "old": "6,990",
+   "new": "4,990.-",
+   "line": "แพ็ก 2 ปี · เฉลี่ยเดือนละ 208 บาท"
+  },
+  {
+   "kind": "deadline",
+   "date": "31 ธ.ค. 2026",
+   "note": "วันสุดท้ายของส่วนลด",
+   "word": [
+    "",
+    "ลดถึงสิ้นปีนี้"
+   ]
+  }
+ ]
+}

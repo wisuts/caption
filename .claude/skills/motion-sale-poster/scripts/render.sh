@@ -9,7 +9,7 @@ PY="${PY:-$HOME/Developer/futureskill-video-kit/video-use/.venv/bin/python}"
 NOMUSIC=""; Q="looks"
 for a in "$@"; do [ "$a" = "--no-music" ] && NOMUSIC="--no-music"; [ "$a" = "--draft" ] && Q="draft"; done
 mkdir -p "$W"; rm -f "$W/credits.txt"
-if grep -q '"mode": *"hero"' "$SPEC"; then BUILDER=build_hero.py; else BUILDER=build_poster.py; fi
+if grep -q '"mode": *"hero"' "$SPEC"; then BUILDER=build_hero.py; elif grep -q '"mode": *"ticket"' "$SPEC"; then BUILDER=build_ticket.py; elif grep -q '"mode": *"tear"' "$SPEC"; then BUILDER=build_tear.py; elif grep -q '"mode": *"glance"' "$SPEC"; then BUILDER=build_glance.py; elif grep -q '"mode": *"card"' "$SPEC"; then BUILDER=build_card.py; else BUILDER=build_poster.py; fi
 "$PY" "$SK/scripts/$BUILDER" --spec "$SPEC" --out "$W/hf"
 (cd "$W/hf" && npx --yes hyperframes lint . && npx --yes hyperframes render . -o ../video.mp4 --quality "$Q" --quiet)
 PY="$PY" "$PY" "$SK/scripts/make_audio.py" --beats "$W/beats.json" --out "$W/audio.wav" $NOMUSIC

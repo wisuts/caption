@@ -58,6 +58,19 @@ work folder `W=temp/motion-sale-poster/<short-name>` · needs ffmpeg, Node 22+, 
 9. **Deliver:** copy to `~/Desktop/คลิปพร้อมโพสต์/<ชื่อไทย>.mp4`, move the replaced draft to Trash, `open -R` it, and tell the
    user in plain Thai what changed, how to check it (watch it loop twice on a phone), and what is next.
 
+## CARD mode — no people, premium membership card (APPROVED 2026-12-03)
+User: "ใช้ v4 เลย" → `~/Desktop/คลิปพร้อมโพสต์/โปสเตอร์HappyNewSkill_บัตรสมาชิก_ไม่มีคน_ฉบับจริง.mp4`.
+Spec `examples/APPROVED_CARD_happy_new_skill.json` (`"mode": "card"` → `scripts/build_card.py`).
+One glossy black SKILL PASS card (rainbow band, gold chip, "OFFER ENDS" date) stays on screen and moves between beats:
+`cover` (hook ลด 2,000) → `courses` (6 covers fan out of the card) → `tools` (8 3D logos) → `access` (tap + ripples +
+ALL ACCESS) → `price` (3 feats, old struck, new big) → `deadline` (date on the card turns red + big date) → cover returns.
+What the user steered:
+- **Logos:** no neon glow (it looks dated).
+- **Card contrast:** no square/flat card in the middle, and the card must not sink into the dark background. Keep its 3px light rim, top-edge light and orange+purple glow.
+- **Text contrast:** no purple-gradient text on the purple glow. Small text at ≥ 0.85 opacity; red is #FF5C4F with a shadow.
+- **CTA:** "สมัครด่วน ก่อนหมดเขต". "รับบัตรของคุณ" read oddly, and repeating "2,000" in the CTA clashed with the hook.
+- **Distinct look:** this look must not resemble the earlier glance/ticket clips — keep only the campaign colours.
+
 ## HERO mode — current default (user 2026-11-30)
 The glass/purple look was rejected: "ไม่สวย ม่วงเต็มไปหมด ป้ายราคาเรียบๆ ไม่หยุดนิ้ว ไม่รู้ต้องอ่านอะไร". Use `scripts/build_hero.py`
 (spec `"mode": "hero"`, render.sh picks it). Every scene: ONE big bright 3D picture on black (AI, kie.ai, ~10 บาท each — ask first),
