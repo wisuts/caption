@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useState,
+  type FormEvent,
+} from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -41,7 +47,7 @@ export function CaptionForm({
   reviewNotes?: ReviewNote[];
   reviewedText?: string;
 }) {
-  const [, draftAction, isDraftPending] = useActionState(
+  const [draftState, draftAction, isDraftPending] = useActionState(
     saveCaptionDraft,
     EMPTY_STATE
   );
@@ -50,12 +56,39 @@ export function CaptionForm({
     EMPTY_STATE
   );
 
+  const [lastPressed, setLastPressed] = useState<"draft" | "submit">("submit");
+
   // แสดงข้อความเตือนของปุ่มที่เพิ่งกดล่าสุดเท่านั้น
-  const errors = submitState.errors;
+  const errors = lastPressed === "draft" ? draftState.errors : submitState.errors;
   const isPending = isDraftPending || isSubmitPending;
 
+  // มีช่องไหนต้องแก้ → เลื่อนจอไปที่ช่องแรกที่ต้องแก้ให้เห็นทันที
+  // (ปุ่มส่งอยู่ล่างสุด แต่คำเตือนหัวข้ออยู่บนสุด ไม่งั้นจะไม่เห็นว่าทำไมส่งไม่ไป)
+  useEffect(() => {
+    if (Object.keys(errors).length === 0) return;
+    document
+      .querySelector("[data-form-error]")
+      ?.closest("div, section")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [errors]);
+
+  // ส่งฟอร์มเอง แทนการผูกปุ่มเข้ากับการบันทึกตรง ๆ
+  // เพราะแบบเดิมหน้าเว็บจะล้างทุกช่องทิ้งหลังกดทุกครั้ง ถ้ามีช่องไหนขาด (เช่นลืมใส่หัวข้อ)
+  // แล้วเด้งกลับมาเตือน แคปชันที่พิมพ์ไว้จะหายหมด — แบบนี้ข้อความยังอยู่ครบ แก้ช่องที่ขาดแล้วกดใหม่ได้เลย
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const which = submitter?.value === "draft" ? "draft" : "submit";
+    const formData = new FormData(e.currentTarget);
+    setLastPressed(which);
+    startTransition(() => {
+      if (which === "draft") draftAction(formData);
+      else submitAction(formData);
+    });
+  }
+
   return (
-    <form className="flex flex-col gap-space-lg">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-space-lg">
       <input type="hidden" name="id" value={initial?.id ?? ""} />
 
       <section className="flex flex-col gap-space-md rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
@@ -71,7 +104,7 @@ export function CaptionForm({
             invalid={Boolean(errors.title)}
           />
           {errors.title && (
-            <p className="text-body-sm text-error">{errors.title}</p>
+            <p data-form-error className="text-body-sm text-error">{errors.title}</p>
           )}
         </div>
 
@@ -84,7 +117,7 @@ export function CaptionForm({
             defaultValue={initial?.brands ?? []}
             invalid={Boolean(errors.brand)}
           />
-          {errors.brand && <p className="text-body-sm text-error">{errors.brand}</p>}
+          {errors.brand && <p data-form-error className="text-body-sm text-error">{errors.brand}</p>}
         </div>
 
         <div className="grid grid-cols-1 gap-space-md sm:grid-cols-2">
@@ -161,7 +194,7 @@ export function CaptionForm({
           />
         )}
         {errors.captionText && (
-          <p className="text-body-sm text-error">{errors.captionText}</p>
+          <p data-form-error className="text-body-sm text-error">{errors.captionText}</p>
         )}
       </section>
 
@@ -171,13 +204,13 @@ export function CaptionForm({
         </Link>
         <Button
           type="submit"
-          formAction={draftAction}
+          value="draft"
           variant="secondary"
           disabled={isPending}
         >
           {isDraftPending ? "กำลังบันทึก..." : "บันทึกไว้ก่อน"}
         </Button>
-        <Button type="submit" formAction={submitAction} disabled={isPending}>
+        <Button type="submit" value="submit" disabled={isPending}>
           {isSubmitPending ? "กำลังส่งตรวจ..." : "ส่งตรวจ"}
         </Button>
       </div>
