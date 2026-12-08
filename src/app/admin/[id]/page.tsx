@@ -10,10 +10,12 @@ import { SubmitNewVersionButton } from "@/components/submit-new-version-button";
 import { MarkPublishedButton } from "@/components/mark-published-button";
 import { DeleteCaptionButton } from "@/components/delete-caption-button";
 import { CaptionImage } from "@/components/caption-image";
+import { ReviewNotesList } from "@/components/review-notes-list";
 import { getCaptionByIdDb } from "@/lib/db/queries";
 import {
   getLatestSubmittedVersion,
   getLastReviewedVersion,
+  getVersionWithOpenNotes,
   hasUnsentEdit,
 } from "@/lib/caption-helpers";
 import { formatThaiDate, formatThaiDateTime } from "@/lib/thai-date";
@@ -34,6 +36,10 @@ export default async function AdminItemDetailPage({
   const latestVersion = getLatestSubmittedVersion(caption);
   const previousVersion = getLastReviewedVersion(caption);
   const unsentEdit = hasUnsentEdit(caption);
+  // คอมเมนต์ล่าสุดของหัวหน้า — ยึดแบบเดียวกับหน้าแก้ไข จะได้เห็นตรงกันทั้งสองหน้า
+  // (ส่งรอบใหม่ไปแล้วแต่หัวหน้ายังไม่ตรวจ คอมเมนต์รอบก่อนยังต้องโชว์อยู่)
+  const notesVersion = getVersionWithOpenNotes(caption);
+  const openNotes = notesVersion?.notes ?? [];
   const canSubmitNewVersion =
     caption.status === "draft" ||
     caption.status === "changes_requested" ||
@@ -102,7 +108,7 @@ export default async function AdminItemDetailPage({
             {caption.imageUrl ? (
               <CaptionImage
                 imageUrl={caption.imageUrl}
-                imageNotes={latestVersion?.notes ?? []}
+                imageNotes={openNotes}
               />
             ) : (
               <p className="text-body-md text-on-surface-variant">ยังไม่ได้ใส่ลิงก์รูป</p>
@@ -142,6 +148,9 @@ export default async function AdminItemDetailPage({
         </div>
 
         <div className="flex flex-col gap-space-lg lg:col-span-5 xl:col-span-4">
+          {notesVersion && openNotes.length > 0 && (
+            <ReviewNotesList version={notesVersion} currentImageUrl={caption.imageUrl} />
+          )}
           <section className="flex flex-col gap-space-sm rounded-xl bg-surface-container-lowest p-space-lg shadow-md">
             <h2 className="text-headline-sm text-on-surface">จัดการชิ้นงาน</h2>
             {canSubmitNewVersion && (
